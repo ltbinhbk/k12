@@ -1,0 +1,493 @@
+window.courses[5] = {
+ "name": "Lớp 5",
+ "title": "Dữ liệu môi trường và mạng",
+ "goal": "Bảng có đơn vị, xử lý giá trị thiếu, gọi lại một thủ tục và dẫn đúng số liệu cho kết luận.",
+ "minutes": 35,
+ "modules": [
+  "Đo và ghi",
+  "Mạng",
+  "Thủ tục",
+  "Biểu đồ",
+  "Kiểm chứng AI",
+  "Đồ án và đánh giá cá nhân"
+ ],
+ "lessons": [
+  {
+   "title": "Đọc nhiệt kế",
+   "question": "Trên thang chia 1 °C, vạch chất lỏng dừng ở vạch thứ hai sau 24. Đọc bao nhiêu?",
+   "demo": "GV chỉ mốc 24, đếm từng vạch đến đầu cột; với lớp thiếu nhiệt kế dùng hình thang đo.",
+   "task": "Hai bạn đọc hai hình 26 và 29 °C, đối chiếu rồi đổi vai.",
+   "criterion": "Em ghi 26 °C và 29 °C đúng đơn vị.",
+   "materials": "Hình thang đo hoặc nhiệt kế; bảng 08h, 10h, 12h với đơn vị °C.",
+   "support": "Đọc mốc lớn rồi đếm vạch nhỏ."
+  },
+  {
+   "title": "Ghi giờ và đơn vị",
+   "question": "Số “28” một mình có trả lời được lúc nào nóng nhất không?",
+   "demo": "GV tách mỗi lần đo thành một hàng gồm giờ, nhiệt độ, đơn vị.",
+   "task": "Ghi 08:00 = 26 °C, 10:00 = 28 °C, 12:00 = 30 °C vào ba hàng.",
+   "criterion": "Bạn khác đọc đúng giá trị 10:00 và đơn vị.",
+   "materials": "Hình thang đo hoặc nhiệt kế; bảng 08h, 10h, 12h với đơn vị °C.",
+   "support": "Đọc mốc lớn rồi đếm vạch nhỏ."
+  },
+  {
+   "title": "Đổi người đo",
+   "question": "Hai bạn đo cùng lúc nhưng đặt nhiệt kế ở nắng và bóng râm. So trực tiếp được không?",
+   "demo": "GV thống nhất cùng vị trí, thời gian chờ và cách đọc theo dụng cụ lớp dùng.",
+   "task": "Đổi người đọc ở cùng vị trí, ghi hai giá trị và điều kiện đo.",
+   "criterion": "Em giải thích một nguyên nhân chênh lệch và ghi điều kiện thay vì tự sửa số.",
+   "materials": "Hình thang đo hoặc nhiệt kế; bảng 08h, 10h, 12h với đơn vị °C.",
+   "support": "Đọc mốc lớn rồi đếm vạch nhỏ."
+  },
+  {
+   "title": "Tìm số thiếu",
+   "question": "Bảng 08h 26, 10h trống, 12h 30. Có nên điền 0 vào ô trống?",
+   "demo": "Phân biệt “chưa đo” với một lần đo thật bằng 0 °C.",
+   "task": "Đánh dấu thiếu bằng NA, chỉ hai hàng được dùng khi tính trung bình.",
+   "criterion": "Trung bình hai số có dữ liệu là 28 °C, kèm ghi chú thiếu lúc 10h.",
+   "materials": "Hình thang đo hoặc nhiệt kế; bảng 08h, 10h, 12h với đơn vị °C.",
+   "support": "Đọc mốc lớn rồi đếm vạch nhỏ."
+  },
+  {
+   "title": "Tạo bảng dữ liệu sạch",
+   "question": "Một dòng ghi 28°C, dòng khác ghi “28 độ” trong ô số. Máy cộng có dễ không?",
+   "demo": "Tách giá trị số khỏi đơn vị trong tiêu đề; giữ bản thô để kiểm.",
+   "task": "Chuẩn hóa ba hàng, giữ NA cho hàng thiếu và đối chiếu từng ô với tờ gốc.",
+   "criterion": "Cột số dùng cùng đơn vị, có giờ, không tự suy ra giá trị thiếu.",
+   "materials": "Hình thang đo hoặc nhiệt kế; bảng 08h, 10h, 12h với đơn vị °C.",
+   "support": "Đọc mốc lớn rồi đếm vạch nhỏ."
+  },
+  {
+   "title": "Đóng vai thiết bị gửi gói tin",
+   "question": "Vì sao một bảng có thể được gửi qua nhiều mảnh nhỏ?",
+   "demo": "GV chia thông điệp “08h / 26 / °C” thành ba phong bì đánh số.",
+   "task": "Ba em làm bên gửi, chuyển, nhận. Người nhận ghép thông điệp từ các mảnh.",
+   "criterion": "Em nêu được vai trò gói tin và dãy số đúng sau khi ghép.",
+   "materials": "Phong bì có nguồn, đích, số thứ tự/tổng gói và dữ liệu.",
+   "support": "Đánh số hàng nhận theo giờ đến trước khi xếp lại."
+  },
+  {
+   "title": "Gắn địa chỉ đích",
+   "question": "Hai trạm A và B cùng gửi số 28. Thẻ nào cho biết gửi đến bảng nào?",
+   "demo": "Viết nguồn, đích và số thứ tự ngoài phong bì; bên trong để dữ liệu.",
+   "task": "Người chuyển phát sáu phong bì theo đích, bạn kiểm tra số lượng từng bàn.",
+   "criterion": "Em chuyển đúng đích ngay cả khi hai gói có cùng nội dung.",
+   "materials": "Phong bì có nguồn, đích, số thứ tự/tổng gói và dữ liệu.",
+   "support": "Đánh số hàng nhận theo giờ đến trước khi xếp lại."
+  },
+  {
+   "title": "Xếp lại các gói đảo thứ tự",
+   "question": "Các gói đến theo thứ tự 3,1,2. Có cần đo lại nhiệt độ ngay không?",
+   "demo": "GV sắp theo số thứ tự trước khi đọc nội dung.",
+   "task": "Mỗi cặp đảo gói của một thông điệp, bạn nhận xếp lại và đọc.",
+   "criterion": "Bản ghép theo 1,2,3 tái tạo đúng giờ, số đo và đơn vị.",
+   "materials": "Phong bì có nguồn, đích, số thứ tự/tổng gói và dữ liệu.",
+   "support": "Đánh số hàng nhận theo giờ đến trước khi xếp lại."
+  },
+  {
+   "title": "Mô phỏng mất một gói",
+   "question": "Nhận gói 1 và 3 trong tổng ba gói. Hàng bảng đã đủ chưa?",
+   "demo": "Dùng chỗ trống cho gói 2 và một thẻ yêu cầu gửi lại.",
+   "task": "Cặp học sinh tập phát hiện số còn thiếu và chỉ gửi lại đúng gói đó.",
+   "criterion": "Chưa công bố số đo khi thiếu gói chứa giá trị; phục hồi được sau khi nhận lại.",
+   "materials": "Phong bì có nguồn, đích, số thứ tự/tổng gói và dữ liệu.",
+   "support": "Đánh số hàng nhận theo giờ đến trước khi xếp lại."
+  },
+  {
+   "title": "Vẽ đường từ cảm biến đến bảng",
+   "question": "Một số đo đi qua những đâu trước khi hiện trên bảng lớp?",
+   "demo": "GV xếp bốn ô cảm biến – thiết bị gửi – đường truyền – bảng nhận.",
+   "task": "Học sinh vẽ mũi tên và gắn một thẻ “gói 2 bị mất” đúng đoạn bị chậm.",
+   "criterion": "Em lần theo được một số đo và chỉ chỗ có thể yêu cầu gửi lại.",
+   "materials": "Phong bì có nguồn, đích, số thứ tự/tổng gói và dữ liệu.",
+   "support": "Đánh số hàng nhận theo giờ đến trước khi xếp lại."
+  },
+  {
+   "title": "Chia thao tác đọc và ghi",
+   "question": "Việc đọc nhiệt kế và việc ghi hàng bảng có đầu ra nào khác nhau?",
+   "demo": "GV làm mẫu một bạn đọc “27 °C”, một bạn nhận số để ghi hàng 09h.",
+   "task": "Đổi người đọc và người ghi rồi viết hai thẻ chỉ dẫn riêng.",
+   "criterion": "Em tách được dữ liệu chuyển tiếp là giá trị đã đo.",
+   "materials": "Ba thẻ giá trị 26, 28, 30; thủ tục ghi và bảng đầu ra.",
+   "support": "Đặt giá trị cụ thể vào thẻ tham số ở từng lần gọi."
+  },
+  {
+   "title": "Đặt tên khối lệnh",
+   "question": "Tên “làm việc” hay “ghi nhiệt độ” giúp bạn dùng lại khối dễ hơn?",
+   "demo": "GV tạo khối tự định nghĩa trong Scratch hoặc thẻ thủ tục có tên ghi_nhiet_do.",
+   "task": "Hai em ghép lời gọi với phần thân thêm một dòng vào bảng mô phỏng.",
+   "criterion": "Em chỉ được chỗ định nghĩa và chỗ gọi cùng một thủ tục.",
+   "materials": "Ba thẻ giá trị 26, 28, 30; thủ tục ghi và bảng đầu ra.",
+   "support": "Đặt giá trị cụ thể vào thẻ tham số ở từng lần gọi."
+  },
+  {
+   "title": "Thêm tham số nhiệt độ",
+   "question": "Một khối phải ghi lúc 26, lúc 29. Số nào nên là đầu vào?",
+   "demo": "GV thay hằng 26 bằng tham số t trong thủ tục ghi, gắn đơn vị ở tiêu đề.",
+   "task": "Gọi ghi(26) và ghi(29), quan sát giá trị mỗi lần đến thân khối.",
+   "criterion": "Hai hàng khác nhau dù dùng chung phần thân.",
+   "materials": "Ba thẻ giá trị 26, 28, 30; thủ tục ghi và bảng đầu ra.",
+   "support": "Đặt giá trị cụ thể vào thẻ tham số ở từng lần gọi."
+  },
+  {
+   "title": "Gọi lại khối với ba giá trị",
+   "question": "Gọi ghi với 26, 28, 30, bảng sẽ dài thêm bao nhiêu hàng?",
+   "demo": "GV lần theo một lời gọi trên giấy trước khi chạy cả ba.",
+   "task": "Học sinh ghi dự kiến rồi chạy liên tiếp, đổi thứ tự hai lời gọi.",
+   "criterion": "Ba hàng tăng theo thứ tự gọi; em không sao chép ba thân thủ tục.",
+   "materials": "Ba thẻ giá trị 26, 28, 30; thủ tục ghi và bảng đầu ra.",
+   "support": "Đặt giá trị cụ thể vào thẻ tham số ở từng lần gọi."
+  },
+  {
+   "title": "Sửa lỗi sai đơn vị",
+   "question": "Cảm biến gửi 86 °F nhưng bảng có tiêu đề °C. Nhận nguyên số sẽ gây gì?",
+   "demo": "GV cho quan hệ °C = (°F − 32) × 5/9 và làm mẫu 68 °F = 20 °C.",
+   "task": "Nhóm chọn đổi về °C hoặc từ chối đơn vị lạ có thông báo; thử 86 °F.",
+   "criterion": "Nếu đổi thì ghi 30 °C; nếu từ chối phải giữ bảng cũ và nêu lý do.",
+   "materials": "Ba thẻ giá trị 26, 28, 30; thủ tục ghi và bảng đầu ra.",
+   "support": "Đặt giá trị cụ thể vào thẻ tham số ở từng lần gọi."
+  },
+  {
+   "title": "Chọn trục thời gian",
+   "question": "Giờ 8, 9 và 12 có nên cách đều nhau trên trục thời gian liên tục?",
+   "demo": "Vẽ trục ngang có mỗi khoảng bằng một giờ, trục đứng là °C.",
+   "task": "Học sinh đặt mốc 08, 09, 12 và viết đơn vị cả hai trục.",
+   "criterion": "Khoảng 09–12 dài gấp ba 08–09 trên thang đã chọn.",
+   "materials": "Giấy kẻ trục giờ–°C hoặc bảng tính; ký hiệu NA cho lần thiếu.",
+   "support": "Đọc một điểm ngược lại thành cặp giờ–giá trị."
+  },
+  {
+   "title": "Vẽ nhiệt độ trong ngày",
+   "question": "Nhiệt độ 26, 28, 30 °C tại 8, 10, 12h tạo đường như thế nào?",
+   "demo": "GV đặt điểm đầu từ cặp giờ–giá trị, đọc ngược lại để kiểm.",
+   "task": "Mỗi cặp đặt thêm hai điểm rồi bạn chỉ giá trị lúc 10h.",
+   "criterion": "Đồ thị đi lên qua đúng ba cặp, 10h đọc được 28 °C.",
+   "materials": "Giấy kẻ trục giờ–°C hoặc bảng tính; ký hiệu NA cho lần thiếu.",
+   "support": "Đọc một điểm ngược lại thành cặp giờ–giá trị."
+  },
+  {
+   "title": "So hai ngày",
+   "question": "Ngày A là 26,28,30; ngày B là 25,29,29 ở cùng các giờ. Khi nào B cao hơn?",
+   "demo": "Vẽ hai đường cùng trục, thêm chú giải màu hoặc kiểu nét.",
+   "task": "Tính chênh tại từng giờ rồi chọn một so sánh có dẫn số.",
+   "criterion": "10h, B cao hơn 1 °C; không kết luận B cao hơn cả ngày.",
+   "materials": "Giấy kẻ trục giờ–°C hoặc bảng tính; ký hiệu NA cho lần thiếu.",
+   "support": "Đọc một điểm ngược lại thành cặp giờ–giá trị."
+  },
+  {
+   "title": "Đánh dấu ngoại lệ",
+   "question": "Bảng có 27, 28, 58, 29 °C. Ta nên xóa ngay 58 không?",
+   "demo": "Khoanh giá trị bất thường, ghi nguồn và đề nghị đo hoặc kiểm bản ghi.",
+   "task": "Hai bạn phân biệt số nghi ngờ với số đã xác nhận sai, giữ bản gốc.",
+   "criterion": "Em đánh dấu đúng 58 và nêu cách xác minh trước khi sửa.",
+   "materials": "Giấy kẻ trục giờ–°C hoặc bảng tính; ký hiệu NA cho lần thiếu.",
+   "support": "Đọc một điểm ngược lại thành cặp giờ–giá trị."
+  },
+  {
+   "title": "Giải thích vì sao thiếu số khác số 0",
+   "question": "Đường rơi về 0 ở 10h trong khi lớp quên đo. Biểu đồ kể sai chuyện gì?",
+   "demo": "So một bản vẽ điểm 0 với một bản chừa khoảng trống và ghi chú.",
+   "task": "Em sửa biểu đồ, đọc lại điều có thể nói về khoảng 8–12h.",
+   "criterion": "Không có điểm tại 10h; em chỉ kết luận từ các điểm đã đo.",
+   "materials": "Giấy kẻ trục giờ–°C hoặc bảng tính; ký hiệu NA cho lần thiếu.",
+   "support": "Đọc một điểm ngược lại thành cặp giờ–giá trị."
+  },
+  {
+   "title": "Đọc nhận xét mẫu về bảng",
+   "question": "Một lời nhận xét mẫu nói “nhiệt độ luôn tăng”. Bảng 26,30,28 có ủng hộ không?",
+   "demo": "GV đọc lời nhận xét như một giả thuyết, chỉ từng cặp thời gian.",
+   "task": "Hai em dùng mũi tên lên/xuống để kiểm với số liệu.",
+   "criterion": "Cặp 30 xuống 28 bác bỏ chữ “luôn”.",
+   "materials": "Bảng đo và lời nhận xét mẫu do giáo viên chuẩn bị.",
+   "support": "Tách mệnh đề có số liệu khỏi câu giải thích nguyên nhân."
+  },
+  {
+   "title": "Gạch chân phát biểu kiểm chứng được",
+   "question": "Trong câu “12h nóng nhất vì sân đông”, phần nào kiểm được bằng bảng nhiệt độ?",
+   "demo": "Tách mệnh đề xếp hạng số với giả thuyết nguyên nhân.",
+   "task": "Với 26 lúc 8h, 28 lúc 10h, 30 lúc 12h, gạch phần kiểm được.",
+   "criterion": "12h cao nhất trong ba mốc; bảng không ghi số người ngoài sân.",
+   "materials": "Bảng đo và lời nhận xét mẫu do giáo viên chuẩn bị.",
+   "support": "Tách mệnh đề có số liệu khỏi câu giải thích nguyên nhân."
+  },
+  {
+   "title": "Tìm một phản ví dụ",
+   "question": "Cần mấy ví dụ trái để bác bỏ “ngày nào cũng nóng hơn buổi sáng ở mọi giờ sau đó”?",
+   "demo": "GV đưa ngày có 08h 27 và 10h 26, cho em chỉ đúng cặp phản ví dụ.",
+   "task": "Em tìm thêm một cặp bác bỏ trong bảng 25,28,24 rồi ghi giờ.",
+   "criterion": "Cặp 8h 25 và 12h 24 đủ cho thấy phát biểu quá rộng.",
+   "materials": "Bảng đo và lời nhận xét mẫu do giáo viên chuẩn bị.",
+   "support": "Tách mệnh đề có số liệu khỏi câu giải thích nguyên nhân."
+  },
+  {
+   "title": "Viết lại nhận xét",
+   "question": "Hãy thay lời khẳng định “lớp luôn nóng” bằng câu người khác kiểm được.",
+   "demo": "GV dùng cấu trúc “trong các lần đo…, giá trị… tại…”.",
+   "task": "Viết lại từ bảng 26,28,30 và nhờ bạn tra đúng hàng làm bằng chứng.",
+   "criterion": "Câu nêu thời điểm, đơn vị, số liệu và giới hạn trong mẫu đã đo.",
+   "materials": "Bảng đo và lời nhận xét mẫu do giáo viên chuẩn bị.",
+   "support": "Tách mệnh đề có số liệu khỏi câu giải thích nguyên nhân."
+  },
+  {
+   "title": "Nêu dữ liệu cần đo thêm",
+   "question": "Muốn biết mở cửa sổ có liên quan tới nhiệt độ, còn thiếu cột nào?",
+   "demo": "GV tách yếu tố cửa, giờ và điều kiện ngoài trời; cùng lớp chọn cách ghi.",
+   "task": "Đề xuất hai lượt đo cùng giờ ở ngày khác, ghi trạng thái cửa và môi trường.",
+   "criterion": "Em nêu dữ liệu cần bổ sung và chưa khẳng định quan hệ nguyên nhân từ ba số.",
+   "materials": "Bảng đo và lời nhận xét mẫu do giáo viên chuẩn bị.",
+   "support": "Tách mệnh đề có số liệu khỏi câu giải thích nguyên nhân."
+  },
+  {
+   "title": "Chốt người dùng và tiêu chí thành công",
+   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
+   "task": "Thống nhất người đọc là bạn trực lớp; hỏi bạn cần giờ, đơn vị và cách báo thiếu nào để đọc trạm.",
+   "criterion": "Tiêu chí có bảng giờ–°C, giá trị thiếu, thủ tục được gọi lại và kết luận dẫn số.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Phác thảo cá nhân và đọc thử",
+   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
+   "task": "Phác đường cảm biến → gói dữ liệu → thủ tục ghi → bảng → biểu đồ. Cho bạn theo một số đo xuyên suốt.",
+   "criterion": "Sơ đồ cho biết nơi ghi đơn vị và nơi phát hiện lần đo thiếu.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Làm bản đầu cho một trường hợp",
+   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
+   "task": "Đưa một gói 08h,26 °C vào thủ tục ghi, kiểm hàng bảng và điểm trên đồ thị.",
+   "criterion": "Bảng và đồ thị đều đọc lại đúng 08h,26 °C.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Hoàn thiện luồng chính",
+   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
+   "task": "Gọi cùng thủ tục cho 08h 26, 10h 28, 12h 30. Hai bạn chia kiểm bảng và biểu đồ rồi đổi việc.",
+   "criterion": "Ba hàng đúng thời gian, đơn vị; kết luận “12h cao nhất trong ba lần đo” có số 30 °C.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Thử một tình huống khác mẫu",
+   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
+   "task": "Thay lần 10h bằng gói thiếu số đo, giữ các giờ còn lại; dự kiến hình dạng biểu đồ và số lần có dữ liệu.",
+   "criterion": "Đánh dấu NA và khoảng trống ở 10h, còn hai điểm; không tự tạo mức 0.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Quan sát người dùng thử",
+   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
+   "task": "Mời bạn đọc giờ nóng nhất và tìm lần không đo được. Quan sát nhầm lẫn giữa khoảng trống và số 0.",
+   "criterion": "Em ghi lại đúng chỗ nhãn trục, chú giải hoặc dữ liệu khiến bạn phải hỏi.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Sửa lỗi và kiểm tra lại",
+   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
+   "task": "Sửa biểu đồ đã vẽ NA thành 0. Chạy lại cả bảng đủ và bảng thiếu, giữ hai hình để so.",
+   "criterion": "Bảng đủ vẫn có ba điểm, bảng thiếu chỉ có hai điểm thực và ghi chú.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Nghiệm thu theo tiêu chí của lớp",
+   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
+   "task": "Nhóm kiểm xem thủ tục nào dùng lại, bảng có đơn vị không, kết luận có trích hàng số liệu không.",
+   "criterion": "Nộp bảng, biểu đồ, hai lời gọi cùng thủ tục và một kết luận có giờ, số, đơn vị.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Trình diễn và giải thích cá nhân",
+   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
+   "task": "Từng em trình bày một điểm trên đồ thị từ gói ban đầu tới bảng rồi giải thích một giới hạn của nhận xét.",
+   "criterion": "Nêu trọn cặp giờ–°C và không suy ra nhiệt độ của giờ chưa đo.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+  },
+  {
+   "title": "Thử thách thay đổi độc lập",
+   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
+   "task": "Tự bỏ lần 10h khỏi bảng 26,28,30; sửa biểu đồ và thay lời “tăng ở mọi mốc” bằng nhận xét có căn cứ.",
+   "criterion": "Còn 26 °C lúc 8h và 30 °C lúc 12h; không khẳng định diễn biến ở 10h.",
+   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
+   "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."
+  }
+ ],
+ "cards": [
+  [
+   "Số liệu giả lập để nhập ngay",
+   "Giờ 08:00 / 10:00 / 12:00. Ngày A 26 / 28 / 30 °C. Ngày B 25 / 29 / 29 °C. Bản thay đổi của ngày A 26 / NA / 30 °C. Dùng cùng thang trục khi so hai ngày."
+  ],
+  [
+   "Mẫu thẻ gói và thủ tục",
+   "Đích BẢNG-A; lần đo 10:00; gói 1/3 chứa giờ, gói 2/3 chứa 28, gói 3/3 chứa °C. Nếu thiếu 2/3, ghi đang chờ hoặc NA theo quy ước. Thủ tục ghi(giờ, t) thêm một hàng, giữ nguyên đơn vị đã chuẩn hóa."
+  ],
+  [
+   "Câu chữa mẫu",
+   "10h, B cao hơn A đúng 1 °C. Khi A thiếu dữ liệu lúc 10h, không tính được chênh lệch cho mốc đó. Với hai lần A còn lại, trung bình là 28 °C; đó là trung bình hai quan sát, không phải số đo lúc 10h."
+  ]
+ ]
+};
+window.courses[5].activities = [
+ [
+  "Nhiệt kế hiển thị 26 °C. Đại lượng đo là gì?",
+  "Nhiệt độ",
+  "Độ dài",
+  "Thời gian"
+ ],
+ [
+  "Dòng nào có đủ giờ, số đo và đơn vị?",
+  "08:00 • 26 °C",
+  "26",
+  "Buổi sáng"
+ ],
+ [
+  "Đổi người đo, muốn so kết quả công bằng nên giữ gì?",
+  "Cùng vị trí, thời điểm và dụng cụ",
+  "Đổi cả nhiệt kế lẫn phòng",
+  "Bỏ đơn vị"
+ ],
+ [
+  "Ô 10h chưa có số đo. Ghi gì để phân biệt với 0 °C?",
+  "NA – thiếu số đo",
+  "0 °C",
+  "30 °C theo dự đoán"
+ ],
+ [
+  "Bảng nào sẵn sàng so hai ngày?",
+  "Cùng đơn vị, giờ rõ, ô thiếu có ký hiệu",
+  "Trộn °C và °F không ghi đơn vị",
+  "Xóa hết cột thời gian"
+ ],
+ [
+  "Trong mô hình lớp, ai phát gói đầu tiên từ phép đo?",
+  "Cảm biến gửi",
+  "Bảng nhận",
+  "Màn hình đang tắt"
+ ],
+ [
+  "Gói cần tới BẢNG-A. Thông tin nào ghi trên phong bì?",
+  "Địa chỉ đích BẢNG-A",
+  "Màu áo người gửi",
+  "Số ghế trong lớp"
+ ],
+ [
+  ">Chạm các gói theo đúng thứ tự để ghép bản ghi.",
+  "1/3 • 10:00",
+  "2/3 • 28",
+  "3/3 • °C"
+ ],
+ [
+  "Đã nhận 1/3 và 3/3. Cần xin lại gói nào?",
+  "2/3",
+  "1/3",
+  "3/3"
+ ],
+ [
+  ">Đi theo một số đo từ nơi sinh ra đến nơi hiển thị.",
+  "Cảm biến",
+  "Đường truyền",
+  "Bảng nhận"
+ ],
+ [
+  "Đọc được 28 °C rồi thêm hàng vào bảng. Đâu là bước ghi?",
+  "Thêm hàng vào bảng",
+  "Nhìn nhiệt kế",
+  "Chọn vị trí đo"
+ ],
+ [
+  "Tên khối nào nói rõ việc lưu phép đo?",
+  "ghi_so_do",
+  "viec_1",
+  "khoi_x"
+ ],
+ [
+  "Gọi ghi(10:00, 28), tham số nhiệt độ nhận giá trị nào?",
+  "28",
+  "10:00",
+  "Tên hàm"
+ ],
+ [
+  "#Mỗi lần gọi ghi thêm một hàng. Gọi ba lần vào bảng rỗng, được mấy hàng?",
+  "3"
+ ],
+ [
+  "Một số đo ghi °F trong cột °C. Làm gì để so được?",
+  "Đổi giá trị về cùng đơn vị",
+  "Chỉ thay chữ F bằng C",
+  "Xóa cột giờ"
+ ],
+ [
+  "Biểu đồ nhiệt độ theo giờ dùng trục ngang nào?",
+  "Thời gian",
+  "Tên người đo",
+  "Nhiệt độ cao nhất"
+ ],
+ [
+  "Dữ liệu 26, 28, 30 °C theo giờ tăng. Đường biểu diễn thế nào?",
+  "Đi lên",
+  "Đi xuống",
+  "Nằm ngang"
+ ],
+ [
+  "#Lúc 10h, A là 28 °C và B là 29 °C. B cao hơn A mấy độ?",
+  "1"
+ ],
+ [
+  "Dãy 26, 28, 80 °C trong lớp có một số khác thường. Nên làm gì?",
+  "Kiểm lại nguồn và phép đo 80",
+  "Đổi thành 30 ngay",
+  "Xóa mọi số đo"
+ ],
+ [
+  "Tại sao không điền 0 khi mất gói đo?",
+  "0 °C cũng là một số đo có nghĩa",
+  "0 và thiếu luôn giống nhau",
+  "0 không phải số"
+ ],
+ [
+  "Bảng chỉ có ba thời điểm. Câu nào kiểm được trực tiếp?",
+  "12h ngày A đo 30 °C",
+  "Mọi ngày đều nóng",
+  "Ngày mai chắc chắn 30 °C"
+ ],
+ [
+  "Để kiểm “B cao hơn A lúc 10h”, đọc cặp nào?",
+  "28 và 29 ở cùng mốc 10h",
+  "26 và 30 khác giờ",
+  "Chỉ số cao nhất"
+ ],
+ [
+  "Nhận xét “B lúc nào cũng nóng hơn A”. 08h A=26, B=25 cho thấy gì?",
+  "Có phản ví dụ lúc 08h",
+  "Nhận xét luôn đúng",
+  "Cả hai đều 25"
+ ],
+ [
+  "B ngày thứ hai cao hơn A ở 10h. Viết lại sao cho vừa với bằng chứng?",
+  "B cao hơn A tại 10h trong bảng",
+  "B luôn cao hơn A",
+  "B cao hơn mọi ngày sau"
+ ],
+ [
+  "Muốn tìm mức nóng nhất cả buổi chiều, cần bổ sung gì?",
+  "Số đo ở các thời điểm buổi chiều",
+  "Chỉ tên người nhập",
+  "Thêm màu cho biểu đồ"
+ ]
+];

@@ -1,0 +1,496 @@
+window.courses[8] = {
+ "name": "Lớp 8",
+ "title": "Ứng dụng web và quyền truy cập",
+ "goal": "Hai tài khoản chỉ sửa được đăng ký của mình; thao tác gửi lặp và trường trống có phản hồi rõ.",
+ "minutes": 45,
+ "modules": [
+  "Web và mạng",
+  "Biểu mẫu",
+  "Dữ liệu đăng ký",
+  "Quyền",
+  "Đánh giá gợi ý AI",
+  "Đồ án và đánh giá cá nhân"
+ ],
+ "lessons": [
+  {
+   "title": "Vẽ trình duyệt và máy chủ",
+   "question": "Khi bấm xem danh sách CLB, phần nào vẽ trang và phần nào lấy danh sách?",
+   "demo": "GV dùng ba thẻ trình duyệt, máy chủ, kho dữ liệu. Lần theo yêu cầu xem C01 rồi phản hồi về.",
+   "task": "Hai em chuyển phong bì “xem CLB” và phiếu danh sách theo sơ đồ, đổi vai.",
+   "criterion": "Vẽ được hai chiều trao đổi và chỉ đúng nơi đọc dữ liệu.",
+   "materials": "Sơ đồ giấy, trình duyệt và ứng dụng đăng ký nội bộ do GV chuẩn bị.",
+   "support": "Cho một em làm trình duyệt và một em làm máy chủ."
+  },
+  {
+   "title": "Theo dấu yêu cầu trang",
+   "question": "Vì sao đã bấm mà trang chưa hiện danh sách ngay?",
+   "demo": "Đặt thẻ theo chuỗi bấm liên kết, gửi yêu cầu, xử lý, trả kết quả, hiển thị.",
+   "task": "Xáo năm thẻ cho bạn xếp lại. Gắn một dấu khi máy chủ nhận và một dấu khi trang vẽ xong.",
+   "criterion": "Em phân biệt được lúc gửi với lúc nhận phản hồi.",
+   "materials": "Sơ đồ giấy, trình duyệt và ứng dụng đăng ký nội bộ do GV chuẩn bị.",
+   "support": "Cho một em làm trình duyệt và một em làm máy chủ."
+  },
+  {
+   "title": "So đường dẫn và dữ liệu gửi",
+   "question": "Trong phiếu đường dẫn /dang-ky và dữ liệu CLB=C01, phần nào cho biết việc cần xử lý?",
+   "demo": "GV phân biệt đích của biểu mẫu với giá trị người dùng chọn, bằng phong bì và phiếu bên trong.",
+   "task": "Đổi C01 thành C02 trên phiếu, giữ nguyên điểm tiếp nhận. Đổi vai mô tả điều thay đổi.",
+   "criterion": "Hai đăng ký dùng cùng nơi xử lý nhưng nội dung lựa chọn khác.",
+   "materials": "Sơ đồ giấy, trình duyệt và ứng dụng đăng ký nội bộ do GV chuẩn bị.",
+   "support": "Cho một em làm trình duyệt và một em làm máy chủ."
+  },
+  {
+   "title": "Giải thích phản hồi lỗi",
+   "question": "Nếu phòng CLB đã đóng đăng ký, thông báo nào giúp người dùng làm tiếp?",
+   "demo": "So ba phản hồi giả “thành công”, “CLB đã đóng” và “tạm thời chưa nhận được phản hồi”.",
+   "task": "Ghép phản hồi với trạng thái lưu và hành động hợp lý của người dùng.",
+   "criterion": "Em phân biệt kết quả bị từ chối với chưa biết kết quả, tránh hiển thị thành công sai.",
+   "materials": "Sơ đồ giấy, trình duyệt và ứng dụng đăng ký nội bộ do GV chuẩn bị.",
+   "support": "Cho một em làm trình duyệt và một em làm máy chủ."
+  },
+  {
+   "title": "Mô phỏng chậm mạng",
+   "question": "Nếu phản hồi về muộn sau hai nhịp, người dùng có nghĩ phải gửi lần nữa không?",
+   "demo": "GV đóng vai máy chủ giữ phiếu hai nhịp; người dùng quan sát trạng thái “đang gửi”.",
+   "task": "Thử trên mô hình giấy một lượt nhanh và một lượt chậm. Đề xuất cách hiển thị trong lúc chờ.",
+   "criterion": "Cả hai chỉ xác nhận sau khi nhận kết quả; có chỉ dẫn rõ trong lúc chờ.",
+   "materials": "Sơ đồ giấy, trình duyệt và ứng dụng đăng ký nội bộ do GV chuẩn bị.",
+   "support": "Cho một em làm trình duyệt và một em làm máy chủ."
+  },
+  {
+   "title": "Tạo form tên CLB",
+   "question": "Form chọn CLB cần ô nào và hành động nào để hoàn tất?",
+   "demo": "GV phác một nhãn “Câu lạc bộ”, danh sách lựa chọn và nút “Đăng ký”.",
+   "task": "Tạo form HTML đơn giản trên mã khung hoặc dựng giấy, mời bạn chọn C01.",
+   "criterion": "Bạn mới nhận ra nơi chọn và hành động gửi, tên CLB được giữ trong dữ liệu.",
+   "materials": "Mẫu form có nhãn CLB, nút Gửi, dòng trạng thái; có thể mô phỏng trên giấy.",
+   "support": "Mời bạn thao tác chỉ bằng Tab, Enter."
+  },
+  {
+   "title": "Đặt nhãn rõ cho ô nhập",
+   "question": "Nếu chỉ có chữ gợi ý mờ trong ô, sau khi gõ còn biết ô dùng để làm gì?",
+   "demo": "Nối label với id của trường chọn CLB bằng thuộc tính for; thử bấm lên nhãn.",
+   "task": "Bạn kiểm tra form khi ô trống, đã nhập và khi dùng bàn phím.",
+   "criterion": "Nhãn vẫn hiện sau khi nhập và tập trung được vào đúng trường.",
+   "materials": "Mẫu form có nhãn CLB, nút Gửi, dòng trạng thái; có thể mô phỏng trên giấy.",
+   "support": "Mời bạn thao tác chỉ bằng Tab, Enter."
+  },
+  {
+   "title": "Kiểm tra trường trống",
+   "question": "Bấm gửi khi chưa chọn CLB, trang nên đổi dữ liệu hay nhắc gì?",
+   "demo": "GV đặt lựa chọn đầu trống, kiểm tra ở giao diện và quy tắc ở máy chủ mẫu.",
+   "task": "Em thử để trống rồi chọn C02 trong cùng form, quan sát có hàng mới ở mỗi lượt không.",
+   "criterion": "Lượt trống báo ngay trường cần chọn và không tạo hàng; C02 hợp lệ lưu một hàng.",
+   "materials": "Mẫu form có nhãn CLB, nút Gửi, dòng trạng thái; có thể mô phỏng trên giấy.",
+   "support": "Mời bạn thao tác chỉ bằng Tab, Enter."
+  },
+  {
+   "title": "Hiển thị kết quả đăng ký",
+   "question": "Một thông báo “xong” có đủ để biết vừa đăng ký CLB nào không?",
+   "demo": "Phản hồi mẫu từ máy chủ chứa mã CLB và trạng thái. Màn hình lấy tên tương ứng để xác nhận.",
+   "task": "Nhóm thử C01 rồi C02 cho hai hồ sơ giả; đối chiếu thông báo với bảng lưu.",
+   "criterion": "Xác nhận nêu đúng CLB đã lưu và không hiện khi thao tác chưa thành công.",
+   "materials": "Mẫu form có nhãn CLB, nút Gửi, dòng trạng thái; có thể mô phỏng trên giấy.",
+   "support": "Mời bạn thao tác chỉ bằng Tab, Enter."
+  },
+  {
+   "title": "Thử bằng bàn phím",
+   "question": "Không dùng chuột, một bạn hoàn thành form theo thứ tự nào?",
+   "demo": "GV chỉ Tab để chuyển vùng, phím mũi tên để chọn, Enter để gửi.",
+   "task": "Một em thao tác bằng bàn phím, em kia ghi vị trí mất dấu tiêu điểm. Chỉnh nhãn hoặc thứ tự.",
+   "criterion": "Đi từ trường chọn tới nút gửi được và luôn biết điều khiển đang được chọn.",
+   "materials": "Mẫu form có nhãn CLB, nút Gửi, dòng trạng thái; có thể mô phỏng trên giấy.",
+   "support": "Mời bạn thao tác chỉ bằng Tab, Enter."
+  },
+  {
+   "title": "Đặt mã học sinh giả",
+   "question": "Hai học sinh giả cùng tên An. Dữ liệu dùng gì để phân biệt?",
+   "demo": "Cho H01 và H02 cùng tên hiển thị. Hệ thống lấy mã người dùng từ phiên đã xác thực.",
+   "task": "Tạo hai thẻ hồ sơ và đăng ký C01 cho từng thẻ, so hai dòng.",
+   "criterion": "Hai mã học sinh khác nhau vẫn đại diện hai đăng ký dù tên giống.",
+   "materials": "Hai CLB C01/C02, hai học sinh giả H01/H02, bảng đăng ký.",
+   "support": "Dùng khóa cặp học sinh–CLB để nhận ra lượt gửi lặp."
+  },
+  {
+   "title": "Tách bảng CLB và thành viên",
+   "question": "Nếu tên CLB đổi, có cần sửa tên trên từng bản đăng ký không?",
+   "demo": "Tách bảng CLB(ma,ten) và bảng DangKy(ma_hs,ma_clb). Nối bằng mã.",
+   "task": "Đổi tên C01 trong bảng CLB rồi dựng lại danh sách của H01.",
+   "criterion": "Tên hiển thị đổi theo danh mục, liên kết đăng ký giữ nguyên C01.",
+   "materials": "Hai CLB C01/C02, hai học sinh giả H01/H02, bảng đăng ký.",
+   "support": "Dùng khóa cặp học sinh–CLB để nhận ra lượt gửi lặp."
+  },
+  {
+   "title": "Lưu lượt đăng ký",
+   "question": "Làm sao chứng minh một lượt đăng ký đã được lưu chứ không chỉ hiện trên màn hình?",
+   "demo": "GV lưu cặp H01,C01 vào kho mẫu dưới phiên H01 rồi tải lại qua giao diện lớp.",
+   "task": "Bạn ghi bảng trước/sau và so thông báo với danh sách sau khi mở lại.",
+   "criterion": "Chỉ thêm một dòng đúng khóa và vẫn thấy sau khi tải lại.",
+   "materials": "Hai CLB C01/C02, hai học sinh giả H01/H02, bảng đăng ký.",
+   "support": "Dùng khóa cặp học sinh–CLB để nhận ra lượt gửi lặp."
+  },
+  {
+   "title": "Từ chối mã CLB lạ",
+   "question": "Danh mục chỉ có C01 và C02. Bản ghi nhập từ tệp mẫu chứa C99 xử lý sao?",
+   "demo": "Dùng quy tắc mã CLB phải có trong danh mục và trả lý do rõ khi kiểm phiếu mẫu.",
+   "task": "Cặp em xét tệp giả gồm C02, C99 và trường trống bằng bộ kiểm do GV cung cấp.",
+   "criterion": "Chỉ C02 được ghi; hai dòng còn lại có lý do khác nhau và không thêm dữ liệu.",
+   "materials": "Hai CLB C01/C02, hai học sinh giả H01/H02, bảng đăng ký.",
+   "support": "Dùng khóa cặp học sinh–CLB để nhận ra lượt gửi lặp."
+  },
+  {
+   "title": "Xử lý bấm gửi hai lần",
+   "question": "Người dùng bấm đăng ký hai lần cho cùng CLB, cần có bao nhiêu hàng?",
+   "demo": "GV đặt khóa duy nhất cho cặp mã HS–CLB ở nơi lưu và thông báo “đã đăng ký” cho lượt lặp.",
+   "task": "Dùng hai thẻ yêu cầu H01,C01 liên tiếp, sau đó thẻ H01,C02.",
+   "criterion": "Kho có hai hàng khác CLB; thẻ lặp không tạo bản sao.",
+   "materials": "Hai CLB C01/C02, hai học sinh giả H01/H02, bảng đăng ký.",
+   "support": "Dùng khóa cặp học sinh–CLB để nhận ra lượt gửi lặp."
+  },
+  {
+   "title": "Lập ma trận người dùng và giáo viên",
+   "question": "H01 cần quyền nào để sửa lựa chọn của mình? Giáo viên phụ trách cần xem gì?",
+   "demo": "Vẽ hàng vai trò và cột xem của mình, sửa của mình, xem danh sách phụ trách. Chốt phạm vi theo đề lớp.",
+   "task": "Điền ma trận giấy bằng dấu cho phép/từ chối, gắn một lý do cho từng quyền mở rộng.",
+   "criterion": "Em giải thích được một quyền hợp lý cho mỗi vai và một quyền cần từ chối.",
+   "materials": "Hai hồ sơ thử và vai giáo viên, thẻ quyền xem/sửa của từng vai.",
+   "support": "Tô hàng dữ liệu theo người sở hữu và đối chiếu bảng quyền."
+  },
+  {
+   "title": "Giới hạn dữ liệu trả về",
+   "question": "Màn hình “của tôi” cần những trường nào để học sinh biết CLB đã chọn?",
+   "demo": "Đối chiếu phiếu phản hồi mẫu với nhu cầu: tên CLB và trạng thái của người đang dùng.",
+   "task": "Gạch trường thừa và các hàng của hồ sơ khác khỏi bản thiết kế, so với ma trận đã chốt.",
+   "criterion": "Phiếu của H01 chỉ chứa thông tin đăng ký cần thiết của H01.",
+   "materials": "Hai hồ sơ thử và vai giáo viên, thẻ quyền xem/sửa của từng vai.",
+   "support": "Tô hàng dữ liệu theo người sở hữu và đối chiếu bảng quyền."
+  },
+  {
+   "title": "Kiểm tra người sở hữu khi cập nhật",
+   "question": "Vì sao nút Sửa trên màn hình chưa đủ để quyết định việc được ghi?",
+   "demo": "GV lần qua mã giả nhận danh tính từ phiên, kiểm chủ sở hữu ở máy chủ rồi mới cập nhật.",
+   "task": "Em mô phỏng kiểm tra bằng thẻ phiên và thẻ bản ghi, ghi quyết định trước khi lật trạng thái.",
+   "criterion": "Chỉ khi có phiên hợp lệ và chủ sở hữu phù hợp mới ghi; các ca bị từ chối giữ nguyên dữ liệu.",
+   "materials": "Hai hồ sơ thử và vai giáo viên, thẻ quyền xem/sửa của từng vai.",
+   "support": "Tô hàng dữ liệu theo người sở hữu và đối chiếu bảng quyền."
+  },
+  {
+   "title": "Thử hai tài khoản mẫu theo kịch bản giáo viên",
+   "question": "Sau khi đổi từ H01 sang H02, màn hình phải thay đổi gì?",
+   "demo": "GV cấp hai tài khoản thử dùng qua các luồng đăng nhập bình thường và danh sách tác vụ đã định.",
+   "task": "Mỗi bạn đăng ký một CLB bằng tài khoản của mình, đăng xuất, đổi người, so danh sách và quyền hiển thị.",
+   "criterion": "H01 thấy/sửa đăng ký của mình, H02 thấy/sửa phần riêng; ghi rõ ca nào mới được kiểm trên giao diện.",
+   "materials": "Hai hồ sơ thử và vai giáo viên, thẻ quyền xem/sửa của từng vai.",
+   "support": "Tô hàng dữ liệu theo người sở hữu và đối chiếu bảng quyền."
+  },
+  {
+   "title": "Ghi kết quả mong đợi và thực tế",
+   "question": "Một phép thử quyền cần ghi gì bên cạnh chữ “đạt”?",
+   "demo": "GV làm mẫu một hàng vai, bản ghi, hành động được giao, dự kiến, thực tế, tình trạng sau thử.",
+   "task": "Từ phiếu thử GV cung cấp, điền cả ca cho phép và ca từ chối rồi đối chiếu ma trận.",
+   "criterion": "Mỗi kết luận có bằng chứng kết quả và trạng thái dữ liệu sau xử lý.",
+   "materials": "Hai hồ sơ thử và vai giáo viên, thẻ quyền xem/sửa của từng vai.",
+   "support": "Tô hàng dữ liệu theo người sở hữu và đối chiếu bảng quyền."
+  },
+  {
+   "title": "Đọc hai đoạn xử lý form",
+   "question": "Hai đoạn xử lý form cùng ghi đăng ký. Nên đọc theo thứ tự nào?",
+   "demo": "GV đưa hai sơ đồ mã giả: nhận → kiểm phiên → kiểm CLB → lưu; nhận → chỉ kiểm CLB → lưu. Tô điểm quyết định.",
+   "task": "Cặp em đánh dấu nguồn danh tính và nơi bắt đầu ghi ở mỗi sơ đồ.",
+   "criterion": "Em chỉ đúng sơ đồ đã xác nhận người dùng trước khi lưu.",
+   "materials": "Hai phiếu mã giả do GV soạn, bộ ca hợp lệ và bị từ chối đã có sẵn.",
+   "support": "Đối chiếu từng quyết định với yêu cầu xác thực/ủy quyền phía máy chủ."
+  },
+  {
+   "title": "Tìm đoạn bỏ qua xác thực",
+   "question": "Khi đọc phiếu thiết kế, ở đâu thiếu bước biết ai đang gửi?",
+   "demo": "So yêu cầu “có phiên hợp lệ” với các bước trong hai phiếu mã của GV.",
+   "task": "Học sinh khoanh bước còn thiếu trên giấy rồi viết điều kiện bảo vệ trước thao tác thay đổi.",
+   "criterion": "Bản nhận xét nêu rõ thiếu xác thực ở máy chủ và kết quả cần có khi thiếu phiên.",
+   "materials": "Hai phiếu mã giả do GV soạn, bộ ca hợp lệ và bị từ chối đã có sẵn.",
+   "support": "Đối chiếu từng quyết định với yêu cầu xác thực/ủy quyền phía máy chủ."
+  },
+  {
+   "title": "Chọn cách sửa",
+   "question": "Giữa thêm lời nhắc trên màn hình và kiểm tra phiên ở nơi ghi, thay đổi nào bảo vệ dữ liệu?",
+   "demo": "GV mô hình hóa ranh giới giao diện–máy chủ và điều kiện kiểm chủ sở hữu.",
+   "task": "Học sinh sắp các thẻ xác thực, kiểm quyền, kiểm dữ liệu, ghi, phản hồi; giải thích hai thẻ đầu.",
+   "criterion": "Bản thiết kế bảo đảm điều kiện quyền và dữ liệu được kiểm trước khi ghi.",
+   "materials": "Hai phiếu mã giả do GV soạn, bộ ca hợp lệ và bị từ chối đã có sẵn.",
+   "support": "Đối chiếu từng quyết định với yêu cầu xác thực/ủy quyền phía máy chủ."
+  },
+  {
+   "title": "Chạy bộ ca thử trên lớp",
+   "question": "Bộ minh chứng cho bản sửa có cần cả ca đăng ký hợp lệ không?",
+   "demo": "GV phát bốn phiếu giả đã định: phiên hợp lệ, thiếu phiên, sai mã CLB và gửi lặp.",
+   "task": "Chạy bộ kiểm chức năng do GV cung cấp hoặc diễn bằng thẻ; đối chiếu từng trạng thái với đáp án riêng.",
+   "criterion": "Ca hợp lệ vẫn ghi, thiếu phiên và sai mã không ghi, lượt lặp giữ một hàng.",
+   "materials": "Hai phiếu mã giả do GV soạn, bộ ca hợp lệ và bị từ chối đã có sẵn.",
+   "support": "Đối chiếu từng quyết định với yêu cầu xác thực/ủy quyền phía máy chủ."
+  },
+  {
+   "title": "Viết giải thích cho bạn mới",
+   "question": "Bạn mới hỏi “vì sao cùng tên An mà không sửa chung?”. Em giải thích bằng sơ đồ nào?",
+   "demo": "GV vẽ hai lớp tên hiển thị và mã hồ sơ; nối bản ghi với mã người sở hữu.",
+   "task": "Em viết hướng dẫn ba câu về đăng nhập, chọn CLB, sửa đăng ký rồi cho bạn thử đọc.",
+   "criterion": "Bạn đọc chỉ được nơi xác định chủ sở hữu và dự đoán đúng kết quả với hai mã khác nhau.",
+   "materials": "Hai phiếu mã giả do GV soạn, bộ ca hợp lệ và bị từ chối đã có sẵn.",
+   "support": "Đối chiếu từng quyết định với yêu cầu xác thực/ủy quyền phía máy chủ."
+  },
+  {
+   "title": "Chốt người dùng và tiêu chí thành công",
+   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
+   "task": "Đóng vai học sinh H01 đăng ký C01 và giáo viên xem danh sách phụ trách. Chốt dấu hiệu thành công qua giao diện.",
+   "criterion": "Tiêu chí gồm đăng ký hợp lệ, thông báo trống/lặp và mỗi người chỉ cập nhật đăng ký thuộc mình.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Phác thảo cá nhân và đọc thử",
+   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
+   "task": "Phác form → kiểm dữ liệu/phiên/quyền → lưu → xác nhận. Cho bạn xếp thẻ H01 và C01 lên từng bước.",
+   "criterion": "Sơ đồ phân biệt tên hiển thị, danh tính phiên và mã CLB.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Làm bản đầu cho một trường hợp",
+   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
+   "task": "Dùng giao diện lớp với tài khoản H01, chọn C01; so bảng ban đầu và sau khi mở lại qua cùng hồ sơ.",
+   "criterion": "Chỉ thêm cặp H01,C01, thông báo nêu đúng CLB.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Hoàn thiện luồng chính",
+   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
+   "task": "Nối xem, đăng ký, sửa lựa chọn của chính mình và đăng xuất. Đổi vai để H02 dùng luồng bình thường.",
+   "criterion": "Hai hồ sơ có danh sách riêng; đổi người dùng hiển thị đúng dữ liệu.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Thử một tình huống khác mẫu",
+   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
+   "task": "Chạy ca form trống, gửi lại đăng ký cũ và ca từ chối do GV cung cấp trong bộ kiểm. Ghi dự kiến trước.",
+   "criterion": "Trống báo cần chọn; lặp giữ một hàng; ca từ chối không thay đổi dữ liệu.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Quan sát người dùng thử",
+   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
+   "task": "Bạn mới thao tác chỉ bằng bàn phím với tài khoản của mình. Tác giả ghi chỗ mất dấu hoặc nhầm thông báo.",
+   "criterion": "Tái hiện được đường Tab và kết quả ở đúng điều khiển gặp vấn đề.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Sửa lỗi và kiểm tra lại",
+   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
+   "task": "Sửa phản hồi gửi lặp để phân biệt “đã có” với “vừa thêm”. Thử lần đầu rồi gửi lại cùng lựa chọn.",
+   "criterion": "Lần đầu thêm một hàng, lượt hai giữ số hàng và phản hồi rõ.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Nghiệm thu theo tiêu chí của lớp",
+   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
+   "task": "Nhóm kiểm dùng hai tài khoản giả và các phiếu sẵn của giáo viên, đối chiếu ma trận với kết quả cho phép/từ chối.",
+   "criterion": "Có bằng chứng về kiểm chủ sở hữu ở nơi lưu, phản hồi trống/lặp và trạng thái sau kiểm.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Trình diễn và giải thích cá nhân",
+   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
+   "task": "Từng em vẽ đường từ phiên H01 tới bản ghi sở hữu, giải thích một ca đúng và một quyết định từ chối.",
+   "criterion": "Giải thích được xác thực trả lời “ai” và quyền cập nhật phụ thuộc vào chủ bản ghi.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Đổi người sử dụng qua chức năng đăng xuất và đăng nhập bình thường."
+  },
+  {
+   "title": "Thử thách thay đổi độc lập",
+   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
+   "task": "Đặt H01 và H02 cùng tên hiển thị An. Dùng luồng chỉnh sửa của từng tài khoản theo kịch bản lớp và đối chiếu bảng quyền.",
+   "criterion": "Hai mã vẫn tách biệt, mỗi lượt chỉ đổi đăng ký của mình; kèm kết quả ca từ chối từ bộ kiểm đã cấp.",
+   "materials": "Ứng dụng mẫu của lớp, ma trận quyền và các hàng dữ liệu giả; chỉ dùng các thao tác giao diện được giao.",
+   "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."
+  }
+ ],
+ "cards": [
+  [
+   "Phiếu dữ liệu giả và quyền",
+   "H01 và H02 cùng tên An; C01 Cờ vua, C02 Mỹ thuật. Học sinh xem/sửa đăng ký của mình. Vai GV mẫu chỉ xem danh sách CLB được phân công. Mỗi quyết định dựa trên mã và quyền của phiên."
+  ],
+  [
+   "Luồng tham chiếu để duyệt thiết kế",
+   "Kiểm phiên → lấy mã người dùng của phiên → kiểm dữ liệu và quyền theo người sở hữu → ghi một lần → phản hồi. Khóa duy nhất cho cặp mã HS–CLB. Dùng thẻ mô phỏng hoặc mã khung nội bộ do GV cung cấp."
+  ],
+  [
+   "Thẻ nghiệm thu",
+   "A: H01 đăng ký C01 → một hàng. B: H01 gửi lại → vẫn một hàng. C: form trống → nhắc chọn, kho không đổi. D: H02 mở danh sách của mình → tách khỏi H01. E: bộ kiểm quyền mẫu với hai mã chủ khác nhau → từ chối, giữ nguyên dữ liệu."
+  ]
+ ]
+};
+window.courses[8].activities = [
+ [
+  "Khi mở danh sách CLB, thành phần nào vẽ trang cho học sinh?",
+  "Trình duyệt",
+  "Kho dữ liệu",
+  "Máy in"
+ ],
+ [
+  ">Xếp đường đi của một yêu cầu xem danh sách.",
+  "Trình duyệt gửi",
+  "Máy chủ xử lý",
+  "Trình duyệt hiện phản hồi"
+ ],
+ [
+  "Form gửi tới /dang-ky với CLB=C01. C01 biểu thị gì?",
+  "Giá trị CLB được chọn",
+  "Đường dẫn xử lý",
+  "Tên trình duyệt"
+ ],
+ [
+  "CLB đã đóng đăng ký. Nên hiện gì?",
+  "CLB đã đóng, hãy chọn CLB khác",
+  "Đã đăng ký thành công",
+  "Chưa bấm gửi"
+ ],
+ [
+  "Trong lúc chờ máy chủ, nhãn nào chính xác?",
+  "Đang gửi…",
+  "Đã ghi thành công",
+  "Đã bị từ chối"
+ ],
+ [
+  "Để hoàn tất chọn CLB, biểu mẫu cần gì?",
+  "Trường chọn CLB và nút đăng ký",
+  "Chỉ tiêu đề",
+  "Chỉ ảnh minh họa"
+ ],
+ [
+  "Thuộc tính for của label cần khớp với gì?",
+  "id của trường nhập",
+  "Màu của nút",
+  "Tên trang"
+ ],
+ [
+  "Gửi biểu mẫu chưa chọn CLB. Trạng thái đúng là gì?",
+  "Nhắc chọn CLB và giữ kho như cũ",
+  "Tạo đăng ký rỗng",
+  "Tự chọn ngẫu nhiên"
+ ],
+ [
+  "Máy chủ xác nhận đã lưu C02. Thông báo nên nêu gì?",
+  "Đã đăng ký C02",
+  "Đang đoán kết quả",
+  "Đã đăng ký C01"
+ ],
+ [
+  "Phím nào thường đưa tiêu điểm tới điều khiển kế tiếp?",
+  "Tab",
+  "Esc",
+  "Backspace"
+ ],
+ [
+  "Hai bạn cùng tên An. Hệ thống phân biệt bằng gì?",
+  "Mã học sinh riêng",
+  "Tên An",
+  "Tên CLB"
+ ],
+ [
+  "Đổi tên C01. Trường nào giữ liên kết đăng ký đúng?",
+  "Mã CLB C01",
+  "Tên mới gõ lại mọi nơi",
+  "Thứ tự trong danh sách"
+ ],
+ [
+  "Cách nào xác nhận một đăng ký đã lưu?",
+  "Mở lại và thấy đúng cặp mã học sinh–CLB",
+  "Chỉ có nút đổi màu",
+  "Chỉ có tiếng chuông"
+ ],
+ [
+  "Danh mục có C01, C02. Phiếu C99 cần xử lý thế nào?",
+  "Báo mã ngoài danh mục",
+  "Thêm đăng ký ngay",
+  "Đổi thành C01 âm thầm"
+ ],
+ [
+  "#Gửi hai lần cùng cặp H01–C01, quy tắc mỗi cặp một đăng ký. Có mấy hàng?",
+  "1"
+ ],
+ [
+  "Giáo viên phụ trách C01 cần xem danh sách nào?",
+  "Thành viên C01 được giao",
+  "Mọi hồ sơ của trường",
+  "Mật khẩu học sinh"
+ ],
+ [
+  "Trang “CLB của tôi” của H01 nên trả gì?",
+  "Tên CLB và trạng thái của H01",
+  "Địa chỉ nhà cả lớp",
+  "Đăng ký của mọi bạn"
+ ],
+ [
+  "Trước khi lưu thay đổi, bộ xử lý phải xác nhận gì?",
+  "Phiên hợp lệ và quyền trên bản ghi",
+  "Nút sửa có màu xanh",
+  "Tên hiển thị thật dài"
+ ],
+ [
+  "Sau khi H01 đăng xuất và H02 đăng nhập, trang cá nhân thuộc về ai?",
+  "H02",
+  "H01",
+  "Cả hai"
+ ],
+ [
+  "Phiếu kiểm quyền nên đối chiếu gì?",
+  "Dự kiến, kết quả thực tế và trạng thái sau xử lý",
+  "Chỉ chữ đạt",
+  "Chỉ màu nền"
+ ],
+ [
+  ">Xếp các bước theo thiết kế đăng ký của lớp.",
+  "Xác nhận phiên",
+  "Kiểm quyền và dữ liệu",
+  "Lưu đăng ký",
+  "Trả kết quả"
+ ],
+ [
+  "Trước khi ghi, bước nào xác định ai đang thực hiện?",
+  "Xác thực phiên ở máy chủ",
+  "Đổi màu nút",
+  "Ghi tên CLB lên màn hình"
+ ],
+ [
+  "Quyết định cho phép ghi cần đặt ở đâu?",
+  "Ở nơi xử lý và lưu dữ liệu",
+  "Chỉ ở lời nhắc giao diện",
+  "Trong tên tệp ảnh"
+ ],
+ [
+  "Bộ ca thử nào kiểm cả lượt hợp lệ và lượt cần từ chối?",
+  "Phiên hợp lệ, thiếu phiên và sai mã CLB",
+  "Chỉ đổi màu giao diện",
+  "Chỉ gửi cùng một ca đúng"
+ ],
+ [
+  "Hai bạn cùng tên An vẫn có đăng ký riêng vì sao?",
+  "Mỗi lượt gắn với mã người sở hữu",
+  "Tên An tự đổi theo giờ",
+  "Ai cũng sửa được mọi lượt"
+ ]
+];

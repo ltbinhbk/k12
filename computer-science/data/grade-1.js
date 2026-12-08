@@ -1,0 +1,495 @@
+window.courses[1] = {
+ "name": "Lớp 1",
+ "title": "Kể chuyện tương tác",
+ "goal": "Truyện có hai sự kiện, ba hành động và em dự đoán đúng phản hồi.",
+ "minutes": 35,
+ "modules": [
+  "Thiết bị",
+  "Sự kiện",
+  "Chuỗi lệnh",
+  "Hai nhân vật",
+  "Hình và giọng",
+  "Đồ án và đánh giá cá nhân"
+ ],
+ "lessons": [
+  {
+   "title": "Chỉ màn hình và nút bấm",
+   "question": "Đưa tranh máy tính bảng có nút tròn và màn hình. Chạm vào đâu để chọn nhân vật?",
+   "demo": "GV chỉ vùng hiển thị và nút điều khiển trên đúng thiết bị lớp dùng; với thẻ giấy, dùng miếng bìa làm màn hình.",
+   "task": "Một em nêu thao tác, em kia chỉ nơi thao tác và chỉ nơi thấy kết quả; đổi vai với nút phát.",
+   "criterion": "Em phân biệt được nơi bấm với hình xuất hiện sau khi bấm.",
+   "materials": "Thẻ màn hình, loa, bàn tay; một dự án ScratchJr có mèo và nhà.",
+   "support": "Để trẻ chỉ vào nút rồi diễn phản hồi bằng cử chỉ."
+  },
+  {
+   "title": "Ghép thao tác với âm thanh",
+   "question": "GV gắn tiếng chuông cho nhân vật mèo. Khi chạm mèo sẽ thấy hay nghe điều gì?",
+   "demo": "Làm mẫu một lần có tiếng và một lần tắt âm lượng. Vẫn quan sát được thao tác chạm ở cả hai lượt.",
+   "task": "Ghép thẻ bàn tay với thẻ tiếng chuông, thử lại khi bật tiếng và khi tắt tiếng.",
+   "criterion": "Em mô tả quan hệ chạm–phát âm và biết kiểm tra âm lượng nếu im lặng.",
+   "materials": "Thẻ màn hình, loa, bàn tay; một dự án ScratchJr có mèo và nhà.",
+   "support": "Để trẻ chỉ vào nút rồi diễn phản hồi bằng cử chỉ."
+  },
+  {
+   "title": "Phân loại đầu vào và đầu ra",
+   "question": "Cho bốn thẻ chạm, bấm cờ, tiếng vỗ tay và hình mèo di chuyển. Chia thành hai rổ ra sao?",
+   "demo": "Giải thích đầu vào là việc người dùng đưa cho máy; đầu ra là việc em thấy hoặc nghe sau đó.",
+   "task": "Mỗi cặp ghép một cặp đầu vào–đầu ra rồi đổi rổ cho bạn kiểm.",
+   "criterion": "Chạm và bấm cờ ở rổ đầu vào; âm thanh và chuyển động ở rổ đầu ra.",
+   "materials": "Thẻ màn hình, loa, bàn tay; một dự án ScratchJr có mèo và nhà.",
+   "support": "Để trẻ chỉ vào nút rồi diễn phản hồi bằng cử chỉ."
+  },
+  {
+   "title": "Lưu câu chuyện",
+   "question": "Hai câu chuyện đều có mèo, làm sao nhận ra bản của nhóm mình sau giờ học?",
+   "demo": "Tạo một trang có mèo và nhà. Minh họa cách đặt tên dự án Mèo-về-nhà rồi trở về danh sách dự án để lưu trong ScratchJr.",
+   "task": "Học sinh tạo một dấu riêng trên phông, đặt tên dễ nhận rồi thoát ra danh sách.",
+   "criterion": "Em chỉ đúng tên hoặc hình thu nhỏ của dự án đã lưu.",
+   "materials": "Thẻ màn hình, loa, bàn tay; một dự án ScratchJr có mèo và nhà.",
+   "support": "Để trẻ chỉ vào nút rồi diễn phản hồi bằng cử chỉ."
+  },
+  {
+   "title": "Mở lại bản đã lưu",
+   "question": "Nếu đóng ứng dụng rồi mở lại, em tìm câu chuyện ở đâu?",
+   "demo": "GV mở danh sách dự án, so hai hình thu nhỏ gần giống bằng tên và dấu riêng.",
+   "task": "Bạn A rời dự án, bạn B mở đúng dự án và chỉ dấu riêng; đổi vai.",
+   "criterion": "Em mở lại đúng truyện có mèo, nhà và dấu đã chọn ở tiết trước.",
+   "materials": "Thẻ màn hình, loa, bàn tay; một dự án ScratchJr có mèo và nhà.",
+   "support": "Để trẻ chỉ vào nút rồi diễn phản hồi bằng cử chỉ."
+  },
+  {
+   "title": "Chọn nhân vật",
+   "question": "Khi bảng lệnh đang thuộc về mèo, thêm bước đi sẽ làm ai chuyển động?",
+   "demo": "Chỉ hình đại diện nhân vật đang được chọn rồi thêm một khối đi sang phải.",
+   "task": "Đặt mèo và thỏ trên sân khấu, lần lượt chọn từng hình đại diện rồi chạy một lệnh.",
+   "criterion": "Em chỉ đúng nhân vật nhận lệnh trước khi bấm chạy.",
+   "materials": "Thẻ cờ xanh, thẻ chạm nhân vật, mèo và thỏ.",
+   "support": "Đánh dấu nhân vật đang chọn trước khi nối khối."
+  },
+  {
+   "title": "Gắn cờ xanh",
+   "question": "Gắn khối đi đơn lẻ, bấm cờ xanh thì chuyện gì xảy ra nếu chưa ghép khối mở đầu?",
+   "demo": "Ghép khối cờ xanh trước khối di chuyển và chạy toàn dự án.",
+   "task": "Tách rồi nối lại hai khối; thử từ cùng vị trí đầu để nhìn rõ khác biệt.",
+   "criterion": "Em ghép được cờ với hành động và dự đoán ai sẽ đi khi bấm cờ.",
+   "materials": "Thẻ cờ xanh, thẻ chạm nhân vật, mèo và thỏ.",
+   "support": "Đánh dấu nhân vật đang chọn trước khi nối khối."
+  },
+  {
+   "title": "Đổi sang sự kiện chạm",
+   "question": "Muốn khán giả chạm mèo mới nghe chào, cần đổi thẻ đầu nào?",
+   "demo": "Thay cờ bằng sự kiện chạm nhân vật, giữ nguyên khối nói “Chào bạn”.",
+   "task": "Thử chạm nền, bấm cờ rồi chạm đúng mèo; đánh dấu lượt có lời chào.",
+   "criterion": "Chạm mèo mới kích hoạt kịch bản vừa đổi.",
+   "materials": "Thẻ cờ xanh, thẻ chạm nhân vật, mèo và thỏ.",
+   "support": "Đánh dấu nhân vật đang chọn trước khi nối khối."
+  },
+  {
+   "title": "So hai cách bắt đầu",
+   "question": "Hai mèo giống nhau, một chạy khi bấm cờ, một chạy khi chạm. Cách nào hợp cảnh bất ngờ?",
+   "demo": "GV chạy từng phiên bản và mời em đóng vai khán giả chủ động chọn lúc chạm.",
+   "task": "Cặp học sinh vẽ hai tranh sự kiện, ghép với cảnh mở màn và cảnh đáp lại.",
+   "criterion": "Em chỉ đúng sự kiện mở màn và sự kiện chờ người xem.",
+   "materials": "Thẻ cờ xanh, thẻ chạm nhân vật, mèo và thỏ.",
+   "support": "Đánh dấu nhân vật đang chọn trước khi nối khối."
+  },
+  {
+   "title": "Tìm nguyên nhân chưa chạy",
+   "question": "Cờ đã bấm nhưng thỏ vẫn đứng. Nhìn dấu nối hay đổi màu phông trước?",
+   "demo": "GV chiếu dải lệnh cờ và bước đi còn cách nhau một khe. Chỉ khe và thử nối.",
+   "task": "Tạo một bản lỗi khác bằng cách gắn sự kiện chạm thay vì cờ; bạn tìm nguyên nhân.",
+   "criterion": "Em sửa đúng khe hoặc sự kiện và chạy lại bằng đúng thao tác đã dự đoán.",
+   "materials": "Thẻ cờ xanh, thẻ chạm nhân vật, mèo và thỏ.",
+   "support": "Đánh dấu nhân vật đang chọn trước khi nối khối."
+  },
+  {
+   "title": "Ghép đi và nói",
+   "question": "Nếu mèo đi rồi mới nói, khán giả sẽ thấy điều gì đầu tiên?",
+   "demo": "Ghép cờ, đi hai bước, nói “Mình đến rồi”. Dùng ngón tay đọc từ trái sang phải.",
+   "task": "Em làm hai phiên bản đi–nói và nói–đi trên thẻ rồi chạy một bản.",
+   "criterion": "Em diễn được hai hành động theo đúng thứ tự đã ghép.",
+   "materials": "Ba khung truyện giấy, khối đi, nói, chờ.",
+   "support": "Đọc dải từ trái sang phải, di chuyển đồng xu qua từng khối."
+  },
+  {
+   "title": "Đổi thứ tự lệnh",
+   "question": "Giữ nguyên hai khối, đổi chỗ có đổi câu chuyện không?",
+   "demo": "GV chỉ chỗ đứng của mèo lúc bóng lời thoại xuất hiện ở mỗi thứ tự.",
+   "task": "Hai bạn đổi hai khối, một bạn quan sát vị trí lời chào và kể lại sự khác nhau.",
+   "criterion": "Em chỉ được mèo chào trước hay sau khi tới gần bạn.",
+   "materials": "Ba khung truyện giấy, khối đi, nói, chờ.",
+   "support": "Đọc dải từ trái sang phải, di chuyển đồng xu qua từng khối."
+  },
+  {
+   "title": "Chèn lệnh chờ",
+   "question": "Làm sao để khán giả kịp nhìn mèo trước khi nó nói?",
+   "demo": "Chèn khối chờ giữa bước đi và lời chào. So với bản bỏ khối chờ.",
+   "task": "Tăng rồi giảm số đơn vị chờ, quan sát khoảng dừng mà không đổi lời chào.",
+   "criterion": "Em đặt khối chờ đúng giữa hai hành động và chỉ được lúc dừng.",
+   "materials": "Ba khung truyện giấy, khối đi, nói, chờ.",
+   "support": "Đọc dải từ trái sang phải, di chuyển đồng xu qua từng khối."
+  },
+  {
+   "title": "Vẽ ba khung truyện",
+   "question": "Một truyện cần tranh đầu, giữa và cuối. Tranh nào cho thấy nguyên nhân lời chào?",
+   "demo": "GV vẽ mèo đứng xa, đi đến thỏ, chào thỏ. Mỗi khung chỉ một thay đổi dễ thấy.",
+   "task": "Hai em tự vẽ ba khung khác, trao bạn xếp lại rồi chọn khối cho mỗi khung.",
+   "criterion": "Ba khung nối được thành chuyện; em ghép hành động với từng khung.",
+   "materials": "Ba khung truyện giấy, khối đi, nói, chờ.",
+   "support": "Đọc dải từ trái sang phải, di chuyển đồng xu qua từng khối."
+  },
+  {
+   "title": "Dự đoán cảnh cuối",
+   "question": "Che khung cuối của chuỗi đi hai bước rồi nói. Em đoán nhân vật đứng đâu?",
+   "demo": "GV đánh dấu vị trí đầu trên nền lưới và đếm hai ô sang phải bằng bút chỉ.",
+   "task": "Học sinh đặt quân ở ô dự đoán, mở chương trình chạy rồi so ô và lời thoại.",
+   "criterion": "Em xác định vị trí cuối và câu xuất hiện, sửa lời đoán nếu khác.",
+   "materials": "Ba khung truyện giấy, khối đi, nói, chờ.",
+   "support": "Đọc dải từ trái sang phải, di chuyển đồng xu qua từng khối."
+  },
+  {
+   "title": "Thêm bạn diễn",
+   "question": "Thêm thỏ rồi bấm cờ, thỏ có tự nói giống mèo không?",
+   "demo": "GV thêm nhân vật và cho thấy mỗi nhân vật có vùng kịch bản riêng.",
+   "task": "Một em gắn đi cho mèo, một em gắn nói cho thỏ; cùng kiểm tra từng hình đại diện.",
+   "criterion": "Em đưa đúng hành động vào đúng nhân vật.",
+   "materials": "Hai dải lệnh riêng màu cho mèo và thỏ.",
+   "support": "Gắn màu vào lời thoại của từng nhân vật."
+  },
+  {
+   "title": "Chia vai nói",
+   "question": "Câu “Cậu đi đâu?” và “Mình đến lớp” nên thuộc về ai?",
+   "demo": "Dùng hai thẻ màu cho hai vai; diễn câu hỏi trước khi mở phần mềm.",
+   "task": "Cặp học sinh gắn một lời cho mỗi nhân vật rồi chỉ thứ tự mong muốn bằng tranh.",
+   "criterion": "Nghe hoặc đọc được hai lời phân biệt đúng vai hỏi và đáp.",
+   "materials": "Hai dải lệnh riêng màu cho mèo và thỏ.",
+   "support": "Gắn màu vào lời thoại của từng nhân vật."
+  },
+  {
+   "title": "Chọn lúc xuất hiện",
+   "question": "Muốn thỏ xuất hiện sau mèo, nên giơ thẻ hiện thỏ lúc nào?",
+   "demo": "GV diễn bằng cách úp thẻ thỏ rồi lật khi mèo đi xong; mô phỏng bằng ẩn, chờ, hiện trong ScratchJr.",
+   "task": "Đổi thời gian chờ, một bạn đánh dấu khung hình đầu tiên có cả hai nhân vật.",
+   "criterion": "Em điều khiển được lúc xuất hiện và giải thích khối chờ đặt ở đâu.",
+   "materials": "Hai dải lệnh riêng màu cho mèo và thỏ.",
+   "support": "Gắn màu vào lời thoại của từng nhân vật."
+  },
+  {
+   "title": "Tìm đoạn nói chồng",
+   "question": "Nếu hai bạn cùng bấm cờ để nói ngay, người xem có theo kịp hai lời không?",
+   "demo": "Cho hai em nói cùng lúc rồi lần lượt; đánh dấu phần giao nhau trên hai dải thời gian giấy.",
+   "task": "Chạy bản có hai lời đồng thời; tìm đúng hai khối bắt đầu cùng sự kiện.",
+   "criterion": "Em chỉ được chỗ hai lời chồng nhau và ai nên nói sau.",
+   "materials": "Hai dải lệnh riêng màu cho mèo và thỏ.",
+   "support": "Gắn màu vào lời thoại của từng nhân vật."
+  },
+  {
+   "title": "Sửa và diễn lại",
+   "question": "Chỉ thay một chi tiết để nghe rõ câu trả lời, em sẽ thay gì?",
+   "demo": "GV kéo khối chờ trước lời của thỏ hoặc chuyển thỏ sang chờ chạm. Giữ nguyên lời mèo.",
+   "task": "Hai em chọn một cách, diễn thử hai lần cho cặp khác lắng nghe.",
+   "criterion": "Bạn nghe kể lại đúng lời nào trước, lời nào sau; em chỉ được khối vừa đổi.",
+   "materials": "Hai dải lệnh riêng màu cho mèo và thỏ.",
+   "support": "Gắn màu vào lời thoại của từng nhân vật."
+  },
+  {
+   "title": "So hình chụp với tranh",
+   "question": "Hai hình đều là chiếc cốc, hình nào là ảnh chụp, hình nào được vẽ?",
+   "demo": "So bóng, nền và nét vẽ, rồi cho biết nguồn thật của từng hình; hình giống thật vẫn cần biết nguồn.",
+   "task": "Học sinh ghép thẻ người chụp, người vẽ với hai hình GV có nguồn rõ.",
+   "criterion": "Em nêu một chi tiết quan sát và xác nhận nguồn từ thẻ tác giả.",
+   "materials": "Ảnh cốc do GV chụp, tranh tự vẽ, hai mẫu giọng rõ nguồn do GV chuẩn bị.",
+   "support": "Dùng tranh mô phỏng dữ liệu riêng tư; cho trẻ hỏi nguồn thay vì đoán người nói."
+  },
+  {
+   "title": "Nghe hai giọng cô chuẩn bị",
+   "question": "Hai giọng cùng nói “Xin chào”. Em nghe giống và khác ở đâu?",
+   "demo": "GV phát hai đoạn thu do mình chuẩn bị, cho nghe hai lượt và gõ nhịp chỗ ngắt.",
+   "task": "Một bạn chỉ thẻ nhanh/chậm, bạn kia nhận xét cao/thấp hoặc chỗ nghỉ.",
+   "criterion": "Em nói được một khác biệt nghe thấy, không suy đoán danh tính người nói.",
+   "materials": "Ảnh cốc do GV chụp, tranh tự vẽ, hai mẫu giọng rõ nguồn do GV chuẩn bị.",
+   "support": "Dùng tranh mô phỏng dữ liệu riêng tư; cho trẻ hỏi nguồn thay vì đoán người nói."
+  },
+  {
+   "title": "Thảo luận máy có thể tạo giọng",
+   "question": "Giọng nghe như người thật có nhất thiết do một người đang nói trực tiếp không?",
+   "demo": "GV cho nghe lời mình ghi âm và một mẫu giọng tổng hợp có nhãn nguồn, sau đó mở nhãn.",
+   "task": "Cặp học sinh đóng vai khán giả hỏi người cung cấp âm thanh xem giọng được tạo thế nào.",
+   "criterion": "Em biết hỏi về nguồn và chỉ đúng mẫu giọng tổng hợp sau khi xem nhãn.",
+   "materials": "Ảnh cốc do GV chụp, tranh tự vẽ, hai mẫu giọng rõ nguồn do GV chuẩn bị.",
+   "support": "Dùng tranh mô phỏng dữ liệu riêng tư; cho trẻ hỏi nguồn thay vì đoán người nói."
+  },
+  {
+   "title": "Chọn hình an toàn",
+   "question": "Chọn tranh mèo tự vẽ hay ảnh có bảng tên của bạn để làm nền?",
+   "demo": "GV cho hai ảnh minh họa giả, chỉ vị trí tên và khuôn mặt có thể nhận ra.",
+   "task": "Học sinh chọn hình phù hợp để chia sẻ truyện, dùng thẻ che chi tiết trên hình còn lại.",
+   "criterion": "Em chọn tranh tự vẽ hoặc bản đã xử lý phù hợp và giải thích chi tiết cần giữ riêng.",
+   "materials": "Ảnh cốc do GV chụp, tranh tự vẽ, hai mẫu giọng rõ nguồn do GV chuẩn bị.",
+   "support": "Dùng tranh mô phỏng dữ liệu riêng tư; cho trẻ hỏi nguồn thay vì đoán người nói."
+  },
+  {
+   "title": "Ghi ai làm hình và âm thanh",
+   "question": "Đến cuối truyện, viết hoặc đặt biểu tượng nào để biết ai làm hình, ai làm tiếng?",
+   "demo": "GV tạo thẻ cuối có hai dòng “Tranh: nhóm Mây” và “Tiếng chuông: cô thu”.",
+   "task": "Trẻ gắn ký hiệu bút vẽ và loa với đúng nguồn của hai tài nguyên mình dùng.",
+   "criterion": "Em chỉ được nguồn từng tài nguyên bằng lời, nhãn hoặc biểu tượng.",
+   "materials": "Ảnh cốc do GV chụp, tranh tự vẽ, hai mẫu giọng rõ nguồn do GV chuẩn bị.",
+   "support": "Dùng tranh mô phỏng dữ liệu riêng tư; cho trẻ hỏi nguồn thay vì đoán người nói."
+  },
+  {
+   "title": "Chốt người dùng và tiêu chí thành công",
+   "question": "Khán giả nhỏ tuổi sẽ làm gì để hai nhân vật kể chuyện?",
+   "demo": "GV cùng lớp chốt hai tín hiệu có thể thử: bấm cờ mở màn, chạm thỏ để đáp.",
+   "task": "Cặp học sinh chọn người xem và đánh dấu ba hành động mà người xem sẽ thấy.",
+   "criterion": "Em nêu hai thao tác của khán giả và ít nhất một phản hồi có thể quan sát.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Phác thảo cá nhân và đọc thử",
+   "question": "Nếu chỉ đưa bản phác, bạn có biết chạm ai ở khung cuối không?",
+   "demo": "GV phát ba ô truyện, thẻ cờ và bàn tay, làm mẫu đặt ký hiệu bên nhân vật.",
+   "task": "Mỗi em tự vẽ ba khung rồi đưa bạn xếp hai sự kiện vào chỗ thích hợp.",
+   "criterion": "Bản phác phân biệt rõ cờ cho nhân vật đầu và chạm cho nhân vật tiếp.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Làm bản đầu cho một trường hợp",
+   "question": "Chỉ chạy cảnh mở màn, mèo phải làm được gì?",
+   "demo": "GV chọn cờ, đi hai bước, nói “Xin chào”. Ghi dấu chân nơi mèo cần dừng.",
+   "task": "Hai em tạo và lưu cảnh đầu, đặt lại vị trí rồi thử bấm cờ hai lần riêng biệt.",
+   "criterion": "Em dự đoán đúng nơi mèo dừng và xác nhận lời chào xuất hiện.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Hoàn thiện luồng chính",
+   "question": "Nối cảnh thứ hai, thỏ nên đáp khi nào?",
+   "demo": "GV dùng dải giấy ghi cờ → mèo đi → mèo nói; để trống dòng của thỏ.",
+   "task": "Hai em hoàn thiện sự kiện chạm thỏ để đáp, đổi vai giải thích từng dải lệnh.",
+   "criterion": "Truyện có hai nhân vật, hai sự kiện và ít nhất ba hành động quan sát được.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Thử một tình huống khác mẫu",
+   "question": "Nếu khán giả chạm nền thay vì chạm thỏ, chuyện gì sẽ xảy ra?",
+   "demo": "GV chuẩn bị hai thẻ thao tác theo thứ tự mới. Cho em dự đoán trước khi chạm.",
+   "task": "Đổi lượt thử nền và nhân vật; nếu hướng dẫn gây nhầm thì khoanh đúng khung thiếu dấu tay.",
+   "criterion": "Em xác nhận nền không làm thỏ đáp và chỉ chỗ cần giải thích cho khán giả.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Quan sát người dùng thử",
+   "question": "Cặp mới có nhận ra khi nào phải chạm nhân vật không?",
+   "demo": "Trao máy hoặc bộ thẻ cho bạn, tác giả quan sát thời điểm bạn dừng lại.",
+   "task": "Ghi bằng hình một việc bạn thử, rồi lặp lại đúng thao tác đó trên cùng bản.",
+   "criterion": "Em tái hiện được thao tác và kể đúng phản hồi quan sát được.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Sửa lỗi và kiểm tra lại",
+   "question": "Sửa sự kiện của thỏ có làm hỏng lời chào của mèo không?",
+   "demo": "GV giữ bản ban đầu; tạo bản sao để nối lại khối chạm bị rời.",
+   "task": "Thử bấm cờ rồi chạm thỏ ở cả hai bản. Đối chiếu ba hành động sau sửa.",
+   "criterion": "Bản mới chạy cả cảnh mở đầu và lời đáp; em chỉ đúng khối đã sửa.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Nghiệm thu theo tiêu chí của lớp",
+   "question": "Nếu thỏ nói nhưng mèo chưa đi, truyện đã đủ ba hành động chưa?",
+   "demo": "GV phát ba thẻ kiểm đi, chào, đáp và hai thẻ sự kiện.",
+   "task": "Mỗi cặp trao truyện cho bạn đánh dấu từng hành động có thật khi chạy.",
+   "criterion": "Em dự đoán đúng phản hồi cho hai sự kiện và dẫn ra đủ ba hành động.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Trình diễn và giải thích cá nhân",
+   "question": "Chọn một khối mà nếu tháo ra thì khán giả sẽ nhận thấy. Em chọn khối nào?",
+   "demo": "GV cho em chỉ vào khối trước khi chạy, hỏi vì sao nhân vật đáp ở lúc đó.",
+   "task": "Mỗi em tự chạy và giải thích một quyết định riêng về vai, chờ hoặc sự kiện.",
+   "criterion": "Em chỉ khối, dự đoán tác động và đối chiếu với lượt diễn.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Để người xem tự tìm dấu tay trên khung, quan sát trước khi gợi ý."
+  },
+  {
+   "title": "Thử thách thay đổi độc lập",
+   "question": "Nếu thỏ phải mở màn thay mèo, một mình em đổi dải lệnh nào?",
+   "demo": "GV giao bản sao có mèo mở màn bằng cờ và thỏ đáp khi chạm. Không chỉ khối cần thay.",
+   "task": "Mỗi em đổi vai mở đầu, giữ câu chuyện có hai sự kiện rồi diễn từ đầu.",
+   "criterion": "Cờ kích hoạt thỏ, thao tác chạm kích hoạt nhân vật còn lại; em chỉ được hai sự kiện sau đổi.",
+   "materials": "ScratchJr hoặc bộ thẻ. Mèo đi và chào khi bấm cờ; thỏ đáp khi chạm.",
+   "support": "Quan sát và ghi nguyên cách làm trước khi gợi ý. Cho trẻ chỉ, diễn hoặc kể lại."
+  }
+ ],
+ "cards": [
+  [
+   "Thẻ vai cho một câu chuyện",
+   "Cắt riêng sáu thẻ: cờ xanh, chạm thỏ, mèo, thỏ, đi hai bước, nói lời đáp. Thêm hai bong bóng “Chào thỏ!” và “Mình đây!”. Trẻ ghép thẻ sự kiện với nhân vật trước khi ghép hành động."
+  ],
+  [
+   "Kịch bản đối chiếu",
+   "Dải mèo: cờ xanh → đi hai bước → nói “Chào thỏ!”. Dải thỏ: chạm nhân vật → nói “Mình đây!”. Mỗi lần thử, đặt thẻ nhân vật về dấu ban đầu. Nếu dùng ScratchJr, tạo hai dải trong đúng vùng nhân vật."
+  ],
+  [
+   "Ba phiếu cho người xem",
+   "A. Bấm cờ, chờ mèo đi và chào. B. Chạm nền rồi chạm thỏ, thỏ chỉ đáp lần thứ hai. C. Bản đổi vai: bấm cờ để thỏ mở đầu. Để trẻ chỉ kết quả đoán trước rồi mới chạy."
+  ]
+ ]
+};
+window.courses[1].activities = [
+ [
+  "Bộ phận nào hiện câu chuyện của em?",
+  "🖥️ Màn hình",
+  "🎙️ Micro",
+  "⌨️ Bàn phím"
+ ],
+ [
+  "Em bấm hình cái chuông để nghe. Âm thanh phát ra từ đâu?",
+  "🔊 Loa",
+  "🖱️ Chuột",
+  "📷 Máy ảnh"
+ ],
+ [
+  "Thao tác nào gửi thông tin vào máy?",
+  "👆 Chạm màn hình",
+  "🎵 Nghe nhạc phát ra",
+  "🖼️ Xem hình hiện lên"
+ ],
+ [
+  "Muốn ngày mai xem lại truyện, em chọn gì?",
+  "💾 Lưu",
+  "🗑️ Xóa",
+  "🔈 Tăng tiếng"
+ ],
+ [
+  ">Muốn xem lại truyện đã lưu, chạm lần lượt hai thẻ.",
+  "📂 Mở danh sách truyện",
+  "🐰 Chọn đúng truyện"
+ ],
+ [
+  "Muốn thỏ nói, em chọn ai trước khi ghép lệnh?",
+  "🐰 Thỏ",
+  "🐱 Mèo",
+  "🏞️ Nền"
+ ],
+ [
+  "Sự kiện nào bắt đầu cảnh khi em bấm cờ?",
+  "🚩 Khi bấm cờ",
+  "🐰 Khi chạm thỏ",
+  "🕒 Khi hết giờ"
+ ],
+ [
+  "Thỏ chỉ chào khi có ngón tay chạm vào. Chọn thẻ đầu.",
+  "👆 Khi chạm thỏ",
+  "🚩 Khi bấm cờ",
+  "⏹️ Dừng"
+ ],
+ [
+  "Mèo có thẻ cờ, thỏ có thẻ chạm. Bấm cờ thì ai diễn?",
+  "🐱 Mèo",
+  "🐰 Thỏ",
+  "🐱🐰 Cả hai"
+ ],
+ [
+  "Thỏ chờ được chạm. Em bấm cờ và thỏ đứng yên. Thử gì tiếp?",
+  "👆 Chạm thỏ",
+  "🔊 Tăng tiếng",
+  "🖌️ Tô lại thỏ"
+ ],
+ [
+  ">Cho mèo đi tới rồi mới nói chào.",
+  "🐾 Đi hai bước",
+  "💬 Nói “Chào!” "
+ ],
+ [
+  "Em đưa thẻ nói lên trước thẻ đi. Khán giả thấy gì trước?",
+  "💬 Lời chào",
+  "🐾 Mèo đi",
+  "🌙 Đổi nền"
+ ],
+ [
+  ">Thỏ chờ một nhịp sau khi mèo chào rồi mới đáp.",
+  "🐱 Mèo chào",
+  "⌛ Chờ",
+  "🐰 Thỏ đáp"
+ ],
+ [
+  ">Xếp ba khung thành câu chuyện mèo tới thăm thỏ.",
+  "🐱 Mèo xuất phát",
+  "🐾 Mèo đến nhà",
+  "🐰 Thỏ chào mèo"
+ ],
+ [
+  "Mèo bước sang phải rồi đứng. Cuối cảnh mèo ở đâu?",
+  "➡️ Bên phải chỗ đầu",
+  "⬅️ Bên trái chỗ đầu",
+  "🏠 Vẫn ở chỗ đầu"
+ ],
+ [
+  "Cần hai bạn đối thoại, hiện chỉ có mèo. Em thêm gì?",
+  "🐰 Một nhân vật",
+  "🔊 Một loa",
+  "🚩 Một cờ nữa"
+ ],
+ [
+  "Ai nói câu “Mình đây!” khi mèo gọi “Thỏ ơi”?",
+  "🐰 Thỏ",
+  "🐱 Mèo",
+  "🌳 Cây"
+ ],
+ [
+  "Thỏ phải xuất hiện sau tiếng gõ cửa. Khi nào cho thỏ ra?",
+  "🚪 Sau tiếng gõ",
+  "🚩 Ngay đầu truyện",
+  "🌙 Sau khi truyện kết thúc"
+ ],
+ [
+  "Hai bạn nói cùng lúc. Dấu hiệu nào giúp nhận ra?",
+  "💬 Hai lời thoại chồng nhau",
+  "🖼️ Chỉ có một nền",
+  "🐾 Mèo đứng yên"
+ ],
+ [
+  ">Muốn nghe rõ lời từng bạn, hãy xếp lượt.",
+  "🐱 Mèo hỏi",
+  "⌛ Chờ mèo nói xong",
+  "🐰 Thỏ trả lời"
+ ],
+ [
+  "Hình nào có thể do em tự vẽ?",
+  "🖍️ Thỏ bằng bút màu",
+  "🔊 Tiếng gõ cửa",
+  "🎙️ Đoạn ghi âm"
+ ],
+ [
+  "Muốn so hai giọng đọc cùng một câu, em làm gì?",
+  "👂 Nghe lần lượt cả hai",
+  "🖼️ Nhìn màu nền",
+  "⌨️ Đếm phím"
+ ],
+ [
+  "Nghe giọng giống bạn, em muốn biết ai tạo. Em làm gì?",
+  "🙋 Hỏi người làm truyện",
+  "🎲 Đoán theo may rủi",
+  "📣 Khẳng định ngay là bạn"
+ ],
+ [
+  "Em chọn hình nào để chia sẻ truyện với lớp?",
+  "🐰 Tranh thỏ em tự vẽ",
+  "🏠 Ảnh ghi địa chỉ nhà",
+  "🪪 Ảnh có số thẻ"
+ ],
+ [
+  "Ai vẽ mèo thì tên bạn ấy được ghi ở mục nào?",
+  "🎨 Người vẽ hình",
+  "🎙️ Người đọc lời",
+  "👂 Người nghe"
+ ]
+];

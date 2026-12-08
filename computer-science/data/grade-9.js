@@ -1,0 +1,489 @@
+window.courses[9] = {
+ "name": "Lớp 9",
+ "title": "Thuật toán và đánh giá mô hình",
+ "goal": "So được thuật toán từ khóa và mô hình trên cùng tập giữ riêng; giải thích kết quả theo từng nhãn.",
+ "minutes": 45,
+ "modules": [
+  "Đặt bài toán",
+  "Dữ liệu",
+  "Đường cơ sở",
+  "Mô hình",
+  "Tác động",
+  "Đồ án và đánh giá cá nhân"
+ ],
+ "lessons": [
+  {
+   "title": "Chọn ba nhãn phản hồi",
+   "question": "“Đèn ở phòng học hỏng” và “Em muốn mượn thêm sách” nên có nhãn nào?",
+   "demo": "Chốt ba nhãn cơ sở vật chất (CS), học tập (HT), sinh hoạt (SH); viết ví dụ và ranh giới.",
+   "task": "Hai bạn gán nhãn cho “sân chơi thiếu bóng”, ghi lý do nếu phân vân.",
+   "criterion": "Em nêu tên đủ ba nhãn và giải thích được ít nhất hai lựa chọn theo nội dung.",
+   "materials": "Bộ phiếu góp ý giả có nhãn cơ sở vật chất, học tập, sinh hoạt.",
+   "support": "Yêu cầu dẫn đúng cụm từ làm căn cứ gán nhãn."
+  },
+  {
+   "title": "So hai cách gắn nhãn",
+   "question": "Có thể phân theo từ “phòng” hoặc theo người cần xử lý. Hai cách có luôn trùng?",
+   "demo": "Dùng câu “Ở phòng 2 em cần thêm bài tập” để so quy tắc.",
+   "task": "Cặp em gán bằng hai cách cho ba câu giả rồi đánh dấu chỗ khác.",
+   "criterion": "Câu có từ “phòng” vẫn có thể là HT; em nêu tiêu chí lớp thống nhất.",
+   "materials": "Bộ phiếu góp ý giả có nhãn cơ sở vật chất, học tập, sinh hoạt.",
+   "support": "Yêu cầu dẫn đúng cụm từ làm căn cứ gán nhãn."
+  },
+  {
+   "title": "Ghi quy tắc cho trường hợp mơ hồ",
+   "question": "Câu “đèn hỏng và câu lạc bộ thiếu bóng” đụng hai nhãn. Xử lý ra sao?",
+   "demo": "GV giới thiệu quy ước tách hai ý hoặc chuyển người đọc nếu buộc chọn một.",
+   "task": "Viết quy tắc một câu, áp dụng cho hai góp ý đa ý mà nhóm khác soạn.",
+   "criterion": "Hai người áp dụng quy tắc cho cùng kết quả hoặc ghi rõ tình huống chuyển người đọc.",
+   "materials": "Bộ phiếu góp ý giả có nhãn cơ sở vật chất, học tập, sinh hoạt.",
+   "support": "Yêu cầu dẫn đúng cụm từ làm căn cứ gán nhãn."
+  },
+  {
+   "title": "Hai nhóm gắn nhãn độc lập",
+   "question": "Hai nhóm có đang ảnh hưởng nhau nếu thấy nhãn của bạn trước khi chốt?",
+   "demo": "Phát hai bản cùng năm câu, giấu phiếu của nhóm còn lại đến cuối lượt.",
+   "task": "Mỗi nhóm ghi nhãn độc lập, sau đó đặt hai cột cạnh nhau và tìm một bất đồng.",
+   "criterion": "Giữ được hai cột nguyên bản, giải thích bất đồng bằng từ trong câu.",
+   "materials": "Bộ phiếu góp ý giả có nhãn cơ sở vật chất, học tập, sinh hoạt.",
+   "support": "Yêu cầu dẫn đúng cụm từ làm căn cứ gán nhãn."
+  },
+  {
+   "title": "Đo mức nhất trí",
+   "question": "Bốn trong năm câu cùng nhãn, mức nhất trí là bao nhiêu?",
+   "demo": "Tính số hàng có hai nhãn giống nhau chia số hàng được hai nhóm chấm.",
+   "task": "Em đánh dấu trên năm cặp CS/CS, HT/HT, SH/CS, HT/HT, SH/SH.",
+   "criterion": "Có 4/5 = 80%; đây là nhất trí giữa người gắn nhãn, chưa là độ chính xác mô hình.",
+   "materials": "Bộ phiếu góp ý giả có nhãn cơ sở vật chất, học tập, sinh hoạt.",
+   "support": "Yêu cầu dẫn đúng cụm từ làm căn cứ gán nhãn."
+  },
+  {
+   "title": "Phát hiện dòng lặp",
+   "question": "Hai góp ý chỉ khác dấu chấm cuối có nên tính như hai ví dụ độc lập không?",
+   "demo": "GV chuẩn hóa khoảng trắng, chữ hoa/thường để dò bản trùng, giữ bản gốc.",
+   "task": "Đánh mã cặp câu trùng rồi quyết định giữ một bản trong dữ liệu học.",
+   "criterion": "Em nêu mã hai dòng, phương án xử lý và lý do không tách bản trùng sang hai tập.",
+   "materials": "Các câu giả đánh mã; hai phong bì học và kiểm tra độc lập.",
+   "support": "Đặt các bản trùng/paraphrase gần nhau trong cùng một nhóm trước khi chia."
+  },
+  {
+   "title": "Ẩn thông tin nhận diện",
+   "question": "Câu giả “Mình là A, lớp X, số điện thoại …, đèn hỏng” cần phần nào cho nhãn?",
+   "demo": "GV thay thông tin người gửi bằng ký hiệu, giữ nội dung vấn đề.",
+   "task": "Ẩn tên và các chi tiết nhận diện trên ba phiếu giả rồi kiểm xem còn đủ nghĩa.",
+   "criterion": "Phiếu sạch vẫn phản ánh vấn đề cần phân loại mà không lưu thông tin nhận diện.",
+   "materials": "Các câu giả đánh mã; hai phong bì học và kiểm tra độc lập.",
+   "support": "Đặt các bản trùng/paraphrase gần nhau trong cùng một nhóm trước khi chia."
+  },
+  {
+   "title": "Đếm theo nhãn",
+   "question": "Tổng 12 câu với CS 8, HT 3, SH 1. Nhãn nào dễ bị kết quả chung che khuất?",
+   "demo": "GV tạo bảng số lượng, đọc cả mẫu số và tỷ lệ.",
+   "task": "Em tính tỷ lệ từng nhãn, lập kế hoạch bổ sung câu SH khác nội dung.",
+   "criterion": "SH có 1/12; báo số mẫu ít nên nhận xét về nhãn này còn yếu.",
+   "materials": "Các câu giả đánh mã; hai phong bì học và kiểm tra độc lập.",
+   "support": "Đặt các bản trùng/paraphrase gần nhau trong cùng một nhóm trước khi chia."
+  },
+  {
+   "title": "Chia tập huấn luyện và kiểm tra",
+   "question": "Nếu để tất cả câu SH vào tập học, có đo được kết quả SH trên tập thử không?",
+   "demo": "Chia theo nhóm câu gần trùng, kiểm phân bố nhãn; bổ sung ví dụ độc lập khi nhãn quá ít.",
+   "task": "Với 6 câu mỗi nhãn, chia 4 học và 2 kiểm, cất khóa đáp án của tập kiểm.",
+   "criterion": "Có 12 học, 6 kiểm, mỗi nhãn đều hiện diện và không trùng câu giữa hai tập.",
+   "materials": "Các câu giả đánh mã; hai phong bì học và kiểm tra độc lập.",
+   "support": "Đặt các bản trùng/paraphrase gần nhau trong cùng một nhóm trước khi chia."
+  },
+  {
+   "title": "Giải thích lỗi khi cùng câu xuất hiện ở hai tập",
+   "question": "Một câu kiểm giống hệt câu học. Điểm cao còn phản ánh khả năng gì?",
+   "demo": "So bài nhớ nguyên văn với bài xử lý một góp ý viết cách khác.",
+   "task": "Em tìm cặp bị rò rỉ, đưa cả nhóm bản sao về một phía, thay câu kiểm bằng câu mới.",
+   "criterion": "Giải thích vì sao điểm cũ dễ lạc quan và xác nhận không còn cặp trùng hai tập.",
+   "materials": "Các câu giả đánh mã; hai phong bì học và kiểm tra độc lập.",
+   "support": "Đặt các bản trùng/paraphrase gần nhau trong cùng một nhóm trước khi chia."
+  },
+  {
+   "title": "Viết bộ lọc từ khóa",
+   "question": "Một cách đơn giản để phân loại “đèn phòng hỏng” là gì?",
+   "demo": "Chốt bảng từ khóa, đếm số từ khớp từng nhãn; khi hòa thì chuyển người đọc.",
+   "task": "Em lập dự đoán cho một câu có đèn, một câu có sách, một câu không khớp.",
+   "criterion": "Bảng có đầu ra rõ cả khi không từ khóa, làm mốc so với mô hình sau.",
+   "materials": "Bảng từ khóa đèn/phòng, bài/sách, sân/đội và quy tắc chuyển người đọc.",
+   "support": "Cho hai người giữ riêng dự đoán và đáp án."
+  },
+  {
+   "title": "Thử phản hồi nhiều nghĩa",
+   "question": "Câu “sân khấu cần đèn” có các từ gợi hai nhãn. Có nên tin từ đầu tiên?",
+   "demo": "GV đổi thứ tự từ và cho thấy lựa chọn đầu tiên phụ thuộc cách viết.",
+   "task": "Thử hai cách viết cùng ý, ghi dự đoán và đối chiếu quy tắc hòa.",
+   "criterion": "Em chỉ được nguyên nhân bất định và cách chuyển người đọc đã quy ước.",
+   "materials": "Bảng từ khóa đèn/phòng, bài/sách, sân/đội và quy tắc chuyển người đọc.",
+   "support": "Cho hai người giữ riêng dự đoán và đáp án."
+  },
+  {
+   "title": "Tính số đúng theo nhãn",
+   "question": "Nếu 3/4 câu CS và 1/2 câu SH đúng, nhãn nào có tỷ lệ đúng cao hơn?",
+   "demo": "Lập mẫu số theo nhãn thật; giữ dòng chuyển người đọc ở cột riêng.",
+   "task": "Em tính theo từng nhãn trước rồi cộng số đúng và tổng để ra kết quả chung.",
+   "criterion": "CS 75%, SH 50%, tổng 4/6. Em không lấy trung bình đơn giản của hai tỷ lệ.",
+   "materials": "Bảng từ khóa đèn/phòng, bài/sách, sân/đội và quy tắc chuyển người đọc.",
+   "support": "Cho hai người giữ riêng dự đoán và đáp án."
+  },
+  {
+   "title": "Giữ bản quy tắc cố định",
+   "question": "Nếu sửa từ khóa sau khi thấy đáp án thử, hai phiên bản còn so công bằng không?",
+   "demo": "GV ghi ngày và tên phiên bản B1, chụp bảng từ khóa trước khi mở tập kiểm.",
+   "task": "Em niêm phong B1, đề xuất thay đổi vào B2 để thử trên dữ liệu phát triển.",
+   "criterion": "Cùng bộ B1 tái tạo được dự đoán ban đầu; mọi thay đổi có tên phiên bản.",
+   "materials": "Bảng từ khóa đèn/phòng, bài/sách, sân/đội và quy tắc chuyển người đọc.",
+   "support": "Cho hai người giữ riêng dự đoán và đáp án."
+  },
+  {
+   "title": "Ghi dự đoán trước khi xem nhãn",
+   "question": "Làm sao chứng minh dự đoán được lập trước khi mở đáp án?",
+   "demo": "Tách cột dự đoán và khóa đáp án theo mã câu; lưu bản thời điểm T0.",
+   "task": "Hai nhóm lần lượt giữ dự đoán và nhãn thật, ghép bằng mã sau khi khóa.",
+   "criterion": "Không sửa cột T0; mỗi dòng khớp được đúng mã câu khi đối chiếu.",
+   "materials": "Bảng từ khóa đèn/phòng, bài/sách, sân/đội và quy tắc chuyển người đọc.",
+   "support": "Cho hai người giữ riêng dự đoán và đáp án."
+  },
+  {
+   "title": "Huấn luyện bộ phân loại đơn giản với mã mẫu",
+   "question": "Từ nào xuất hiện nhiều ở một nhãn trong tập học?",
+   "demo": "Dùng mã mẫu bộ phân loại đếm từ theo nhãn: học số lần, cộng điểm từ khớp; quy định xử lý hòa.",
+   "task": "Em huấn luyện trên tập học đã tách, ghi cấu hình, rồi dự đoán hai câu phát triển.",
+   "criterion": "Giải thích được một dự đoán bằng điểm của các nhãn, không cho mô hình xem nhãn thử.",
+   "materials": "Bảng điểm theo nhãn; dữ liệu phát triển tách riêng dữ liệu đánh giá cuối.",
+   "support": "Lập hàng nhãn thật, cột nhãn đoán rồi cộng theo hàng."
+  },
+  {
+   "title": "So kết quả trên dữ liệu chưa thấy",
+   "question": "Hai phương pháp cần nhận cùng đầu vào nào để so sánh?",
+   "demo": "GV đưa cùng sáu câu chưa dùng cho B1 và mô hình, ghép đầu ra cạnh nhau.",
+   "task": "Chấm mù theo mã, tính số đúng của mỗi phương pháp trên cùng mẫu số.",
+   "criterion": "Bảng so không đổi câu hoặc quy tắc giữa hai cột; có một ví dụ hai bên khác nhau.",
+   "materials": "Bảng điểm theo nhãn; dữ liệu phát triển tách riêng dữ liệu đánh giá cuối.",
+   "support": "Lập hàng nhãn thật, cột nhãn đoán rồi cộng theo hàng."
+  },
+  {
+   "title": "Đếm nhầm giữa từng cặp nhãn",
+   "question": "Thật là SH nhưng bị đoán thành CS đặt ở ô nào?",
+   "demo": "Dùng ma trận hàng thật/cột dự đoán, điền một vạch cho mỗi câu.",
+   "task": "Với SH→CS hai lần, CS→SH một lần, HT→HT một lần, lập bảng và đọc một ô.",
+   "criterion": "Ô hàng SH cột CS bằng 2; tổng bảng bằng 4.",
+   "materials": "Bảng điểm theo nhãn; dữ liệu phát triển tách riêng dữ liệu đánh giá cuối.",
+   "support": "Lập hàng nhãn thật, cột nhãn đoán rồi cộng theo hàng."
+  },
+  {
+   "title": "Tìm lớp hiếm bị bỏ sót",
+   "question": "Nếu mô hình đúng 9/10 nhưng sai toàn bộ một câu SH, có thể bỏ qua không?",
+   "demo": "GV chia số đúng theo từng nhãn và chỉ mẫu ít.",
+   "task": "Em viết hai câu giải thích kết quả chung và kết quả SH, đề xuất thêm mẫu.",
+   "criterion": "Báo cả 9/10 và SH 0/1; tránh kết luận chắc chắn từ một câu.",
+   "materials": "Bảng điểm theo nhãn; dữ liệu phát triển tách riêng dữ liệu đánh giá cuối.",
+   "support": "Lập hàng nhãn thật, cột nhãn đoán rồi cộng theo hàng."
+  },
+  {
+   "title": "Thử ngưỡng chuyển người đọc",
+   "question": "Điểm tin cậy thấp được chuyển người đọc. Tăng ngưỡng sẽ thay đổi khối lượng thế nào?",
+   "demo": "Quy ước chuyển nếu điểm < ngưỡng. Dùng điểm minh họa 0,40; 0,65; 0,90.",
+   "task": "Em so ngưỡng 0,50 với 0,75 trên tập phát triển, ghi số chuyển.",
+   "criterion": "Từ 1 lên 2 câu chuyển; em nêu lợi ích và công tăng thêm.",
+   "materials": "Bảng điểm theo nhãn; dữ liệu phát triển tách riêng dữ liệu đánh giá cuối.",
+   "support": "Lập hàng nhãn thật, cột nhãn đoán rồi cộng theo hàng."
+  },
+  {
+   "title": "Chọn lỗi gây hậu quả lớn",
+   "question": "Sai nhãn yêu cầu sửa đèn hành lang có ảnh hưởng như sai nhãn góp ý trò chơi không?",
+   "demo": "So hậu quả chậm xử lý với độ nghiêm trọng của nội dung, dùng tình huống giả.",
+   "task": "Xếp ba ca sai theo mức cần người đọc lại, ghi căn cứ từng ca.",
+   "criterion": "Em gắn ưu tiên với hậu quả dự kiến và có cách chuyển xử lý.",
+   "materials": "Phiếu nguy cơ bỏ sót, bảng thời gian và một bộ đánh giá mới.",
+   "support": "Tách chi phí xử lý thủ công khỏi số câu đoán đúng."
+  },
+  {
+   "title": "Thử câu phủ định",
+   "question": "“Đèn không hỏng, em cần sách” dễ đánh lừa từ khóa nào?",
+   "demo": "Gạch cụm phủ định và nêu chủ đề thực sự của góp ý.",
+   "task": "Thử câu gốc và bản đổi cách nói trên cả hai phương pháp, ghi kết quả.",
+   "criterion": "Nhãn tham chiếu HT; em chỉ được “đèn” đơn độc chưa phản ánh ý chính.",
+   "materials": "Phiếu nguy cơ bỏ sót, bảng thời gian và một bộ đánh giá mới.",
+   "support": "Tách chi phí xử lý thủ công khỏi số câu đoán đúng."
+  },
+  {
+   "title": "Đánh giá thời gian xử lý thủ công",
+   "question": "Một người đọc trung bình 30 giây mỗi câu. Chuyển 18 câu tốn bao lâu?",
+   "demo": "Đo ba lượt mẫu bằng đồng hồ rồi ghi rõ thời gian nào là giả định.",
+   "task": "Tính cho 18 và 30 câu, so với một buổi trực 10 phút.",
+   "criterion": "Lần lượt 9 và 15 phút; em chỉ ra trường hợp vượt quỹ thời gian.",
+   "materials": "Phiếu nguy cơ bỏ sót, bảng thời gian và một bộ đánh giá mới.",
+   "support": "Tách chi phí xử lý thủ công khỏi số câu đoán đúng."
+  },
+  {
+   "title": "Sửa tập huấn luyện, giữ riêng bộ đánh giá mới",
+   "question": "Khi bổ sung dữ liệu SH, giữ những câu nào ngoài quá trình sửa?",
+   "demo": "GV lập ba ngăn học, phát triển và đánh giá cuối; khóa bộ cuối mới trước khi chỉnh mô hình.",
+   "task": "Em bổ sung câu SH vào tập học, chỉnh trên tập phát triển, chạy bộ cuối sau khi chốt.",
+   "criterion": "Danh sách mã chứng minh tập cuối chưa dùng khi lựa chọn mô hình.",
+   "materials": "Phiếu nguy cơ bỏ sót, bảng thời gian và một bộ đánh giá mới.",
+   "support": "Tách chi phí xử lý thủ công khỏi số câu đoán đúng."
+  },
+  {
+   "title": "Viết phiếu giới hạn sử dụng",
+   "question": "Tổ tư vấn cần biết khi nào không giao kết quả tự động cho hệ thống. Viết gì trên phiếu?",
+   "demo": "GV đưa mẫu gồm mục đích, dữ liệu đã thử, nhãn yếu, quy tắc chuyển và người chịu trách nhiệm.",
+   "task": "Mỗi em ghi một giới hạn có số liệu và một trường hợp cần người đọc.",
+   "criterion": "Phiếu có số đúng/mẫu số theo nhãn, phạm vi sử dụng và đầu mối xử lý ca mơ hồ.",
+   "materials": "Phiếu nguy cơ bỏ sót, bảng thời gian và một bộ đánh giá mới.",
+   "support": "Tách chi phí xử lý thủ công khỏi số câu đoán đúng."
+  },
+  {
+   "title": "Chốt người dùng và tiêu chí thành công",
+   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
+   "task": "Người nhận góp ý cần biết nhãn nào và lúc nào phải đọc lại. Chốt ba nhãn và tiêu chí so hai phương pháp.",
+   "criterion": "Bộ tiêu chí yêu cầu cùng tập giữ riêng và kết quả tách theo nhãn.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Phác thảo cá nhân và đọc thử",
+   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
+   "task": "Phác từ câu vào đến nhãn, người đọc và sổ đánh giá; đánh dấu ai giữ nhãn thật. Đổi sơ đồ cho bạn lần theo.",
+   "criterion": "Không có đường đưa nhãn của tập đánh giá vào lúc lập dự đoán.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Làm bản đầu cho một trường hợp",
+   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
+   "task": "Dựng đường cơ sở từ khóa trên ba câu giả, gồm một câu hòa điểm. Ghi quy tắc chuyển người đọc.",
+   "criterion": "Bản đầu trả nhãn rõ cho câu đơn nghĩa và xử lý được ca hòa.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Hoàn thiện luồng chính",
+   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
+   "task": "Huấn luyện mô hình trên tập học, khóa phiên bản cùng bộ từ khóa rồi chạy hai phương pháp trên cùng danh sách mã.",
+   "criterion": "Hai cột dự đoán có đủ cùng số hàng, không lẫn nhãn thật vào đầu vào.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Thử một tình huống khác mẫu",
+   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
+   "task": "Thử thêm câu có từ phủ định trong bộ phát triển, chẳng hạn “đèn không hỏng, em cần sách”. Ghi nhãn tham chiếu trước.",
+   "criterion": "Nêu phương pháp nào nhầm và chỉ cụm từ gây nhầm; giữ tập cuối riêng.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Quan sát người dùng thử",
+   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
+   "task": "Người đọc thử xử lý năm ca được chuyển. Đo thời gian, hỏi một lý do khiến họ phải đọc lại.",
+   "criterion": "Có số giây và một ví dụ cụ thể; nhóm tái hiện được quyết định chuyển.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Sửa lỗi và kiểm tra lại",
+   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
+   "task": "Bổ sung ca huấn luyện cho nhãn SH ít gặp. Thử lại trên tập phát triển trước khi khóa bản mới và mở tập cuối.",
+   "criterion": "Có kết quả hai phiên bản trên bộ phát triển cố định, tập cuối được dùng sau khi chốt.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Nghiệm thu theo tiêu chí của lớp",
+   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
+   "task": "Nghiệm thu bằng bảng nhãn thật × nhãn đoán của cả hai phương pháp và cột chuyển người đọc.",
+   "criterion": "Tổng hàng bằng số mẫu từng nhãn; báo riêng độ đúng, ca chuyển và một nhãn bị bỏ sót.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Trình diễn và giải thích cá nhân",
+   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
+   "task": "Từng em bảo vệ một quyết định chọn ngưỡng bằng một câu giả, một số liệu và tác động tới người đọc.",
+   "criterion": "Em chỉ đúng mẫu số và nói được đánh đổi nếu hạ/tăng ngưỡng.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Ghi cả số lượng và mẫu số của từng nhãn."
+  },
+  {
+   "title": "Thử thách thay đổi độc lập",
+   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
+   "task": "Tập mới có 10 góp ý SH thay cho 2, giữ 4 CS và 4 HT. Dùng hai phiên bản đã khóa, đánh giá lại và đề xuất khi nào chuyển người đọc.",
+   "criterion": "Báo mẫu số mới 10/4/4 theo nhãn tương ứng, so hai cách trên cùng 18 câu; phân biệt đổi phân bố với đổi mô hình.",
+   "materials": "Hai phương pháp đã chốt, bộ câu chưa xem nhãn và phiếu chuyển người đọc.",
+   "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."
+  }
+ ],
+ "cards": [
+  [
+   "Mẫu hướng dẫn gán nhãn",
+   "CS cho vấn đề hạ tầng như “đèn cầu thang hỏng”; HT cho tài liệu hoặc nội dung học như “cần thêm sách bài tập”; SH cho hoạt động tập thể như “đội bóng thiếu áo”. Ý kép chưa rõ người xử lý thì chuyển người đọc. Ghi quyết định quy ước trước khi chấm."
+  ],
+  [
+   "Mẫu bảng so công bằng",
+   "Mã câu / nhãn thật / dự đoán B1 / dự đoán mô hình / chuyển người đọc / ghi chú. Chỉ ghép cột nhãn thật sau khi hai bên đã khóa dự đoán. Với nhãn có 0 mẫu trong tập thử, báo chưa đánh giá được."
+  ],
+  [
+   "Ví dụ tính theo nhãn",
+   "Sáu ca có hai CS, hai HT, hai SH. Một dự đoán mẫu: CS,CS / HT,HT / CS,SH. Đúng theo từng nhãn lần lượt 2/2, 2/2, 1/2; tổng 5/6. Nhầm một câu SH sang CS. Đây là dãy luyện tính, không phải kết quả chạy của học sinh."
+  ]
+ ]
+};
+window.courses[9].activities = [
+ [
+  "Theo quy ước CS = cơ sở vật chất, HT = học tập, SH = sinh hoạt, “đèn lớp hỏng” thuộc nhãn nào?",
+  "CS",
+  "HT",
+  "SH"
+ ],
+ [
+  "Một nhóm gắn theo người gửi, một nhóm gắn theo vấn đề. Điều gì cần thống nhất?",
+  "Định nghĩa nhãn và ví dụ",
+  "Màu bút",
+  "Danh sách nhóm"
+ ],
+ [
+  "Một câu nêu cả hỏng đèn và thiếu sách. Hành động nào phù hợp khi chưa có quy tắc ưu tiên?",
+  "Chuyển người đọc theo quy ước",
+  "Đoán theo nhãn phổ biến",
+  "Xóa một nửa câu"
+ ],
+ [
+  "Hai nhóm gắn nhãn độc lập. Khi nào so kết quả?",
+  "Sau khi cả hai đã ghi xong",
+  "Trong lúc chép nhãn của nhau",
+  "Trước khi đọc câu"
+ ],
+ [
+  "#Hai nhóm đồng ý 8 trong 10 câu. Mức nhất trí là bao nhiêu phần trăm?",
+  "80"
+ ],
+ [
+  "Một phản hồi trùng nguyên văn được nhập hai lần. Em kiểm gì trước khi chia tập?",
+  "Nhận diện và nhóm dòng trùng",
+  "Tăng trọng số dòng đó",
+  "Đưa mỗi bản vào một tập"
+ ],
+ [
+  "Trước khi dùng phản hồi để học, nên xử lý tên và số điện thoại thế nào?",
+  "Ẩn hoặc bỏ phần nhận diện",
+  "Gắn vào nhãn dự đoán",
+  "Chia sẻ nguyên văn"
+ ],
+ [
+  "#Dãy nhãn CS, HT, CS, SH, CS có bao nhiêu CS?",
+  "3"
+ ],
+ [
+  "Tập nào dùng để đo khả năng xử lý câu mới?",
+  "Tập kiểm tra giữ riêng",
+  "Chính tập huấn luyện",
+  "Chỉ câu đã thuộc"
+ ],
+ [
+  "Cùng câu xuất hiện ở cả tập học và tập thử làm kết quả thế nào?",
+  "Có thể cao giả tạo do đã thấy câu",
+  "Luôn thấp hơn",
+  "Không ảnh hưởng bao giờ"
+ ],
+ [
+  "Quy tắc thấy “bài tập” thì chọn HT. “Cần thêm bài tập” cho nhãn gì?",
+  "HT",
+  "SH",
+  "CS"
+ ],
+ [
+  "“Đèn phòng sinh hoạt hỏng” có nhiều từ khóa. Em nên làm gì?",
+  "So quy tắc ưu tiên với ý chính",
+  "Chắc chắn chọn từ cuối",
+  "Bỏ nhãn thật"
+ ],
+ [
+  "#Trong 4 câu nhãn HT, bộ lọc gán đúng 3. Có mấy câu HT bị gán sai?",
+  "1"
+ ],
+ [
+  "Vì sao khóa bộ quy tắc trước khi so với mô hình?",
+  "Để hai bên được đánh giá theo quy trình cố định",
+  "Để mô hình luôn thắng",
+  "Để xóa bộ thử"
+ ],
+ [
+  "Thời điểm nào ghi dự đoán trên tập thử?",
+  "Trước khi xem nhãn thật",
+  "Sau khi sửa theo đáp án",
+  "Sau khi xóa ca khó"
+ ],
+ [
+  "Dữ liệu nào đưa vào bước huấn luyện?",
+  "Câu và nhãn trong tập học",
+  "Nhãn của bộ kiểm cuối",
+  "Kết quả chấm của nhóm khác"
+ ],
+ [
+  "So hai phương pháp công bằng bằng cách nào?",
+  "Chạy trên cùng tập câu chưa thấy",
+  "Mỗi bên chọn câu dễ riêng",
+  "Chỉ so số dòng mã"
+ ],
+ [
+  "Nhãn thật SH nhưng dự đoán CS. Ghi vào cặp nhầm nào?",
+  "SH → CS",
+  "CS → SH",
+  "SH → SH"
+ ],
+ [
+  "Tổng đúng cao nhưng 0/3 câu SH được nhận ra. Nhận xét nào đúng?",
+  "Mô hình bỏ sót nhóm SH trong mẫu thử",
+  "SH được nhận hoàn hảo",
+  "Tổng cao đủ cho mọi nhãn"
+ ],
+ [
+  "Độ tin cậy 0,55, quy tắc chuyển người đọc nếu dưới 0,70. Xử lý ra sao?",
+  "Chuyển người đọc",
+  "Tự gán chắc chắn",
+  "Xóa phản hồi"
+ ],
+ [
+  "Lỗi nào cần ưu tiên nếu có nguy cơ chậm sửa thiết bị nguy hiểm?",
+  "Báo hỏng điện bị chuyển sai nơi",
+  "Sai màu biểu đồ",
+  "Tên nhãn hiển thị ngắn"
+ ],
+ [
+  "Từ khóa “hỏng” có trong “đèn không hỏng”. Vì sao cần thử?",
+  "Phủ định có thể đổi ý nghĩa",
+  "Mọi câu có hỏng đều cùng ý",
+  "Câu ngắn luôn đúng"
+ ],
+ [
+  "#Mỗi câu cần 2 phút để đọc. Chuyển 6 câu cho người đọc tốn bao nhiêu phút?",
+  "12"
+ ],
+ [
+  "Vừa sửa tập học dựa trên một lượt đánh giá. Kiểm cuối bằng gì?",
+  "Bộ đánh giá mới giữ riêng",
+  "Chép nhãn cũ vào dự đoán",
+  "Chỉ kiểm câu vừa sửa"
+ ],
+ [
+  "Phiếu giới hạn nên cho biết điều gì?",
+  "Loại câu dễ nhầm và khi cần người xem",
+  "Chỉ tên mô hình",
+  "Cam kết đúng mọi trường hợp"
+ ]
+];

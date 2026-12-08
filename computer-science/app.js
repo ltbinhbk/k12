@@ -1,0 +1,1201 @@
+"use strict";
+
+window.courses = Object.create(null);
+const $ = (selector, parent = document) => parent.querySelector(selector);
+const $$ = (selector, parent = document) => [
+  ...parent.querySelectorAll(selector),
+];
+const esc = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const main = $("#main");
+const dialog = $("#profiles");
+const prefix = "k12.pixel-lab.v1.";
+const memory = new Map();
+const loads = new Map();
+const names = [
+  "Mẫu giáo",
+  ...Array.from({ length: 12 }, (_, i) => "Lớp " + (i + 1)),
+];
+const invites = [
+  "Dẫn robot qua từng ô vuông và tìm đường đến chỗ bạn gấu.",
+  "Chọn nhân vật, ghép lệnh và kể một câu chuyện theo cách của em.",
+  "Ghép nhịp, lặp động tác và dựng điệu nhảy cho nhân vật của em.",
+  "Dùng câu hỏi và điều kiện để giúp máy phân loại đồ vật.",
+  "Làm trò chơi tính điểm rồi thử xem máy học được gì từ những bức hình.",
+  "Theo chân một số đo từ cảm biến đến bảng dữ liệu và biểu đồ.",
+  "Viết lệnh Python, tính tiền vé và kiểm tra những trường hợp sát ngưỡng.",
+  "Dùng hàm và tệp dữ liệu để xây dựng sổ mượn sách của lớp.",
+  "Thiết kế luồng đăng ký câu lạc bộ và phân quyền theo từng người dùng.",
+  "Phân loại góp ý, so sánh dự đoán và đo những trường hợp mô hình còn nhầm.",
+  "Thiết kế lịch đặt phòng, tra cứu bằng SQL và xử lý các lượt đặt trùng.",
+  "Xây trợ lý tra nội quy biết dẫn nguồn và nhận ra lúc thiếu căn cứ.",
+  "Chọn một nhu cầu trong trường, xây bản thử và bàn giao cho người dùng.",
+];
+function read(key, fallback) {
+  if (memory.has(key)) return memory.get(key);
+  try {
+    const raw = localStorage.getItem(prefix + key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch {
+    $("#storage-error").hidden = false;
+    return fallback;
+  }
+}
+function save(key, value) {
+  try {
+    localStorage.setItem(prefix + key, JSON.stringify(value));
+    memory.delete(key);
+  } catch {
+    memory.set(key, value);
+    $("#storage-error").hidden = false;
+  }
+}
+function people() {
+  return read("people", [{ id: "first", name: "Bạn học" }]);
+}
+let active = read("active", "first");
+if (!people().some((p) => p.id === active)) active = people()[0].id;
+const prefsKey = () => "prefs." + active;
+const prefs = () => read(prefsKey(), { grade: 1, recent: {} });
+const gradeDefault = () =>
+  Number.isInteger(prefs().grade) && names[prefs().grade] ? prefs().grade : 1;
+const lessonKey = (g, n) => "lesson." + active + "." + g + "." + n;
+const record = (g, n) => read(lessonKey(g, n), {});
+function patch(g, n, changes) {
+  const key = lessonKey(g, n);
+  save(key, { ...record(g, n), ...changes, updated: Date.now() });
+}
+function remember(g, n) {
+  const p = prefs(),
+    recent = { ...p.recent };
+  if (n) recent[g] = n;
+  if (p.grade !== g || (n && p.recent?.[g] !== n))
+    save(prefsKey(), { grade: g, recent });
+}
+function loadGrade(g) {
+  if (window.courses[g]?.activities) return Promise.resolve(window.courses[g]);
+  if (!loads.has(g))
+    loads.set(
+      g,
+      new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "data/grade-" + g + ".js";
+        s.onload = () =>
+          window.courses[g]?.activities
+            ? resolve(window.courses[g])
+            : reject(Error("data"));
+        s.onerror = () => reject(Error("network"));
+        document.head.append(s);
+      }).catch((error) => {
+        loads.delete(g);
+        throw error;
+      }),
+    );
+  return loads.get(g);
+}
+const pad = (n) => String(n).padStart(2, "0");
+const url = (g, n) => "#lop/" + g + (n ? "/tiet/" + n : "");
+const topicUrl = (g, u) => "#lop/" + g + "/chu-de/" + u;
+const unitOf = (n) => Math.min(6, Math.ceil(n / 5));
+const bounds = (u) => [(u - 1) * 5 + 1, u === 6 ? 35 : u * 5];
+const back = (href, label) =>
+  '<a class="back" href="' + href + '">← ' + esc(label) + "</a>";
+const link = (href, label, cls = "secondary") =>
+  '<a class="' + cls + '" href="' + href + '">' + esc(label) + "</a>";
+const options = (items, selected) =>
+  items
+    .map(
+      (s, i) =>
+        '<option value="' +
+        i +
+        '"' +
+        (i === selected ? " selected" : "") +
+        ">" +
+        esc(s) +
+        "</option>",
+    )
+    .join("");
+function gradeControl(g) {
+  return (
+    '<label class="grade"><span>Khối lớp</span><select id="grade" aria-label="Chọn khối lớp">' +
+    options(names, g) +
+    "</select></label>"
+  );
+}
+function gradeEvents(book = false) {
+  $("#grade").onchange = (e) => {
+    location.hash = book ? "#so-tay/" + e.target.value : url(+e.target.value);
+  };
+}
+function progress(g, a = 1, b = 35) {
+  let done = 0,
+    started = false;
+  for (let n = a; n <= b; n++) {
+    const r = record(g, n);
+    if (r.done) done++;
+    if (Object.keys(r).length) started = true;
+  }
+  return { done, started };
+}
+function dashboard(g, c) {
+  const total = progress(g).done;
+  const recent = prefs().recent?.[g];
+  let next = recent || 1;
+  if (record(g, next).done && total < 35) {
+    for (let i = 0; i < 35; i++) {
+      const candidate = ((next + i) % 35) + 1;
+      if (!record(g, candidate).done) {
+        next = candidate;
+        break;
+      }
+    }
+  }
+  main.innerHTML =
+    '<div class="titlebar"><h1>Lớp học của em</h1>' +
+    gradeControl(g) +
+    "</div>" +
+    '<section class="hero"><div class="hero-info"><div class="kicker">Khoa học máy tính &amp; AI · ' +
+    names[g] +
+    "</div><h2>" +
+    esc(c.title) +
+    "</h2><p>" +
+    invites[g] +
+    '</p><div class="hero-actions">' +
+    '<a class="primary" href="' +
+    url(g, next) +
+    '">' +
+    (total === 35
+      ? "Ôn lại tiết "
+      : recent
+        ? "Tiếp tục tiết "
+        : "Bắt đầu tiết ") +
+    next +
+    ' <b aria-hidden="true">→</b></a>' +
+    '<div class="mini-progress">' +
+    total +
+    ' / 35 tiết hoàn thành<span class="track"><i style="width:' +
+    (total / 35) * 100 +
+    '%"></i></span></div></div></div>' +
+    '<div class="hero-art"><img src="art/desktop.png" alt="" width="738" height="444"></div></section>' +
+    '<div class="sectionhead"><h2>Chủ đề học tập</h2><label class="filter"><span>Hiển thị</span><select id="filter" aria-label="Lọc chủ đề"><option>Tất cả chủ đề</option><option>Đang học</option><option>Hoàn thành</option></select></label></div><div class="topics" id="topics"></div>';
+  const show = () => {
+    const f = $("#filter").selectedIndex;
+    $("#topics").innerHTML =
+      c.modules
+        .map((m, i) => {
+          const [a, b] = bounds(i + 1),
+            p = progress(g, a, b),
+            count = b - a + 1;
+          if (
+            (f === 1 && (!p.started || p.done === count)) ||
+            (f === 2 && p.done !== count)
+          )
+            return "";
+          return (
+            '<a class="topic" href="' +
+            topicUrl(g, i + 1) +
+            '"><div class="topic-art swatch t' +
+            i +
+            '"><span class="module-num">CHỦ ĐỀ ' +
+            pad(i + 1) +
+            '</span><img src="art/topic-' +
+            i +
+            '.png" alt=""></div><div class="topic-body"><div><h3>' +
+            esc(m) +
+            '</h3><span class="small">Tiết ' +
+            pad(a) +
+            "–" +
+            pad(b) +
+            " · " +
+            (p.done
+              ? p.done + "/" + count + " hoàn thành"
+              : count + " tiết học") +
+            '</span></div><span class="arrow" aria-hidden="true">↗</span></div></a>'
+          );
+        })
+        .join("") ||
+      '<div class="empty"><p>' +
+        (f === 1
+          ? "Em chưa có chủ đề đang học."
+          : "Chưa có chủ đề hoàn thành.") +
+        '</p><button class="quiet" id="all">Xem tất cả chủ đề</button></div>';
+    if ($("#all"))
+      $("#all").onclick = () => {
+        $("#filter").selectedIndex = 0;
+        show();
+      };
+  };
+  gradeEvents();
+  $("#filter").onchange = show;
+  show();
+}
+function topic(g, u, c) {
+  const [a, b] = bounds(u),
+    done = progress(g, a, b).done;
+  main.innerHTML =
+    back(url(g), names[g]) +
+    '<div class="detail-head"><div class="kicker">Chủ đề ' +
+    pad(u) +
+    " · " +
+    names[g] +
+    "</div><h1>" +
+    esc(c.modules[u - 1]) +
+    '</h1><p class="sub">Tiết ' +
+    a +
+    "–" +
+    b +
+    " · " +
+    done +
+    " / " +
+    (b - a + 1) +
+    ' tiết hoàn thành</p></div><div class="lesson-list">' +
+    c.lessons
+      .slice(a - 1, b)
+      .map((l, i) => {
+        const n = a + i,
+          r = record(g, n);
+        return (
+          '<a href="' +
+          url(g, n) +
+          '" class="lesson-link"><span class="lesson-no">' +
+          pad(n) +
+          "</span><div><strong>" +
+          esc(l.title) +
+          '</strong><span class="small">' +
+          (r.done
+            ? n > 25
+              ? "Đã lưu sản phẩm"
+              : "Đã làm đúng"
+            : r.open
+              ? "Đang học"
+              : n > 25
+                ? "Thực hành đồ án"
+                : "Luyện tập") +
+          '</span></div><span class="arrow" aria-hidden="true">' +
+          (r.done ? "✓" : "→") +
+          "</span></a>"
+        );
+      })
+      .join("") +
+    "</div>";
+}
+const hues = [
+  "#fffdf6",
+  "#29493d",
+  "#77b789",
+  "#ad92dc",
+  "#f3b36e",
+  "#74a9d2",
+  "#db8286",
+];
+function hasWork(r) {
+  return Boolean(
+    r.note?.trim() ||
+    r.code?.program?.trim() ||
+    /[1-6]/.test(r.grid || "") ||
+    r.experiment?.result ||
+    r.experiment?.rows?.some((row) => row.some((cell) => cell.trim())),
+  );
+}
+function lesson(g, n, c) {
+  const l = c.lessons[n - 1],
+    u = unitOf(n),
+    project = n > 25,
+    r = record(g, n);
+  if (!r.open) patch(g, n, { open: true });
+  const reference =
+    '<details class="panel"><summary>Học liệu của lớp</summary><p>' +
+    esc(l.materials) +
+    "</p>" +
+    (n !== 35
+      ? c.cards
+          .map(
+            ([title, body]) =>
+              "<h3>" + esc(title) + "</h3><p>" + esc(body) + "</p>",
+          )
+          .join("")
+      : "") +
+    "</details>";
+  main.innerHTML =
+    back(topicUrl(g, u), c.modules[u - 1]) +
+    '<div class="detail-head"><div class="kicker">' +
+    names[g] +
+    " · Tiết " +
+    pad(n) +
+    " / 35</div><h1>" +
+    esc(l.title) +
+    '</h1><p class="sub">' +
+    (project ? "Thực hành đồ án" : "Khám phá và luyện tập") +
+    " · " +
+    c.minutes +
+    " phút gợi ý cho cả tiết</p></div>" +
+    '<div class="layout"><div class="stack">' +
+    (project
+      ? '<section class="panel"><h2>' +
+        (n === 35 ? "Thử thách cá nhân" : "Nhiệm vụ của em") +
+        '</h2><p class="prompt">' +
+        esc(l.task) +
+        "</p><p>" +
+        esc(l.question) +
+        "</p></section>"
+      : '<section class="panel" id="quiz" aria-label="Bài luyện tương tác"></section>') +
+    '<section class="panel" id="workspace"></section><div id="after"></div></div>' +
+    '<aside class="stack">' +
+    (n !== 35
+      ? '<section class="panel"><h2>Cùng khám phá</h2><p>' +
+        esc(l.question) +
+        '</p><details class="section-tools"><summary>Xem hướng dẫn</summary><p class="info">' +
+        esc(l.demo) +
+        "</p><p>" +
+        esc(l.support) +
+        "</p></details></section>"
+      : "") +
+    (!project
+      ? '<section class="panel"><h2>Thử sức thêm</h2><p>' +
+        esc(l.task) +
+        '</p><details class="section-tools"><summary>Tự đối chiếu</summary><p>' +
+        esc(l.criterion) +
+        "</p></details></section>"
+      : "") +
+    reference +
+    '<div class="panel"><h2>Trong chủ đề này</h2><p class="small">' +
+    esc(c.modules[u - 1]) +
+    '</p><div class="actions">' +
+    (n > bounds(u)[0] ? link(url(g, n - 1), "← Tiết " + (n - 1)) : "") +
+    link(topicUrl(g, u), "Danh sách tiết") +
+    "</div></div></aside></div>";
+  if (!project) quiz(g, n, c);
+  workspace(g, n, l);
+  after(g, n, l);
+}
+function after(g, n, l) {
+  const r = record(g, n),
+    dest = n === 35 ? url(g) : url(g, n + 1);
+  $("#after").innerHTML = r.done
+    ? '<section class="panel done"><h2>' +
+      (n > 25 ? "Đã ghi nhận sản phẩm" : "Đã hoàn thành bài luyện") +
+      "</h2><p>" +
+      (n > 25
+        ? "Em có thể mở lại bài làm trong Sổ tay để trình bày với thầy cô."
+        : "Em đã làm đúng bài kiểm tra nhanh ở tiết này.") +
+      "</p>" +
+      (n > 25
+        ? '<details class="section-tools"><summary>Xem tiêu chí đối chiếu</summary><p>' +
+          esc(l.criterion) +
+          "</p></details>"
+        : "") +
+      '<div class="actions">' +
+      link(
+        dest,
+        n === 35 ? "Về lớp học →" : "Học tiết " + (n + 1) + " →",
+        "primary",
+      ) +
+      "</div></section>"
+    : "";
+}
+function shuffle(length, seed) {
+  const list = Array.from({ length }, (_, i) => i);
+  for (let i = length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor((seed / 2 ** 32) * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+function quiz(g, n, c) {
+  const [raw, ...answers] = c.activities[n - 1],
+    order = raw[0] === ">",
+    numeric = raw[0] === "#",
+    q = order || numeric ? raw.slice(1) : raw;
+  let r = record(g, n),
+    picked = Array.isArray(r.picked) ? [...r.picked] : [];
+  const seed = (g + 3) * 2654435761 + n * 98765431;
+  const deck = shuffle(answers.length, seed);
+  if (order && deck.every((val, i) => val === i)) deck.push(deck.shift());
+  const quizBox = $("#quiz");
+  quizBox.innerHTML =
+    '<div class="row"><span class="tag">' +
+    (order ? "XẾP THẺ" : numeric ? "ĐIỀN SỐ" : "CHỌN ĐÁP ÁN") +
+    "</span>" +
+    (g <= 2 && "speechSynthesis" in window
+      ? '<button id="listen" class="quiet" aria-label="Nghe câu hỏi và lựa chọn">◖)) Nghe đề</button>'
+      : "") +
+    '</div><h2 class="prompt" style="margin-top:14px">' +
+    esc(q) +
+    '</h2><form id="answer">' +
+    (numeric
+      ? '<label class="field">Kết quả của em<input id="number" type="number" step="any" required value="' +
+        esc(r.number ?? "") +
+        '"></label>'
+      : (order
+          ? '<p class="small">Chạm các thẻ theo thứ tự. Em có thể bỏ thẻ cuối để xếp lại.</p><div id="sequence" class="sequence" aria-live="polite"></div>'
+          : "") + '<div class="options" id="choices"></div>') +
+    '<div class="actions"><button class="primary" id="check">Kiểm tra</button>' +
+    (order
+      ? '<button type="button" class="secondary" id="undo">Bỏ thẻ cuối</button>'
+      : "") +
+    '</div></form><p class="feedback" id="feedback" role="status"></p>';
+  const feedback = $("#feedback");
+  function controls() {
+    if (!numeric) {
+      const parent = $("#choices");
+      parent.innerHTML = "";
+      for (const i of deck) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "option";
+        b.textContent = answers[i];
+        b.setAttribute("aria-pressed", String(picked.includes(i)));
+        b.disabled = order && picked.includes(i);
+        b.onclick = () => {
+          picked = order ? [...picked, i] : [i];
+          patch(g, n, { picked, last: null });
+          feedback.textContent = "";
+          controls();
+          const focusIndex = order ? deck.find((x) => !picked.includes(x)) : i;
+          (focusIndex === undefined
+            ? $("#check")
+            : parent.children[deck.indexOf(focusIndex)]
+          ).focus();
+        };
+        parent.append(b);
+      }
+      if (order) {
+        $("#sequence").textContent = picked.length
+          ? picked.map((i) => answers[i]).join(" → ")
+          : "Chưa có thẻ";
+        $("#undo").disabled = !picked.length;
+      }
+    }
+    $("#check").disabled = order
+      ? picked.length !== answers.length
+      : !numeric && !picked.length;
+  }
+  if (numeric)
+    $("#number").oninput = (e) => {
+      patch(g, n, { number: e.target.value, last: null });
+      feedback.textContent = "";
+    };
+  if (order)
+    $("#undo").onclick = () => {
+      picked.pop();
+      patch(g, n, { picked, last: null });
+      feedback.textContent = "";
+      controls();
+    };
+  const showFeedback = (ok) => {
+    feedback.classList.toggle("wrong", !ok);
+    feedback.textContent = ok
+      ? (order ? "Đúng thứ tự! " : "Chính xác! ") +
+        (order ? answers.join(" → ") : answers[0])
+      : order
+        ? "Chưa đúng thứ tự. Hãy xem lại bước đầu tiên rồi xếp lại các thẻ."
+        : numeric
+          ? "Chưa đúng. Em hãy kiểm lại dữ kiện và thử một kết quả khác."
+          : "Chưa khớp với tình huống. Em có thể xem hướng dẫn rồi chọn lại.";
+  };
+  $("#answer").onsubmit = (e) => {
+    e.preventDefault();
+    r = record(g, n);
+    const ok = numeric
+      ? $("#number").value !== "" &&
+        Number($("#number").value) === Number(answers[0])
+      : order
+        ? picked.length === answers.length && picked.every((v, i) => v === i)
+        : picked[0] === 0;
+    patch(g, n, {
+      attempts: (r.attempts || 0) + 1,
+      last: ok,
+      done: !!r.done || ok,
+    });
+    showFeedback(ok);
+    after(g, n, c.lessons[n - 1]);
+  };
+  if ($("#listen"))
+    $("#listen").onclick = () => {
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(
+        q + "。 " + deck.map((i) => answers[i]).join(". "),
+      );
+      utterance.lang = "vi-VN";
+      utterance.rate = 0.88;
+      speechSynthesis.speak(utterance);
+    };
+  controls();
+  if (r.last === false || r.last === true) showFeedback(r.last);
+}
+
+function workspace(g, n, l) {
+  const project = n > 25,
+    r = record(g, n);
+  const language = codeLabLanguage(g, n);
+  const holder = $("#workspace");
+  const owner = active;
+  holder.innerHTML =
+    "<h2>" +
+    (project ? "Bàn làm đồ án" : "Sổ tay của tiết") +
+    '</h2><p class="small">' +
+    (project
+      ? "Viết, vẽ hoặc làm thử bên dưới để lưu lại sản phẩm của riêng em."
+      : "Em có thể viết dự đoán, vẽ sơ đồ hoặc lưu kết quả thực hành ở đây.") +
+    "</p>" +
+    (project && n > 26 && !hasWork(r) && hasWork(record(g, n - 1))
+      ? '<button class="quiet copy" id="copy">Dùng bản làm của tiết trước</button>'
+      : "") +
+    '<div class="project-work"><label class="field">' +
+    (project ? "Bài làm của em" : "Ghi chép của em") +
+    '<textarea id="note" rows="4" maxlength="20000" placeholder="' +
+    (g <= 2
+      ? "Em có thể vẽ ở bên dưới."
+      : "Viết ý tưởng, đoạn mã hoặc kết quả em quan sát được…") +
+    '"></textarea></label></div>' +
+    (language
+      ? '<details class="section-tools" id="program"><summary>Viết và chạy ' +
+        (language === "sql" ? "SQL" : "Python") +
+        '</summary><div id="code-editor"></div></details>'
+      : "") +
+    '<details class="section-tools" id="sketch"><summary>Vẽ trên bảng ô vuông</summary><div id="draw-tools"></div></details>' +
+    (project
+      ? '<details class="section-tools" id="lab"><summary>' +
+        (g === 0
+          ? "Sa bàn robot"
+          : g === 1
+            ? "Sân khấu của em"
+            : g === 2
+              ? "Máy tạo nhịp"
+              : "Bảng thực nghiệm") +
+        '</summary><div id="lab-content"></div></details>'
+      : "") +
+    '<p class="saved-at" id="saved">' +
+    (hasWork(r)
+      ? "Đã giữ bản làm trong hồ sơ này."
+      : "Bản làm tự lưu trên thiết bị này.") +
+    "</p>" +
+    (project
+      ? '<div class="choice-list"><label><input id="review" type="checkbox"' +
+        (r.done ? " checked" : "") +
+        "> " +
+        (n === 35
+          ? "Em đã tự làm và thử yêu cầu thay đổi."
+          : "Em đã kiểm tra sản phẩm của tiết này.") +
+        '</label></div><button class="primary" id="finish"' +
+        (r.done ? " disabled" : "") +
+        ">" +
+        (r.done ? "Đã hoàn thành" : "Hoàn thành tiết") +
+        '</button><p class="feedback wrong" id="work-msg" role="status"></p>'
+      : "");
+  const note = $("#note");
+  note.value = r.note || "";
+  function changed(changes) {
+    if (!holder.isConnected || owner !== active) return;
+    patch(g, n, project ? { ...changes, done: false } : changes);
+    $("#copy")?.remove();
+    $("#saved").textContent = "Đã ghi bản làm trong hồ sơ này.";
+    if (project) {
+      $("#review").checked = false;
+      $("#finish").disabled = false;
+      $("#finish").textContent = "Hoàn thành tiết";
+      $("#work-msg").textContent = "";
+      after(g, n, l);
+    }
+  }
+  note.oninput = () => changed({ note: note.value });
+  if ($("#copy"))
+    $("#copy").onclick = () => {
+      const old = record(g, n - 1);
+      changed({
+        note: old.note || "",
+        grid: old.grid || "",
+        experiment: old.experiment || null,
+        code: old.code || null,
+      });
+      workspace(g, n, l);
+    };
+  if (language)
+    $("#program").ontoggle = (e) => {
+      const host = $("#code-editor");
+      if (e.target.open && !host.childNodes.length)
+        mountCodeLab(host, language, g, n, record(g, n).code, (code) =>
+          changed({ code }),
+        );
+    };
+  $("#sketch").ontoggle = (e) => {
+    if (e.target.open && !$("#board"))
+      drawBoard(record(g, n).grid || "", (grid) => changed({ grid }));
+  };
+  if (project) {
+    $("#lab").ontoggle = (e) => {
+      if (!e.target.open || $("#lab-content").childNodes.length) return;
+      const state = record(g, n).experiment;
+      if (g <= 2) miniLab(g, n, state, (data) => changed({ experiment: data }));
+      else dataTable(g, state, (data) => changed({ experiment: data }));
+    };
+    $("#finish").onclick = () => {
+      const msg = $("#work-msg");
+      if (!hasWork(record(g, n))) {
+        msg.textContent =
+          "Hãy lưu một nét vẽ, một dòng bài làm hoặc một lượt thực nghiệm trước.";
+        return;
+      }
+      if (!$("#review").checked) {
+        msg.textContent =
+          "Em hãy kiểm tra sản phẩm và đánh dấu vào ô xác nhận.";
+        return;
+      }
+      patch(g, n, { done: true });
+      msg.textContent = "";
+      $("#finish").disabled = true;
+      $("#finish").textContent = "Đã hoàn thành";
+      after(g, n, l);
+    };
+  }
+}
+function drawBoard(saved, commit) {
+  const grid = (/^[0-6]{96}$/.test(saved) ? saved : "0".repeat(96))
+    .split("")
+    .map(Number);
+  let pen = 1,
+    painting = false,
+    index = 0,
+    visited = false;
+  const labels = [
+    "Tẩy",
+    "Mực đậm",
+    "Xanh lá",
+    "Tím",
+    "Cam",
+    "Xanh dương",
+    "Hồng",
+  ];
+  $("#draw-tools").innerHTML =
+    '<p class="small">Chọn màu rồi chạm hoặc tô lên các ô. Dùng phím mũi tên để di chuyển và phím cách để tô.</p><div class="colors"></div><div class="grid-draw" id="board" role="group" aria-label="Bảng vẽ 12 cột 8 hàng"></div>';
+  const board = $("#board"),
+    colors = $(".colors", $("#draw-tools"));
+  function choose() {
+    [...colors.children].forEach((el, i) => {
+      el.setAttribute("aria-pressed", String(i === pen));
+      el.textContent = i === 0 ? "×" : i === pen ? "✓" : "";
+    });
+  }
+  labels.forEach((label, i) => {
+    const b = document.createElement("button");
+    b.className = "color";
+    b.style.background = hues[i];
+    b.style.color = i === 1 ? "white" : "#20392b";
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    b.onclick = () => {
+      pen = i;
+      choose();
+    };
+    colors.append(b);
+  });
+  choose();
+  function tint(i) {
+    const cell = board.children[i];
+    cell.style.background = hues[grid[i]];
+    cell.setAttribute(
+      "aria-label",
+      "Hàng " +
+        (Math.floor(i / 12) + 1) +
+        ", cột " +
+        ((i % 12) + 1) +
+        ", " +
+        (grid[i] ? labels[grid[i]] : "trống"),
+    );
+  }
+  function move(i, focus) {
+    board.children[index].tabIndex = -1;
+    index = i;
+    board.children[i].tabIndex = 0;
+    if (focus) board.children[i].focus();
+  }
+  function paint(i) {
+    if (grid[i] !== pen) {
+      grid[i] = pen;
+      tint(i);
+      visited = true;
+    }
+  }
+  function flush() {
+    if (visited) {
+      commit(grid.join(""));
+      visited = false;
+    }
+    painting = false;
+  }
+  grid.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "cell";
+    b.dataset.i = i;
+    b.tabIndex = i === 0 ? 0 : -1;
+    board.append(b);
+    tint(i);
+    b.onclick = (e) => {
+      if (e.detail === 0) {
+        paint(i);
+        flush();
+      }
+    };
+  });
+  board.onpointerdown = (e) => {
+    const cell = e.target.closest(".cell");
+    if (!cell) return;
+    e.preventDefault();
+    move(+cell.dataset.i, false);
+    painting = true;
+    board.setPointerCapture(e.pointerId);
+    paint(index);
+  };
+  board.onpointermove = (e) => {
+    if (!painting) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (el?.parentNode === board) paint(+el.dataset.i);
+  };
+  board.onpointerup =
+    board.onpointercancel =
+    board.onlostpointercapture =
+      flush;
+  board.onkeydown = (e) => {
+    const steps = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -12, ArrowDown: 12 };
+    if (e.key in steps) {
+      e.preventDefault();
+      move(Math.max(0, Math.min(95, index + steps[e.key])), true);
+    }
+  };
+}
+const tableTemplates = {
+  3: [
+    ["Vật", "Vật liệu", "Nhánh dự đoán", "Kết quả"],
+    ["Lon", "Kim loại", "", ""],
+  ],
+  4: [
+    ["Ảnh / ván", "Nhãn thật / điểm đầu", "Dự đoán", "Kết quả"],
+    ["T1 • cốc nền xanh", "Cốc", "", ""],
+  ],
+  5: [
+    ["Giờ", "Ngày A (°C)", "Ngày B (°C)", "Nhận xét"],
+    ["08:00", "26", "25", ""],
+    ["10:00", "28", "29", ""],
+    ["12:00", "30", "29", ""],
+  ],
+  6: [
+    ["Tuổi", "Nhánh dự đoán", "Giá (đồng)", "Tổng sau"],
+    ["5", "", "", ""],
+    ["6", "", "", ""],
+    ["12", "", "", ""],
+  ],
+  7: [
+    ["Mã sách", "Tên", "Người mượn", "Trạng thái"],
+    ["S01", "Dế Mèn", "", "Rảnh"],
+  ],
+  8: [
+    ["Mã học sinh", "CLB", "Thao tác", "Kết quả"],
+    ["H01", "C01", "Đăng ký", ""],
+  ],
+  9: [
+    ["Góp ý", "Nhãn thật", "Dự đoán", "Ghi chú"],
+    ["Đèn cầu thang hỏng", "CS", "", ""],
+  ],
+  10: [
+    ["Mã phòng", "Ngày", "Khung", "Trạng thái"],
+    ["P01", "08/03", "K1", "Đã đặt"],
+    ["P02", "08/03", "K1", "Đã đặt"],
+  ],
+  11: [
+    ["Câu hỏi", "Nguồn", "Trả lời", "Đối chiếu"],
+    ["Thời hạn mượn hiện hành?", "", "", ""],
+  ],
+  12: [
+    ["Tình huống", "Dự kiến", "Thực tế", "Thay đổi"],
+    ["Mượn D01 đang rảnh", "", "", ""],
+  ],
+};
+function dataTable(g, state, commit) {
+  const [head, ...sample] = tableTemplates[g];
+  let rows = (state?.rows || sample).map((row) => [...row]);
+  const area = $("#lab-content");
+  function draw() {
+    area.innerHTML =
+      '<p class="small">Điền bảng theo nhiệm vụ của tiết. Em có thể sửa dữ liệu mẫu và thêm hàng để thử tình huống mới.</p><div class="table-scroll" role="region" aria-label="Bảng thực nghiệm có thể cuộn ngang" tabindex="0"><table><thead><tr>' +
+      head.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
+      '<th scope="col">Bỏ</th></tr></thead><tbody></tbody></table></div><button class="secondary" id="more-row">+ Thêm hàng</button>';
+    const tbody = $("tbody", area);
+    rows.forEach((row, i) => {
+      const tr = tbody.insertRow();
+      head.forEach((h, j) => {
+        const td = tr.insertCell();
+        const input = document.createElement("input");
+        input.value = row[j] || "";
+        input.maxLength = 400;
+        input.setAttribute("aria-label", h + ", hàng " + (i + 1));
+        input.oninput = () => {
+          row[j] = input.value;
+          commit({ rows });
+        };
+        td.append(input);
+      });
+      const b = document.createElement("button");
+      b.className = "secondary";
+      b.textContent = "×";
+      b.setAttribute("aria-label", "Bỏ hàng " + (i + 1));
+      b.onclick = () => {
+        rows.splice(i, 1);
+        commit({ rows });
+        draw();
+      };
+      tr.insertCell().append(b);
+    });
+    $("#more-row").disabled = rows.length >= 60;
+    $("#more-row").onclick = () => {
+      rows.push(head.map(() => ""));
+      commit({ rows });
+      draw();
+      $("tbody tr:last-child input", area).focus();
+    };
+  }
+  draw();
+}
+function miniLab(g, n, state, commit) {
+  const area = $("#lab-content");
+  let commands = [...(state?.commands || [])],
+    target = state?.target ?? (n === 35 ? 0 : 1),
+    loops = state?.loops ?? 2;
+  const vocab = [
+    ["⬆️ Lên", "➡️ Phải", "⬇️ Xuống", "⬅️ Trái"],
+    [
+      "🚩 Bấm cờ",
+      "👆 Chạm",
+      "🐱 Mèo đi",
+      "🐱 Mèo chào",
+      "🐰 Thỏ đi",
+      "🐰 Thỏ đáp",
+    ],
+    ["👏 Vỗ", "🦶 Dậm", "🙆 Giơ tay"],
+  ][g];
+  const publish = (result) =>
+    commit({ commands: [...commands], target, loops, result });
+  function refresh() {
+    area.innerHTML =
+      '<p class="small">' +
+      [
+        "Robot bắt đầu ở góc dưới trái. Chọn ô đích cho gấu, ghép lệnh rồi chạy thử.",
+        "Bắt đầu mỗi dải lệnh bằng một sự kiện. Ghép hành động của mèo hoặc thỏ rồi bấm sự kiện để diễn.",
+        "Chọn động tác và số lần lặp. Chạy thử rồi đếm số phách.",
+      ][g] +
+      "</p>" +
+      (g === 0
+        ? '<div class="robot-board" id="robot"></div>'
+        : g === 2
+          ? '<label class="field">Số lượt lặp<input id="loops" type="number" min="1" max="8" value="' +
+            loops +
+            '"></label>'
+          : "") +
+      '<div class="options">' +
+      vocab
+        .map(
+          (v, i) =>
+            '<button class="option cmd" data-c="' + i + '">' + v + "</button>",
+        )
+        .join("") +
+      '</div><div class="sequence" id="cmds"></div><div class="actions"><button class="secondary" id="pop">Bỏ thẻ cuối</button>' +
+      (g === 1
+        ? '<button class="primary play" data-event="0">🚩 Bấm cờ</button><button class="primary play" data-event="1">👆 Chạm nhân vật</button>'
+        : '<button class="primary play">Chạy thử →</button>') +
+      '</div><p class="feedback" id="result" role="status"></p>';
+    const list = $("#cmds"),
+      result = $("#result");
+    function board(pos) {
+      if (g !== 0) return;
+      $("#robot").innerHTML = Array.from(
+        { length: 9 },
+        (_, i) =>
+          '<button aria-label="Đặt gấu ở hàng ' +
+          (Math.floor(i / 3) + 1) +
+          ", cột " +
+          ((i % 3) + 1) +
+          '" aria-pressed="' +
+          (target === i) +
+          '" data-pos="' +
+          i +
+          '">' +
+          ((pos === i ? "🤖" : "") + (target === i ? "🧸" : "") || "·") +
+          "</button>",
+      ).join("");
+      $$("#robot button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            target = +b.dataset.pos;
+            updated();
+          }),
+      );
+    }
+    function display(msg = "") {
+      list.textContent =
+        commands.map((i) => vocab[i]).join(" → ") || "Chưa ghép thẻ";
+      $("#pop").disabled = !commands.length;
+      $$(".cmd", area).forEach((b) => (b.disabled = commands.length >= 24));
+      result.textContent = msg;
+      board(6);
+    }
+    function updated() {
+      publish("");
+      display();
+    }
+    $$(".cmd", area).forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (commands.length < 24) commands.push(+b.dataset.c);
+          updated();
+        }),
+    );
+    if ($("#loops"))
+      $("#loops").onchange = (e) => {
+        loops = Math.max(1, Math.min(8, Number.parseInt(e.target.value) || 1));
+        e.target.value = loops;
+        updated();
+      };
+    $("#pop").onclick = () => {
+      commands.pop();
+      updated();
+    };
+    $$(".play", area).forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (!commands.length) {
+            result.textContent = "Em hãy chọn ít nhất một thẻ.";
+            return;
+          }
+          let msg = "";
+          if (g === 0) {
+            let pos = 6,
+              trace = ["(3, 1)"],
+              blocked = false;
+            for (const i of commands) {
+              const y = Math.floor(pos / 3) + [-1, 0, 1, 0][i],
+                x = (pos % 3) + [0, 1, 0, -1][i];
+              if (y < 0 || y > 2 || x < 0 || x > 2) {
+                blocked = true;
+                break;
+              }
+              pos = y * 3 + x;
+              trace.push("(" + (y + 1) + ", " + (x + 1) + ")");
+            }
+            msg =
+              (blocked
+                ? "Có bước ra ngoài lưới."
+                : pos === target
+                  ? "Robot đã gặp gấu!"
+                  : "Robot chưa đến ô có gấu.") +
+              " Đường đi (hàng, cột): " +
+              trace.join(" → ");
+            board(pos);
+          } else if (g === 1) {
+            let trigger = -1,
+              output = [];
+            commands.forEach((i) => {
+              if (i < 2) trigger = i;
+              else if (trigger === +b.dataset.event) output.push(vocab[i]);
+            });
+            msg = output.length
+              ? output.join(" → ")
+              : "Chưa có hành động cho sự kiện này.";
+          } else
+            msg =
+              Array.from({ length: loops }, () =>
+                commands.map((i) => vocab[i]).join(" "),
+              ).join(" • ") +
+              " · " +
+              commands.length * loops +
+              " phách";
+          result.textContent = msg;
+          publish(msg);
+        }),
+    );
+    display(state?.result || "");
+  }
+  refresh();
+}
+function notebook(g, c) {
+  const works = c.lessons
+    .map((l, i) => ({ l, n: i + 1, r: record(g, i + 1) }))
+    .filter((x) => x.r.open || hasWork(x.r))
+    .sort((a, b) => (b.r.updated || 0) - (a.r.updated || 0));
+  main.innerHTML =
+    '<div class="titlebar"><h1>Sổ tay của em</h1>' +
+    gradeControl(g) +
+    '</div><p class="sub">' +
+    names[g] +
+    " · " +
+    progress(g).done +
+    ' / 35 tiết hoàn thành</p><div class="lesson-list" style="margin-top:18px">' +
+    (works.length
+      ? works
+          .map(
+            ({ l, n, r }) =>
+              '<a class="lesson-link notebook-item" href="' +
+              url(g, n) +
+              '"><span class="lesson-no">' +
+              pad(n) +
+              "</span><div><strong>" +
+              esc(l.title) +
+              '</strong><p class="small">' +
+              (n > 25
+                ? r.done
+                  ? "Đã lưu sản phẩm"
+                  : "Đồ án đang làm"
+                : (r.done ? "Đã làm đúng" : "Đang học") +
+                  (r.attempts ? " · " + r.attempts + " lần kiểm tra" : "")) +
+              (r.grid && /[1-6]/.test(r.grid) ? " · Có hình vẽ" : "") +
+              (r.experiment ? " · Có thực nghiệm" : "") +
+              "</p>" +
+              (r.note
+                ? "<p>" +
+                  esc(r.note.slice(0, 120)) +
+                  (r.note.length > 120 ? "…" : "") +
+                  "</p>"
+                : "") +
+              '</div><span class="arrow" aria-hidden="true">→</span></a>',
+          )
+          .join("")
+      : '<section class="empty"><h3>Sổ tay đang trống</h3><p>Những tiết em đã mở, kết quả và sản phẩm em lưu sẽ xuất hiện ở đây.</p><div class="actions">' +
+        link(url(g), "Vào lớp học", "primary") +
+        "</div></section>") +
+    "</div>";
+  gradeEvents(true);
+}
+function changeProfile(id) {
+  active = id;
+  save("active", id);
+  dialog.close();
+  if (location.hash !== url(gradeDefault()))
+    location.hash = url(gradeDefault());
+  else render();
+}
+function profileDialog() {
+  dialog.innerHTML =
+    '<div class="row"><h2 id="profile-title">Bạn nào đang học?</h2><button class="secondary" id="close" aria-label="Đóng">×</button></div><p class="notice">Mỗi bạn có một sổ tay riêng trên trình duyệt này. Có thể dùng biệt danh.</p><div class="profile-list"></div>' +
+    '<form class="profile-form"><label class="field">Tạo hồ sơ mới<input maxlength="32" required name="nickname" placeholder="Biệt danh của em" autocomplete="off"></label><p class="feedback wrong" id="name-msg" role="status"></p><div class="actions"><button class="primary">Tạo và vào học</button></div></form>' +
+    '<button class="quiet danger" id="reset">Đặt lại tiến trình của ' +
+    esc(people().find((p) => p.id === active)?.name) +
+    '</button><div id="confirm-reset"></div>';
+  $("#close").onclick = () => dialog.close();
+  people().forEach((p) => {
+    const b = document.createElement("button");
+    b.className = "secondary";
+    b.textContent = p.name + (p.id === active ? " · Đang học" : "");
+    b.onclick = () => changeProfile(p.id);
+    $(".profile-list", dialog).append(b);
+  });
+  $("form", dialog).onsubmit = (e) => {
+    e.preventDefault();
+    const name = e.target.nickname.value.trim(),
+      all = people();
+    if (
+      !name ||
+      all.some(
+        (p) => p.name.toLocaleLowerCase("vi") === name.toLocaleLowerCase("vi"),
+      )
+    ) {
+      $("#name-msg").textContent =
+        "Hãy chọn một biệt danh khác để phân biệt hai hồ sơ.";
+      return;
+    }
+    const id =
+      "p-" +
+      Date.now().toString(36) +
+      "-" +
+      Math.random().toString(36).slice(2, 7);
+    save("people", [...all, { id, name }]);
+    changeProfile(id);
+  };
+  $("#reset").onclick = () => {
+    $("#confirm-reset").innerHTML =
+      '<p>Tất cả bài làm, kết quả và hình vẽ của hồ sơ này trên thiết bị sẽ bị xóa. Em có muốn tiếp tục?</p><div class="actions"><button class="secondary" id="cancel-reset">Giữ bài làm</button><button class="secondary danger" id="yes-reset">Xóa tiến trình</button></div>';
+    $("#cancel-reset").focus();
+    $("#cancel-reset").onclick = () => {
+      $("#confirm-reset").textContent = "";
+      $("#reset").focus();
+    };
+    $("#yes-reset").onclick = () => {
+      const start = "lesson." + active + ".";
+      try {
+        for (const k of Object.keys(localStorage)) {
+          if (k.startsWith(prefix + start) || k === prefix + prefsKey())
+            localStorage.removeItem(k);
+        }
+      } catch {
+        $("#storage-error").hidden = false;
+      }
+      for (const k of memory.keys())
+        if (k.startsWith(start) || k === prefsKey()) memory.delete(k);
+      changeProfile(active);
+    };
+  };
+  if (!dialog.open) dialog.showModal();
+}
+let renderId = 0;
+async function render() {
+  const token = ++renderId,
+    current = location.hash.slice(1);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  const m = /^lop\/(\d{1,2})(?:\/(chu-de|tiet)\/(\d{1,2}))?$/.exec(current);
+  const book = /^so-tay(?:\/(\d{1,2}))?$/.exec(current);
+  let g = m ? +m[1] : book?.[1] !== undefined ? +book[1] : gradeDefault();
+  if (!names[g]) g = gradeDefault();
+  const n = m?.[3] ? +m[3] : 0;
+  $("#who").textContent =
+    people().find((p) => p.id === active)?.name || "Bạn học";
+  $("#home-link").href = url(g);
+  $("#book-link").href = "#so-tay/" + g;
+  $(".brand").href = url(g);
+  for (const [sel, isCurrent] of [
+    ["#book-link", !!book],
+    ["#home-link", !book],
+  ]) {
+    if (isCurrent) $(sel).setAttribute("aria-current", "page");
+    else $(sel).removeAttribute("aria-current");
+  }
+  const isLesson = m?.[2] === "tiet" && n >= 1 && n <= 35;
+  try {
+    const c = await loadGrade(g);
+    if (token !== renderId) return;
+    remember(g, isLesson ? n : 0);
+    document.title =
+      (book
+        ? "Sổ tay"
+        : isLesson
+          ? "Tiết " + n + " · " + c.lessons[n - 1].title
+          : c.title) + " · Pixel Lab";
+    if (book) notebook(g, c);
+    else if (isLesson) lesson(g, n, c);
+    else if (m?.[2] === "chu-de" && n >= 1 && n <= 6) topic(g, n, c);
+    else dashboard(g, c);
+  } catch (error) {
+    if (token !== renderId) return;
+    console.error(error);
+    main.innerHTML =
+      '<div class="empty"><h2>Chưa mở được lớp</h2><p>Hãy thử tải lại dữ liệu bài học.</p><button id="retry" class="secondary">Thử lại</button></div>';
+    $("#retry").onclick = render;
+  }
+  window.scrollTo(0, 0);
+  if (token > 1) main.focus({ preventScroll: true });
+}
+$("#profile-open").onclick = profileDialog;
+$(".skip").onclick = (e) => {
+  e.preventDefault();
+  main.focus();
+};
+window.addEventListener("hashchange", render);
+window.addEventListener("storage", (e) => {
+  if (dialog.open || !e.key) return;
+  if (e.key === prefix + prefsKey() && e.newValue === null) render();
+});
+void render();
