@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fcfbf5">
+    <meta name="description" content="Chọn English Studio để luyện nghe, nói tiếng Anh hoặc Pixel Lab để học Khoa học máy tính và AI.">
+    <title>VNEST K12 · Góc học tập</title>
+    <link rel="icon" href="assets/home/book.png">
+    <link rel="stylesheet" href="assets/home/home.css">
+  </head>
+  <body>
+    <a class="skip" href="#mon-hoc">Đến các môn học</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./index.html" aria-label="VNEST K12 · Trang chủ">
+          <img src="assets/home/book.png" width="38" height="38" alt="">
+          <span>VNEST <b>K12</b></span>
+        </a>
+        <nav aria-label="Truy cập nhanh">
+          <a href="english/index.html" lang="en">English Studio</a>
+          <a href="computer-science/index.html" lang="en">Pixel Lab</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Hôm nay em muốn <span>học gì?</span></h1>
+        <p>Chọn một môn để bắt đầu buổi học của em.</p>
+      </div>
+      <section id="mon-hoc" tabindex="-1" aria-label="Chọn môn học">
+        <a class="course english" href="english/index.html" aria-labelledby="english-title english-action">
+          <div class="scene"><img src="assets/home/english-studio.png" width="738" height="444" alt=""></div>
+          <div class="content">
+            <p class="studio" lang="en">English Studio</p>
+            <h2 id="english-title">Tiếng Anh</h2>
+            <p class="summary">Nghe câu mẫu, thu âm giọng của em và nghe lại để luyện nói tiếng Anh.</p>
+            <span class="action" id="english-action">Vào luyện nghe và nói <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="course computing" href="computer-science/index.html" aria-labelledby="cs-title cs-action">
+          <div class="scene"><img src="computer-science/art/desktop.png" width="738" height="444" alt=""></div>
+          <div class="content">
+            <p class="studio" lang="en">Pixel Lab</p>
+            <h2 id="cs-title">Khoa học máy tính và AI</h2>
+            <p class="summary">Ghép lệnh, giải bài tập và làm đồ án theo từng tiết, từ mẫu giáo đến lớp 12.</p>
+            <span class="action" id="cs-action">Vào lớp máy tính <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+      <aside aria-label="Học tiếp bài đang làm">
+        <span class="bookmark" aria-hidden="true"></span>
+        <p><strong>Em đã học ở đây rồi?</strong> Mở lại môn học trên cùng trình duyệt và chọn hồ sơ của em để học tiếp.</p>
+      </aside>
+    </main>
+  </body>
+</html>
