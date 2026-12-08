@@ -295,6 +295,31 @@
       .practice {
         border-top: 5px solid #78ac94;
       }
+      .line-practice {
+        margin-top: 14px;
+        border: 1px solid #b9cdbb;
+        border-radius: 12px;
+        padding: 0 13px;
+        background: #f5f7ec;
+      }
+      .line-practice summary {
+        padding: 12px 0;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 750;
+      }
+      .line-card { padding-bottom: 12px; }
+      .line-nav { display: flex; align-items: center; gap: 10px; }
+      .line-nav button { min-width: 44px; padding: 5px; }
+      .line-card #lineText {
+        font-size: 1.2rem;
+        font-weight: 650;
+        line-height: 1.5;
+        margin: 10px 0;
+      }
+      .line-card .actions { margin: 0 0 8px; }
+      .line-card [aria-pressed="true"] { background: #daedcf; border-color: #587943; }
+      .clue { background:#f3ecd5; border-radius: 8px; padding: 10px 12px; margin: 12px 0; }
       .instruction {
         font-size: clamp(21px, 3.3vw, 29px);
         font-weight: 780;
@@ -5242,6 +5267,81 @@
           "Con nói xong rồi · Hoàn thành</button></div>"
         );
       }
+      const sentenceSplitter = typeof Intl.Segmenter === "function"
+        ? new Intl.Segmenter("en", { granularity: "sentence" }) : null;
+      function listeningLines(audio) {
+        const parts = sentenceSplitter
+          ? Array.from(sentenceSplitter.segment(audio), item => item.segment)
+          : audio.split(/(?<=[.!?])\s+(?=[A-Z“"])/);
+        return parts.map(part => part.trim()).filter(Boolean);
+      }
+      function mountListeningPractice(a, d) {
+        const lines = listeningLines(a.audio);
+        const pane = document.createElement("details");
+        pane.className = "line-practice";
+        pane.id = "linePractice";
+        pane.open = d.lineOpen === true;
+        pane.innerHTML = '<summary>Luyện nghe từng câu</summary><div class="line-card">' +
+          '<div class="line-nav"><button id="linePrev" aria-label="Câu trước">←</button>' +
+          '<strong id="lineCount"></strong><button id="lineNext" aria-label="Câu sau">→</button></div>' +
+          '<p id="lineText" lang="en" aria-live="polite"></p>' +
+          '<div class="actions"><button id="playLine" data-sound>Nghe câu này</button>' +
+          '<button id="slowLine" data-sound>Nghe chậm câu này</button></div>' +
+          '<button id="markLine" aria-pressed="false"></button></div>';
+        document.querySelector(".lesson-cue").append(pane);
+        function currentLine() {
+          const i = currentDraft().lineIndex;
+          return Number.isInteger(i) && i >= 0 && i < lines.length ? i : 0;
+        }
+        function update() {
+          const i = currentLine(), marked = currentDraft().clueLine === i;
+          $("lineCount").textContent = "Câu " + (i + 1) + " / " + lines.length;
+          $("lineText").textContent = lines[i];
+          $("linePrev").hidden = $("lineNext").hidden = lines.length < 2;
+          $("linePrev").disabled = i === 0;
+          $("lineNext").disabled = i === lines.length - 1;
+          $("markLine").setAttribute("aria-pressed", String(marked));
+          $("markLine").textContent = marked ? "✓ Đã đánh dấu manh mối" : "Đánh dấu làm manh mối";
+          const clue = lines[currentDraft().clueLine];
+          $("clueForSpeaking")?.remove();
+          if (clue && currentDraft().phase === "speak") {
+            const quote = document.createElement("p");
+            quote.id = "clueForSpeaking";
+            quote.className = "clue";
+            quote.innerHTML = 'Manh mối em đã chọn · <span lang="en">' + esc(clue) + '</span>';
+            pane.before(quote);
+          }
+        }
+        async function editLine(changes) {
+          await change(p => Object.assign(p.drafts[lessonKey(...p.cursor)], changes));
+          if (pane.isConnected) update();
+        }
+        pane.ontoggle = () => {
+          if (pane.isConnected && pane.open !== !!currentDraft().lineOpen) {
+            const open = pane.open;
+            void perform(() => editLine({lineOpen:open}), pane);
+          }
+        };
+        function shift(delta) {
+          stopSpeech();
+          const index = Math.min(lines.length-1, Math.max(0, currentLine()+delta));
+          return editLine({lineIndex:index});
+        }
+        $("linePrev").onclick = e => perform(() => shift(-1),e.currentTarget);
+        $("lineNext").onclick = e => perform(() => shift(1),e.currentTarget);
+        $("markLine").onclick = e => perform(() => editLine({
+          clueLine: currentDraft().clueLine === currentLine() ? null : currentLine()
+        }),e.currentTarget);
+        async function playLine(slow) {
+          say(lines[currentLine()], "en-US", slow ? 0.68 : 0.91, () => {
+            $("live").textContent = "Chưa phát được giọng đọc. Em có thể xem câu đang chọn.";
+          });
+          await markListeningStep();
+        }
+        $("playLine").onclick = e => perform(() => playLine(false), e.currentTarget);
+        $("slowLine").onclick = e => perform(() => playLine(true), e.currentTarget);
+        update();
+      }
       function drawLesson() {
         const [g, i] = profile.cursor,
           a = activity(g, i),
@@ -5282,7 +5382,7 @@
           (d.answers.length
             ? "Mình thử lại nhé. Em có thể nghe chậm hoặc mở lời nghe."
             : "") +
-          "</p></div>";
+          "</p>" + (d.answers.length ? '<button id="findClue">Tìm manh mối trong lời nghe</button>' : "") + "</div>";
         $("app").innerHTML =
           '<nav class="row spread topline" aria-label="Điều hướng bài"><button id="back" class="subtle">← Trang học</button><button id="choose">' +
           icon("grid") +
@@ -5310,6 +5410,7 @@
           "</details>" +
           adultNotes(g, i) +
           "</section>";
+        mountListeningPractice(a, d);
         if (speaking && takeUrl) {
           $("takeCheck").innerHTML = reviewPanel(g, i, takeReview);
           $("player").src = takeUrl;
@@ -5322,10 +5423,12 @@
           "Thiết bị chưa phát được giọng tiếng Anh. Em có thể đọc lời nghe rồi tiếp tục.";
       }
       async function listen(slow = false) {
-        const d = currentDraft(),
-          a = activity(...profile.cursor);
+        const a = activity(...profile.cursor);
         say(a.audio, "en-US", slow ? 0.68 : 0.91, audioFallback);
-        if (d.phase === "listen") {
+        await markListeningStep();
+      }
+      async function markListeningStep() {
+        if (currentDraft().phase === "listen") {
           const wasOpen = $("transcript").open;
           await change((p) => {
             p.drafts[lessonKey(...p.cursor)].phase = "pick";
@@ -5360,7 +5463,7 @@
               ? "Con vừa chọn “" +
                 selected +
                 "”. Con nghe lại và thử thẻ khác nhé."
-              : "Em thử nghe lại manh mối rồi chọn lần nữa nhé.";
+              : "Em vừa chọn “" + selected + "”. Mở “Luyện nghe từng câu” để tìm chi tiết trả lời câu hỏi.";
           $("pickFeedback").textContent = msg;
           document
             .querySelector('[data-option="' + n + '"]')
@@ -5396,6 +5499,9 @@
               d.rating,
           saved: !!saveTake,
         };
+        if (Number.isInteger(d.clueLine)) {
+          run.clue = listeningLines(activity(g, i).audio)[d.clueLine];
+        }
         if (saveTake && takeReview) run.heard = takeReview;
         await change((p, tx) => {
           if (saveTake) tx.put("audio", audioKey(p, key, d.id), take);
@@ -5496,6 +5602,7 @@
             "</h3><p>" +
             esc(resultText(run)) +
             "</p>" +
+            (run.clue ? '<p class="clue">Manh mối em đã chọn · <span lang="en">' + esc(run.clue) + '</span></p>' : "") +
             (run.saved
               ? '<button data-clip="' +
                 key +
@@ -5552,6 +5659,10 @@
         results,
         hear: () => listen(false),
         slow: () => listen(true),
+        findClue: () => {
+          $("linePractice").open = true;
+          $("playLine").focus();
+        },
         guide: () => {
           const [g, i] = profile.cursor;
           say(

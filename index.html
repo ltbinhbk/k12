@@ -3,55 +3,83 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fcfbf5">
-    <meta name="description" content="Chọn English Studio để luyện nghe, nói tiếng Anh hoặc Pixel Lab để học Khoa học máy tính và AI.">
+    <meta name="theme-color" content="#f5eee3">
+    <meta name="description" content="Học tiếng Anh và Khoa học máy tính tại VNEST K12. Chọn lớp hoặc thử ngay một bài tương tác.">
     <title>VNEST K12 · Góc học tập</title>
     <link rel="icon" href="assets/home/book.png">
     <link rel="stylesheet" href="assets/home/home.css">
+    <script defer src="assets/home/home.js"></script>
   </head>
   <body>
     <a class="skip" href="#mon-hoc">Đến các môn học</a>
-    <header>
-      <div class="wrap bar">
+    <header class="mast">
+      <div class="wrap mast-inner">
         <a class="brand" href="./index.html" aria-label="VNEST K12 · Trang chủ">
-          <img src="assets/home/book.png" width="38" height="38" alt="">
-          <span>VNEST <b>K12</b></span>
+          <img src="assets/home/book.png" alt="" width="35" height="35">
+          VNEST <b>K12</b>
         </a>
-        <nav aria-label="Truy cập nhanh">
-          <a href="english/index.html" lang="en">English Studio</a>
-          <a href="computer-science/index.html" lang="en">Pixel Lab</a>
+        <nav aria-label="Trên trang này">
+          <a href="#mon-hoc">Môn học</a>
+          <a href="#hoc-thu" hidden id="try-link">Học thử</a>
         </nav>
+        <details class="help">
+          <summary>Cách học tiếp</summary>
+          <p>Mở môn em đang học trên cùng trình duyệt và chọn hồ sơ của em. Bài làm và tiến trình được lưu trên thiết bị đó.</p>
+        </details>
       </div>
     </header>
     <main class="wrap">
-      <div class="intro">
-        <h1>Hôm nay em muốn <span>học gì?</span></h1>
-        <p>Chọn một môn để bắt đầu buổi học của em.</p>
-      </div>
-      <section id="mon-hoc" tabindex="-1" aria-label="Chọn môn học">
-        <a class="course english" href="english/index.html" aria-labelledby="english-title english-action">
-          <div class="scene"><img src="assets/home/english-studio.png" width="738" height="444" alt=""></div>
-          <div class="content">
-            <p class="studio" lang="en">English Studio</p>
-            <h2 id="english-title">Tiếng Anh</h2>
-            <p class="summary">Nghe câu mẫu, thu âm giọng của em và nghe lại để luyện nói tiếng Anh.</p>
-            <span class="action" id="english-action">Vào luyện nghe và nói <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="course computing" href="computer-science/index.html" aria-labelledby="cs-title cs-action">
-          <div class="scene"><img src="computer-science/art/desktop.png" width="738" height="444" alt=""></div>
-          <div class="content">
-            <p class="studio" lang="en">Pixel Lab</p>
-            <h2 id="cs-title">Khoa học máy tính và AI</h2>
-            <p class="summary">Ghép lệnh, giải bài tập và làm đồ án theo từng tiết, từ mẫu giáo đến lớp 12.</p>
-            <span class="action" id="cs-action">Vào lớp máy tính <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
+      <section id="mon-hoc" tabindex="-1" aria-labelledby="page-title">
+        <div class="intro">
+          <h1 id="page-title">Bàn học <span>của em</span></h1>
+          <p>Chọn môn em muốn khám phá hôm nay.</p>
+        </div>
+        <div class="courses">
+          <a class="course english" href="english/index.html" aria-labelledby="en-name en-enter">
+            <div class="course-copy">
+              <p class="studio" lang="en">English Studio</p>
+              <h2 id="en-name">Tiếng Anh</h2>
+              <p class="blurb">Nghe mẫu, thu âm và luyện nói.</p>
+              <span class="enter" id="en-enter">Vào học <span aria-hidden="true">→</span></span>
+            </div>
+            <img class="course-art" src="assets/home/english-studio.png" width="738" height="444" alt="">
+          </a>
+          <a class="course computing" href="computer-science/index.html" aria-labelledby="cs-name cs-enter">
+            <div class="course-copy">
+              <p class="studio" lang="en">Pixel Lab</p>
+              <h2 id="cs-name">Khoa học máy tính <span>và AI</span></h2>
+              <p class="blurb">Ghép lệnh, lập trình và làm đồ án.</p>
+              <span class="enter" id="cs-enter">Vào học <span aria-hidden="true">→</span></span>
+            </div>
+            <img class="course-art" src="computer-science/art/desktop.png" width="738" height="444" alt="">
+          </a>
+        </div>
       </section>
-      <aside aria-label="Học tiếp bài đang làm">
-        <span class="bookmark" aria-hidden="true"></span>
-        <p><strong>Em đã học ở đây rồi?</strong> Mở lại môn học trên cùng trình duyệt và chọn hồ sơ của em để học tiếp.</p>
-      </aside>
+      <section id="hoc-thu" aria-labelledby="try-title" hidden>
+        <div class="lab-heading">
+          <h2 id="try-title">Học thử</h2>
+          <div class="switcher" role="group" aria-label="Chọn bài học thử">
+            <button type="button" data-mode="english" aria-pressed="true">Tiếng Anh</button>
+            <button type="button" data-mode="computing" aria-pressed="false">Máy tính</button>
+          </div>
+        </div>
+        <div class="workbench">
+          <div class="demonstration">
+            <div class="canvas-head"><h3 id="demo-title"></h3><button class="replay" id="restart" type="button"><span aria-hidden="true">↺</span> Làm lại</button></div>
+            <div class="canvas" id="scene"></div>
+            <ol class="steps" id="steps" aria-label="Các bước của bài thử"></ol>
+          </div>
+          <section class="instructions" aria-labelledby="step-title">
+            <p class="step-counter" id="counter"></p>
+            <h3 id="step-title" tabindex="-1"></h3>
+            <p id="instruction"></p>
+            <div id="extras"></div>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+            <div id="next-action"></div>
+          </section>
+        </div>
+        <audio id="sample-audio" preload="none" src="assets/home/find-the-book.wav"></audio>
+      </section>
     </main>
   </body>
 </html>

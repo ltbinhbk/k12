@@ -300,83 +300,167 @@ function hasWork(r) {
     r.code?.program?.trim() ||
     /[1-6]/.test(r.grid || "") ||
     r.experiment?.result ||
+    r.experiment?.dayA?.length ||
+    Array.isArray(r.experiment?.booked) ||
     r.experiment?.rows?.some((row) => row.some((cell) => cell.trim())),
   );
+}
+function readQuestion(text) {
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "vi-VN";
+  utterance.rate = 0.88;
+  speechSynthesis.speak(utterance);
 }
 function lesson(g, n, c) {
   const l = c.lessons[n - 1],
     u = unitOf(n),
-    project = n > 25,
-    r = record(g, n);
-  if (!r.open) patch(g, n, { open: true });
-  const reference =
-    '<details class="panel"><summary>Học liệu của lớp</summary><p>' +
-    esc(l.materials) +
-    "</p>" +
-    (n !== 35
-      ? c.cards
-          .map(
-            ([title, body]) =>
-              "<h3>" + esc(title) + "</h3><p>" + esc(body) + "</p>",
-          )
+    project = n > 25;
+  const r = record(g, n);
+  const stages = ["Dự đoán", project ? "Làm đồ án" : "Thực hành", "Đối chiếu"];
+  const reference = `<details class="panel"><summary>Học liệu của lớp</summary><p>${esc(l.materials)}</p>${
+    n === 35
+      ? ""
+      : c.cards
+          .map(([title, body]) => `<h3>${esc(title)}</h3><p>${esc(body)}</p>`)
           .join("")
-      : "") +
-    "</details>";
+  }</details>`;
   main.innerHTML =
     back(topicUrl(g, u), c.modules[u - 1]) +
-    '<div class="detail-head"><div class="kicker">' +
-    names[g] +
-    " · Tiết " +
-    pad(n) +
-    " / 35</div><h1>" +
-    esc(l.title) +
-    '</h1><p class="sub">' +
-    (project ? "Thực hành đồ án" : "Khám phá và luyện tập") +
-    " · " +
-    c.minutes +
-    " phút gợi ý cho cả tiết</p></div>" +
-    '<div class="layout"><div class="stack">' +
-    (project
-      ? '<section class="panel"><h2>' +
-        (n === 35 ? "Thử thách cá nhân" : "Nhiệm vụ của em") +
-        '</h2><p class="prompt">' +
-        esc(l.task) +
-        "</p><p>" +
-        esc(l.question) +
-        "</p></section>"
-      : '<section class="panel" id="quiz" aria-label="Bài luyện tương tác"></section>') +
-    '<section class="panel" id="workspace"></section><div id="after"></div></div>' +
-    '<aside class="stack">' +
-    (n !== 35
-      ? '<section class="panel"><h2>Cùng khám phá</h2><p>' +
-        esc(l.question) +
-        '</p><details class="section-tools"><summary>Xem hướng dẫn</summary><p class="info">' +
-        esc(l.demo) +
-        "</p><p>" +
-        esc(l.support) +
-        "</p></details></section>"
-      : "") +
-    (!project
-      ? '<section class="panel"><h2>Thử sức thêm</h2><p>' +
-        esc(l.task) +
-        '</p><details class="section-tools"><summary>Tự đối chiếu</summary><p>' +
-        esc(l.criterion) +
-        "</p></details></section>"
-      : "") +
-    reference +
-    '<div class="panel"><h2>Trong chủ đề này</h2><p class="small">' +
-    esc(c.modules[u - 1]) +
-    '</p><div class="actions">' +
-    (n > bounds(u)[0] ? link(url(g, n - 1), "← Tiết " + (n - 1)) : "") +
-    link(topicUrl(g, u), "Danh sách tiết") +
-    "</div></div></aside></div>";
+    `
+    <div class="detail-head"><div class="kicker">${names[g]} · Tiết ${pad(n)} / 35</div>
+      <h1>${esc(l.title)}</h1><p class="sub">${esc(c.modules[u - 1])} · ${c.minutes} phút gợi ý cho cả tiết</p>
+    </div>
+    <div class="lesson-stages" role="group" aria-label="Các bước của tiết học">
+      ${stages.map((s, i) => `<button type="button" data-stage="${i}" aria-controls="stage-${i}"><b>${i + 1}</b> ${s}</button>`).join("")}
+    </div>
+    <div class="layout lesson-body"><div class="stack">
+      <section class="panel lesson-start" id="stage-0">
+        <div class="prediction-heading"><img src="art/topic-${u - 1}.png" width="56" height="49" alt="">
+          <h2 tabindex="-1">${n === 35 ? "Thử thách cá nhân" : "Em dự đoán điều gì?"}</h2></div>
+        <p class="prompt">${esc(l.question)}</p>
+        ${n === 35 ? `<p class="info">${esc(l.task)}</p>` : ""}
+        ${g <= 2 && "speechSynthesis" in window ? '<button id="hear-question" class="quiet">Nghe câu hỏi</button>' : ""}
+        <label class="field">Dự đoán của em (tùy chọn)
+          <textarea id="prediction" maxlength="1600" rows="2" placeholder="Em có thể nghĩ trong đầu, nói ra hoặc viết ở đây."></textarea>
+        </label>
+        <div class="actions"><button class="primary" data-go="1">Bắt đầu ${project ? "làm đồ án" : "thực hành"} →</button></div>
+      </section>
+      <section id="stage-1" class="stack">
+        ${
+          project
+            ? `<div class="panel"><h2 tabindex="-1">Nhiệm vụ của em</h2><p>${esc(l.task)}</p></div>`
+            : '<section class="panel" id="quiz" aria-label="Bài luyện tương tác"></section>'
+        }
+        <section class="panel" id="workspace"></section>
+        <div class="actions"><button class="secondary" data-go="2">Đối chiếu bài làm →</button></div>
+      </section>
+      <section id="stage-2" class="stack">
+        <div class="panel"><h2 tabindex="-1">So với dự đoán ban đầu</h2>
+          <dl class="evidence"><dt>Em đã dự đoán</dt><dd id="review-guess"></dd>
+            <dt>${project ? "Sản phẩm" : "Lần kiểm tra gần nhất"}</dt><dd id="review-outcome"></dd></dl>
+          <div id="review-criterion"></div>
+          <label class="field">Em phát hiện hoặc sửa được điều gì? (tùy chọn)
+            <textarea id="reflection" maxlength="1600" rows="2"></textarea></label>
+          <button class="quiet" data-go="1">← Trở lại bài làm</button>
+        </div>
+        <div id="after"></div>
+      </section>
+    </div><aside class="stack">
+      ${n !== 35 ? `<details class="panel"><summary>Gợi ý của tiết</summary><p>${esc(l.demo)}</p><p class="info">${esc(l.support)}</p></details>` : ""}
+      ${!project ? `<details class="panel"><summary>Thử sức thêm</summary><p>${esc(l.task)}</p></details>` : ""}
+      ${reference}
+      <div class="panel"><h2>Trong chủ đề này</h2><p class="small">${esc(c.modules[u - 1])}</p>
+        <div class="actions">${n > bounds(u)[0] ? link(url(g, n - 1), "← Tiết " + (n - 1)) : ""}${link(topicUrl(g, u), "Danh sách tiết")}</div>
+      </div></aside></div>`;
+
   if (!project) quiz(g, n, c);
   workspace(g, n, l);
-  after(g, n, l);
+  $("#prediction").value = r.prediction || "";
+  $("#reflection").value = r.reflection || "";
+  $("#prediction").oninput = (e) => patch(g, n, { prediction: e.target.value });
+  $("#reflection").oninput = (e) => patch(g, n, { reflection: e.target.value });
+  if ($("#hear-question"))
+    $("#hear-question").onclick = () => readQuestion(l.question);
+
+  function show(stage, focus) {
+    if ("speechSynthesis" in window && focus) speechSynthesis.cancel();
+    $$(".lesson-stages button").forEach((b, i) => {
+      if (i === stage) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+      $("#stage-" + i).hidden = i !== stage;
+    });
+    if (stage === 2) after(g, n, l);
+    if (focus) {
+      const title = $("#stage-" + stage + " h2");
+      title.tabIndex = -1;
+      title.focus();
+    }
+  }
+  const initial = [0, 1, 2].includes(r.stage)
+    ? r.stage
+    : r.done
+      ? 2
+      : r.open
+        ? 1
+        : 0;
+  patch(g, n, { open: true, stage: initial });
+  $$("[data-stage], [data-go]", main).forEach((button) => {
+    button.onclick = () => {
+      const stage = Number(button.dataset.stage ?? button.dataset.go);
+      patch(g, n, { stage });
+      show(stage, true);
+    };
+  });
+  show(initial, false);
 }
 function after(g, n, l) {
   const r = record(g, n),
     dest = n === 35 ? url(g) : url(g, n + 1);
+  $("#review-guess").textContent =
+    r.prediction?.trim() || "Em có thể kể lại dự đoán của mình.";
+  if (n > 25) {
+    $("#review-outcome").textContent = r.done
+      ? "Đã lưu sản phẩm của tiết này."
+      : hasWork(r)
+        ? "Có bản nháp. Em có thể quay lại thử và xác nhận sản phẩm."
+        : "Em chưa lưu sản phẩm.";
+    const evidence = [
+      r.note?.trim(),
+      r.code?.output?.trim(),
+      r.experiment?.result?.trim(),
+    ]
+      .filter(Boolean)
+      .map((text) => (text.length > 250 ? text.slice(0, 250) + "…" : text));
+    if (r.experiment?.rows?.length)
+      evidence.push(
+        "Bảng thực nghiệm có " + r.experiment.rows.length + " hàng.",
+      );
+    if (/[1-6]/.test(r.grid || ""))
+      evidence.push("Đã lưu hình vẽ trên bảng ô vuông.");
+    if (evidence.length)
+      $("#review-outcome").textContent += "\n" + evidence.join("\n");
+  } else {
+    const correct = r.checkedCorrect ?? r.last;
+    const outcome =
+      correct === true
+        ? "Đã trả lời đúng."
+        : correct === false
+          ? "Câu trả lời vừa thử chưa đúng."
+          : r.attempts
+            ? "Em đang sửa câu trả lời."
+            : "Em chưa kiểm tra câu trả lời.";
+    $("#review-outcome").textContent =
+      (r.checkedAnswer ? "Câu em đã kiểm tra: " + r.checkedAnswer + ". " : "") +
+      outcome +
+      (r.attempts ? " Số lượt kiểm tra: " + r.attempts + "." : "");
+  }
+  $("#review-criterion").innerHTML =
+    n !== 35 || r.done
+      ? '<h3>Dấu hiệu đạt yêu cầu</h3><p class="info">' +
+        esc(l.criterion) +
+        "</p>"
+      : "";
   $("#after").innerHTML = r.done
     ? '<section class="panel done"><h2>' +
       (n > 25 ? "Đã ghi nhận sản phẩm" : "Đã hoàn thành bài luyện") +
@@ -385,11 +469,6 @@ function after(g, n, l) {
         ? "Em có thể mở lại bài làm trong Sổ tay để trình bày với thầy cô."
         : "Em đã làm đúng bài kiểm tra nhanh ở tiết này.") +
       "</p>" +
-      (n > 25
-        ? '<details class="section-tools"><summary>Xem tiêu chí đối chiếu</summary><p>' +
-          esc(l.criterion) +
-          "</p></details>"
-        : "") +
       '<div class="actions">' +
       link(
         dest,
@@ -440,9 +519,19 @@ function quiz(g, n, c) {
     (order
       ? '<button type="button" class="secondary" id="undo">Bỏ thẻ cuối</button>'
       : "") +
-    '</div></form><p class="feedback" id="feedback" role="status"></p>';
+    '</div></form><p class="feedback" id="feedback" role="status"></p>' +
+    (order
+      ? '<button class="secondary" id="repair" hidden>Sửa từ thẻ bị lệch</button>'
+      : "") +
+    '<details class="section-tools" id="retry-hint" hidden><summary>Xem gợi ý rồi thử lại</summary><p>' +
+    esc(c.lessons[n - 1].support) +
+    "</p></details>" +
+    '<button class="secondary" data-go="2" id="quiz-review" hidden>Xem phần đối chiếu →</button>';
   const feedback = $("#feedback");
   function controls() {
+    $("#quiz-review").hidden = true;
+    $("#retry-hint").hidden = true;
+    if (order) $("#repair").hidden = true;
     if (!numeric) {
       const parent = $("#choices");
       parent.innerHTML = "";
@@ -481,6 +570,8 @@ function quiz(g, n, c) {
     $("#number").oninput = (e) => {
       patch(g, n, { number: e.target.value, last: null });
       feedback.textContent = "";
+      $("#quiz-review").hidden = true;
+      $("#retry-hint").hidden = true;
     };
   if (order)
     $("#undo").onclick = () => {
@@ -490,16 +581,34 @@ function quiz(g, n, c) {
       controls();
     };
   const showFeedback = (ok) => {
+    $("#quiz-review").hidden = !ok;
+    $("#retry-hint").hidden = ok;
+    if (order) $("#repair").hidden = ok;
+    const firstMismatch = picked.findIndex((value, i) => value !== i);
     feedback.classList.toggle("wrong", !ok);
     feedback.textContent = ok
       ? (order ? "Đúng thứ tự! " : "Chính xác! ") +
         (order ? answers.join(" → ") : answers[0])
       : order
-        ? "Chưa đúng thứ tự. Hãy xem lại bước đầu tiên rồi xếp lại các thẻ."
+        ? "Thứ tự bắt đầu lệch ở thẻ số " +
+          (firstMismatch + 1) +
+          ". Em có thể giữ phần đúng và xếp lại từ đây."
         : numeric
           ? "Chưa đúng. Em hãy kiểm lại dữ kiện và thử một kết quả khác."
           : "Chưa khớp với tình huống. Em có thể xem hướng dẫn rồi chọn lại.";
   };
+  if (order)
+    $("#repair").onclick = () => {
+      const at = picked.findIndex((value, i) => value !== i);
+      if (at < 0) return;
+      picked = picked.slice(0, at);
+      patch(g, n, { picked, last: null });
+      controls();
+      feedback.textContent = at
+        ? "Đã giữ " + at + " thẻ đầu đúng thứ tự."
+        : "Em hãy chọn thẻ đầu tiên.";
+      $("#choices button:not(:disabled)").focus();
+    };
   $("#answer").onsubmit = (e) => {
     e.preventDefault();
     r = record(g, n);
@@ -511,6 +620,10 @@ function quiz(g, n, c) {
         : picked[0] === 0;
     patch(g, n, {
       attempts: (r.attempts || 0) + 1,
+      checkedAnswer: numeric
+        ? $("#number").value
+        : picked.map((i) => answers[i]).join(" → "),
+      checkedCorrect: ok,
       last: ok,
       done: !!r.done || ok,
     });
@@ -519,13 +632,9 @@ function quiz(g, n, c) {
   };
   if ($("#listen"))
     $("#listen").onclick = () => {
-      speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(
-        q + "。 " + deck.map((i) => answers[i]).join(". "),
+      readQuestion(
+        numeric ? q : q + ". " + deck.map((i) => answers[i]).join(". "),
       );
-      utterance.lang = "vi-VN";
-      utterance.rate = 0.88;
-      speechSynthesis.speak(utterance);
     };
   controls();
   if (r.last === false || r.last === true) showFeedback(r.last);
@@ -535,6 +644,18 @@ function workspace(g, n, l) {
   const project = n > 25,
     r = record(g, n);
   const language = codeLabLanguage(g, n);
+  const instrument =
+    g === 5 && n >= 16 && n <= 20
+      ? temperatureLab
+      : g === 10 && n >= 12 && n <= 20
+        ? bookingLab
+        : null;
+  const hasLab =
+    project ||
+    instrument ||
+    (g === 0 && n >= 11 && n <= 20) ||
+    (g === 1 && n >= 6 && n <= 20) ||
+    (g === 2 && n <= 20);
   const holder = $("#workspace");
   const owner = active;
   holder.innerHTML =
@@ -561,7 +682,7 @@ function workspace(g, n, l) {
         '</summary><div id="code-editor"></div></details>'
       : "") +
     '<details class="section-tools" id="sketch"><summary>Vẽ trên bảng ô vuông</summary><div id="draw-tools"></div></details>' +
-    (project
+    (hasLab
       ? '<details class="section-tools" id="lab"><summary>' +
         (g === 0
           ? "Sa bàn robot"
@@ -569,7 +690,11 @@ function workspace(g, n, l) {
             ? "Sân khấu của em"
             : g === 2
               ? "Máy tạo nhịp"
-              : "Bảng thực nghiệm") +
+              : instrument === temperatureLab
+                ? "Thử với biểu đồ nhiệt độ"
+                : instrument === bookingLab
+                  ? "Mô phỏng lịch đặt phòng"
+                  : "Bảng thực nghiệm") +
         '</summary><div id="lab-content"></div></details>'
       : "") +
     '<p class="saved-at" id="saved">' +
@@ -619,23 +744,47 @@ function workspace(g, n, l) {
     };
   if (language)
     $("#program").ontoggle = (e) => {
+      if (!e.target.isConnected || !e.target.open) return;
       const host = $("#code-editor");
-      if (e.target.open && !host.childNodes.length)
+      if (!host.childNodes.length)
         mountCodeLab(host, language, g, n, record(g, n).code, (code) =>
           changed({ code }),
         );
     };
   $("#sketch").ontoggle = (e) => {
-    if (e.target.open && !$("#board"))
+    if (e.target.isConnected && e.target.open && !$("#board"))
       drawBoard(record(g, n).grid || "", (grid) => changed({ grid }));
   };
-  if (project) {
+  if (hasLab) {
+    if (!project) {
+      const launch = document.createElement("button");
+      launch.type = "button";
+      launch.className = "quiet";
+      launch.textContent = $("#lab summary").textContent + " →";
+      launch.onclick = () => {
+        $("#lab").open = true;
+        $("#lab summary").focus();
+      };
+      $("#quiz .actions").append(launch);
+    }
     $("#lab").ontoggle = (e) => {
-      if (!e.target.open || $("#lab-content").childNodes.length) return;
+      if (
+        !e.target.isConnected ||
+        !e.target.open ||
+        $("#lab-content").childNodes.length
+      )
+        return;
       const state = record(g, n).experiment;
-      if (g <= 2) miniLab(g, n, state, (data) => changed({ experiment: data }));
+      if (instrument)
+        instrument($("#lab-content"), state, (data) =>
+          changed({ experiment: data }),
+        );
+      else if (g <= 2)
+        miniLab(g, n, state, (data) => changed({ experiment: data }));
       else dataTable(g, state, (data) => changed({ experiment: data }));
     };
+  }
+  if (project) {
     $("#finish").onclick = () => {
       const msg = $("#work-msg");
       if (!hasWork(record(g, n))) {
@@ -652,7 +801,7 @@ function workspace(g, n, l) {
       msg.textContent = "";
       $("#finish").disabled = true;
       $("#finish").textContent = "Đã hoàn thành";
-      after(g, n, l);
+      $('[data-stage="2"]').click();
     };
   }
 }
@@ -868,6 +1017,17 @@ function miniLab(g, n, state, commit) {
   let commands = [...(state?.commands || [])],
     target = state?.target ?? (n === 35 ? 0 : 1),
     loops = state?.loops ?? 2;
+  function robotRoute() {
+    const path = [6];
+    for (const command of commands) {
+      const from = path[path.length - 1];
+      const y = Math.floor(from / 3) + [-1, 0, 1, 0][command];
+      const x = (from % 3) + [0, 1, 0, -1][command];
+      if (y < 0 || y > 2 || x < 0 || x > 2) return { path, blocked: true };
+      path.push(y * 3 + x);
+    }
+    return { path, blocked: false };
+  }
   const vocab = [
     ["⬆️ Lên", "➡️ Phải", "⬇️ Xuống", "⬅️ Trái"],
     [
@@ -909,7 +1069,10 @@ function miniLab(g, n, state, commit) {
       (g === 1
         ? '<button class="primary play" data-event="0">🚩 Bấm cờ</button><button class="primary play" data-event="1">👆 Chạm nhân vật</button>'
         : '<button class="primary play">Chạy thử →</button>') +
-      '</div><p class="feedback" id="result" role="status"></p>';
+      '</div><p class="feedback" id="result" role="status"></p>' +
+      (g === 0
+        ? '<div class="actions" id="trace-tools" hidden><button class="secondary" id="prev-move">← Lệnh trước</button><button class="secondary" id="next-move">Lệnh sau →</button></div><p id="trace-position" role="status"></p>'
+        : "");
     const list = $("#cmds"),
       result = $("#result");
     function board(pos) {
@@ -937,13 +1100,47 @@ function miniLab(g, n, state, commit) {
           }),
       );
     }
+    let cursor = 0;
+    function showMove(index) {
+      const { path, blocked } = robotRoute();
+      const last = path.length - 1 + Number(blocked);
+      cursor = Math.min(last, Math.max(0, index));
+      const pos = path[Math.min(cursor, path.length - 1)];
+      board(pos);
+      $("#trace-tools").hidden = false;
+      $("#prev-move").disabled = cursor === 0;
+      $("#next-move").disabled = cursor === last;
+      const label = cursor
+        ? "Lệnh " + cursor + " · " + vocab[commands[cursor - 1]]
+        : "Xuất phát";
+      $("#trace-position").textContent =
+        label +
+        " · hàng " +
+        (Math.floor(pos / 3) + 1) +
+        ", cột " +
+        ((pos % 3) + 1) +
+        (cursor === path.length
+          ? ". Lệnh đi ra ngoài lưới, robot dừng tại đây."
+          : ".");
+    }
+    if (g === 0) {
+      $("#prev-move").onclick = () => showMove(cursor - 1);
+      $("#next-move").onclick = () => showMove(cursor + 1);
+    }
     function display(msg = "") {
       list.textContent =
         commands.map((i) => vocab[i]).join(" → ") || "Chưa ghép thẻ";
       $("#pop").disabled = !commands.length;
       $$(".cmd", area).forEach((b) => (b.disabled = commands.length >= 24));
       result.textContent = msg;
-      board(6);
+      if (g === 0 && msg && commands.length) showMove(commands.length);
+      else {
+        board(6);
+        if (g === 0) {
+          $("#trace-tools").hidden = true;
+          $("#trace-position").textContent = "";
+        }
+      }
     }
     function updated() {
       publish("");
@@ -975,28 +1172,14 @@ function miniLab(g, n, state, commit) {
           }
           let msg = "";
           if (g === 0) {
-            let pos = 6,
-              trace = ["(3, 1)"],
-              blocked = false;
-            for (const i of commands) {
-              const y = Math.floor(pos / 3) + [-1, 0, 1, 0][i],
-                x = (pos % 3) + [0, 1, 0, -1][i];
-              if (y < 0 || y > 2 || x < 0 || x > 2) {
-                blocked = true;
-                break;
-              }
-              pos = y * 3 + x;
-              trace.push("(" + (y + 1) + ", " + (x + 1) + ")");
-            }
-            msg =
-              (blocked
-                ? "Có bước ra ngoài lưới."
-                : pos === target
-                  ? "Robot đã gặp gấu!"
-                  : "Robot chưa đến ô có gấu.") +
-              " Đường đi (hàng, cột): " +
-              trace.join(" → ");
-            board(pos);
+            const { path, blocked } = robotRoute(),
+              pos = path[path.length - 1];
+            msg = blocked
+              ? "Có bước ra ngoài lưới."
+              : pos === target
+                ? "Robot đã gặp gấu!"
+                : "Robot chưa đến ô có gấu.";
+            showMove(commands.length);
           } else if (g === 1) {
             let trigger = -1,
               output = [];
@@ -1056,6 +1239,12 @@ function notebook(g, c) {
               (r.grid && /[1-6]/.test(r.grid) ? " · Có hình vẽ" : "") +
               (r.experiment ? " · Có thực nghiệm" : "") +
               "</p>" +
+              (r.reflection?.trim()
+                ? "<p><strong>Em rút ra</strong> " +
+                  esc(r.reflection.slice(0, 120)) +
+                  (r.reflection.length > 120 ? "…" : "") +
+                  "</p>"
+                : "") +
               (r.note
                 ? "<p>" +
                   esc(r.note.slice(0, 120)) +
