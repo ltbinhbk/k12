@@ -360,6 +360,7 @@ function lesson(g, n, c) {
           <dl class="evidence"><dt>Em đã dự đoán</dt><dd id="review-guess"></dd>
             <dt>${project ? "Sản phẩm" : "Lần kiểm tra gần nhất"}</dt><dd id="review-outcome"></dd></dl>
           <div id="review-criterion"></div>
+          <p class="info" id="review-ai" hidden></p>
           <label class="field">Em phát hiện hoặc sửa được điều gì? (tùy chọn)
             <textarea id="reflection" maxlength="1600" rows="2"></textarea></label>
           <button class="quiet" data-go="1">← Trở lại bài làm</button>
@@ -417,6 +418,9 @@ function lesson(g, n, c) {
 function after(g, n, l) {
   const r = record(g, n),
     dest = n === 35 ? url(g) : url(g, n + 1);
+  const ai = $("#review-ai");
+  ai.hidden = !(r.aiReview && r.aiReview.answer === r.note?.trim() && n !== 35);
+  ai.textContent = ai.hidden ? "" : "Nhận xét AI · " + K12Assessment.summary(r.aiReview);
   $("#review-guess").textContent =
     r.prediction?.trim() || "Em có thể kể lại dự đoán của mình.";
   if (n > 25) {
@@ -717,6 +721,26 @@ function workspace(g, n, l) {
       : "");
   const note = $("#note");
   note.value = r.note || "";
+  if (n !== 35) {
+    const panel = document.createElement("details");
+    panel.className = "section-tools";
+    panel.innerHTML = '<summary>Nhờ AI nhận xét phần trả lời viết</summary><p></p><div></div>';
+    panel.querySelector("p").textContent = "Nhiệm vụ: " + l.task + " Viết lời giải hoặc mô tả sản phẩm vào ô bài làm ở trên.";
+    note.closest(".project-work").after(panel);
+    K12Assessment.attach(panel.querySelector("div"), note, {
+      context: {
+        subject: "computer-science", grade: g, lesson: n,
+        title: l.title, task: l.task, criterion: l.criterion,
+      },
+      saved: r.aiReview,
+      save(review) {
+        if (holder.isConnected && active === owner && record(g,n).note?.trim() === review.answer) {
+          patch(g,n,{aiReview:review});
+          after(g,n,l);
+        }
+      }
+    });
+  }
   function changed(changes) {
     if (!holder.isConnected || owner !== active) return;
     patch(g, n, project ? { ...changes, done: false } : changes);
@@ -730,11 +754,12 @@ function workspace(g, n, l) {
       after(g, n, l);
     }
   }
-  note.oninput = () => changed({ note: note.value });
+  note.oninput = () => changed({ note: note.value, aiReview: null });
   if ($("#copy"))
     $("#copy").onclick = () => {
       const old = record(g, n - 1);
       changed({
+        aiReview: null,
         note: old.note || "",
         grid: old.grid || "",
         experiment: old.experiment || null,

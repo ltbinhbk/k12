@@ -1,0 +1,32 @@
+# Nhận xét bài làm qua LLM proxy
+
+English Studio gửi câu tiếng Anh học sinh gõ hoặc sửa từ bản nhận dạng. Pixel Lab gửi phần trả lời viết của học sinh ở các tiết 1–34. Cả hai chỉ gửi khi học sinh bấm **Gửi câu trả lời để AI nhận xét**. Yêu cầu gồm môn, lớp, tiết, nhiệm vụ, tiêu chí và bài làm tối đa 4.000 ký tự. Môn tiếng Anh gửi thêm lời thoại mẫu và nội dung bài nghe bằng chữ. Tên hồ sơ và bản thu âm ở lại trên thiết bị. Nội dung học sinh tự nhập sẽ được gửi nguyên văn.
+
+## Triển khai trên k12.vnest.vn
+
+1. Đặt dự án ở `/var/www/k12`. Đặt `.env` ở gốc dự án với các trường `base_url`, `wire_api=responses`, `model`, `experimental_bearer_token` và tùy chọn `model_reasoning_effort`. `base_url` là URL gốc HTTPS của API, ví dụ `https://proxy.example/v1`. Giới hạn quyền đọc tệp gốc cho người triển khai.
+2. Chạy lệnh sau ở gốc dự án với Node.js 20.18+ hoặc 22 LTS trở lên.
+
+   ```sh
+   node server/prepare-client.mjs
+   ```
+
+   Lệnh sinh `assets/assessment-config.json` cho trình duyệt và `nginx/assessment-upstream.inc` cho Nginx. Hai tệp này và `.env` đã được loại khỏi Git. Có thể tạo chúng trước rồi chuyển cùng bản triển khai. Node chỉ dùng lúc tạo cấu hình.
+3. Nạp `nginx/k12.vnest.vn.conf` trong khối `http` của Nginx trên **máy chủ triển khai**. Nếu dùng thư mục web khác, sửa cả `root` và đường dẫn `include`. Kiểm tra đường dẫn chứng thư của domain và gói CA hệ thống dùng để xác minh TLS của proxy. Kiểm tra cấu hình rồi reload Nginx trên máy chủ.
+4. Mở một tiết học, gửi câu trả lời mẫu và kiểm tra nhận xét trong hồ sơ sau khi tải lại trang. Nếu từng triển khai dịch vụ systemd `k12-assessment`, có thể dừng dịch vụ đó sau khi xác nhận luồng mới hoạt động.
+
+**Quyền sử dụng khóa.** Trình duyệt nhận Bearer token để tự gắn vào yêu cầu. Bất kỳ ai truy cập được trang đều có thể đọc và dùng lại token, kể cả khi tệp `.env` bị chặn qua HTTP. Với trang công khai, dùng token riêng cho K12 với hạn mức và quyền truy cập model phù hợp ở phía proxy. Giới hạn theo IP của Nginx chỉ áp dụng cho yêu cầu qua domain K12.
+
+## Đường đi của yêu cầu
+
+Mặc định, trình duyệt gửi `POST /api/assess` cùng origin, với header `Authorization: Bearer …` và nội dung theo Responses API. Nginx chuyển tiếp đến đúng `{base_url}/responses` qua HTTPS. Chế độ này dùng được khi proxy chưa hỗ trợ CORS. Kết quả gồm mức đạt, một nhận xét và một gợi ý. Trình duyệt lưu cùng bài làm trong hồ sơ cục bộ. Khi AI gián đoạn, học sinh vẫn có thể hoàn thành bài.
+
+Để trình duyệt gọi thẳng domain proxy, bật CORS ở proxy cho origin `https://k12.vnest.vn`. Proxy cần trả thành công cho preflight `OPTIONS`, cho phép `POST` và hai header `Authorization`, `Content-Type`, đồng thời trả `Access-Control-Allow-Origin` trên phản hồi thực tế. Sau đó chạy:
+
+```sh
+node server/prepare-client.mjs --direct
+```
+
+Triển khai hai tệp vừa tạo và reload Nginx. Lúc này frontend dùng URL HTTPS của proxy và đường chuyển tiếp trên K12 trả 404. Để quay về đường cùng origin, chạy lại lệnh mặc định rồi reload Nginx. Khi thay khóa hoặc model, chạy lại lệnh đúng chế độ và cập nhật tệp cấu hình. Frontend đọc cấu hình mới ở lần gửi tiếp theo. Khi đổi đích proxy, thay cả hai tệp và reload Nginx trong cùng lần triển khai.
+
+Nếu gặp lỗi 401 hoặc 403, kiểm tra hiệu lực và quyền của khóa. Mã 429 cho biết đã chạm hạn mức. Nếu trình duyệt báo lỗi kết nối ở chế độ trực tiếp, kiểm tra CORS cho cả preflight và POST. Ứng dụng gửi `store: false` trong mỗi yêu cầu. Thời gian lưu nhật ký ở dịch vụ proxy do bên vận hành dịch vụ quản lý.
