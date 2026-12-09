@@ -1,6 +1,8 @@
 # Nhận xét bài làm qua LLM proxy
 
-English Studio gửi câu tiếng Anh học sinh gõ hoặc sửa từ bản nhận dạng. Pixel Lab gửi phần trả lời viết của học sinh ở các tiết 1–34. Cả hai chỉ gửi khi học sinh bấm **Gửi câu trả lời để AI nhận xét**. Yêu cầu gồm môn, lớp, tiết, nhiệm vụ, tiêu chí và bài làm tối đa 4.000 ký tự. Môn tiếng Anh gửi thêm lời thoại mẫu và nội dung bài nghe bằng chữ. Tên hồ sơ và bản thu âm ở lại trên thiết bị. Nội dung học sinh tự nhập sẽ được gửi nguyên văn.
+Trong bài tập viết, học sinh bấm **Gửi câu trả lời để AI nhận xét** để gửi câu tiếng Anh đã gõ hoặc sửa từ bản nhận dạng trong English Studio, hoặc câu trả lời ở các tiết 1–34 trong Pixel Lab. Yêu cầu gồm môn, lớp, tiết, nhiệm vụ, tiêu chí và bài làm tối đa 4.000 ký tự. Môn tiếng Anh gửi thêm lời thoại mẫu và nội dung bài nghe bằng chữ. Tên hồ sơ và bản thu âm ở lại trên thiết bị. Nội dung học sinh tự nhập sẽ được gửi nguyên văn.
+
+Trong bài kiểm tra Pixel Lab, **Nộp bài và xem điểm** kích hoạt nhận xét AI tự động sau khi trình duyệt đã lưu điểm. Proxy nhận khối lớp, chủ đề, câu hỏi của lượt thi, câu học sinh trả lời, đáp án và kết quả đúng/sai. Ở bài thi giai đoạn 6, AI còn nhận tóm tắt lần nộp gần nhất của từng giai đoạn tính đến lượt thi cuối khóa đang xem. Giai đoạn còn thiếu được đánh dấu riêng. Nhận xét và gợi ý ôn tập được lưu theo lượt thi trong hồ sơ cục bộ. Khi mở kết quả cũ chưa có nhận xét, trang cũng tự lấy nhận xét. Nếu proxy tạm ngừng, trang vẫn hiện điểm và cho thử nhận xét lại.
 
 ## Triển khai trên k12.vnest.vn
 
@@ -19,7 +21,7 @@ English Studio gửi câu tiếng Anh học sinh gõ hoặc sửa từ bản nh�
 
 ## Đường đi của yêu cầu
 
-Mặc định, trình duyệt gửi `POST /api/assess` cùng origin, với header `Authorization: Bearer …` và nội dung theo Responses API. Nginx chuyển tiếp đến đúng `{base_url}/responses` qua HTTPS. Chế độ này dùng được khi proxy chưa hỗ trợ CORS. Kết quả gồm mức đạt, một nhận xét và một gợi ý. Trình duyệt lưu cùng bài làm trong hồ sơ cục bộ. Khi AI gián đoạn, học sinh vẫn có thể hoàn thành bài.
+Mặc định, trình duyệt gửi `POST /api/assess` cùng origin, với header `Authorization: Bearer …` và nội dung theo Responses API. Nginx chuyển tiếp đến đúng `{base_url}/responses` qua HTTPS. Chế độ này dùng được khi proxy chưa hỗ trợ CORS. Bài tập viết nhận mức đạt, nhận xét và gợi ý. Bài kiểm tra nhận nhận xét, gợi ý và liên kết tới tiết nên luyện. Trình duyệt lưu kết quả cùng bài làm trong hồ sơ cục bộ. Khi AI gián đoạn, học sinh vẫn có thể hoàn thành bài.
 
 Để trình duyệt gọi thẳng domain proxy, bật CORS ở proxy cho origin `https://k12.vnest.vn`. Proxy cần trả thành công cho preflight `OPTIONS`, cho phép `POST` và hai header `Authorization`, `Content-Type`, đồng thời trả `Access-Control-Allow-Origin` trên phản hồi thực tế. Sau đó chạy:
 

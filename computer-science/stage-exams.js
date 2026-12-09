@@ -142,12 +142,136 @@ const StageExams = (() => {
       <details class="section-tools"><summary>Xem đáp án và điểm từng câu</summary><ol class="exam-review">${rows}</ol></details>`;
   }
 
-  function historyPanel(history, g) {
+  function courseStages(g, c, final) {
+    return c.modules.map((topic, index) => {
+      const stage = index + 1;
+      // Keep an archived final report tied to the evidence available when it was submitted.
+      const attempt = stage === 6 ? final :
+        state(g, stage).history.slice().reverse().find(r => r.finished <= final.finished);
+      const skills = new Map();
+      attempt?.items.forEach((item, i) => {
+        const skill = skills.get(item.lesson) || { lesson: item.lesson, skill: item.skill, correct: 0, total: 0 };
+        skill.total++;
+        if (attempt.correct[i]) skill.correct++;
+        skills.set(item.lesson, skill);
+      });
+      return { stage, topic, scoreOutOf10: attempt?.score ?? null, skills: [...skills.values()] };
+    });
+  }
+
+  function examEvidence(g, u, c, attempt, stages) {
+    return {
+      subject: "computer-science", grade: g, scope: stages ? "course" : "stage",
+      stage: u, topic: c.modules[u - 1], scoreOutOf10: attempt.score,
+      questions: attempt.items.map((item, i) => ({
+        lesson: item.lesson, skill: item.skill, question: item.prompt,
+        submitted: given(item, attempt.answers[i]), expected: item.solution, correct: attempt.correct[i],
+      })),
+      ...(stages && { stages }),
+    };
+  }
+
+  const feedbackJobs = new Map();
+  const withLock = (name, work) => navigator.locks ? navigator.locks.request(name, work) : work();
+
+  // A waiting tab can acquire the Web Lock before its copy of localStorage receives
+  // the previous tab's write. Give that storage event time to arrive before taking over.
+  function waitForSavedFeedback(storageKey, id) {
+    const key = prefix + storageKey;
+    return new Promise(resolve => {
+      function done() {
+        clearTimeout(timer);
+        window.removeEventListener("storage", check);
+        resolve();
+      }
+      function check(event) {
+        if (event && event.key !== key && event.key !== null) return;
+        const attempt = read(storageKey, null)?.history.find(r => r.id === id);
+        if (!attempt || attempt.aiFeedback) done();
+      }
+      const timer = setTimeout(done, 500);
+      window.addEventListener("storage", check);
+      check();
+    });
+  }
+
+  function getFeedback(storageKey, id, evidence) {
+    const jobKey = `${prefix}${storageKey}.feedback.${id}`;
+    if (feedbackJobs.has(jobKey)) return feedbackJobs.get(jobKey);
+    const run = async () => {
+      const attempt = read(storageKey, null)?.history.find(r => r.id === id);
+      if (!attempt) return null;
+      if (attempt.aiFeedback) return attempt.aiFeedback;
+      const report = await K12Assessment.examFeedback(evidence);
+      // A retake may already be in progress, or this profile may have been reset.
+      // Only update the original submitted attempt in the latest saved state.
+      return withLock(prefix + storageKey, () => {
+        const current = read(storageKey, null);
+        const original = current?.history.find(r => r.id === id);
+        if (!original) return null;
+        if (!original.aiFeedback) {
+          original.aiFeedback = report;
+          save(storageKey, current);
+        }
+        return original.aiFeedback;
+      });
+    };
+    async function requestOnce() {
+      if (!navigator.locks) return run();
+      return navigator.locks.request(jobKey, { ifAvailable: true }, lock => {
+        if (lock) return run();
+        return withLock(jobKey, async () => {
+          await waitForSavedFeedback(storageKey, id);
+          return run();
+        });
+      });
+    }
+    const job = requestOnce().finally(() => feedbackJobs.delete(jobKey));
+    feedbackJobs.set(jobKey, job);
+    return job;
+  }
+
+  function mountFeedback(host, g, u, c, attempt, storageKey) {
+    const stages = u === 6 ? courseStages(g, c, attempt) : null;
+    host.innerHTML = `<h3>${stages ? "Tổng kết cuối khóa bằng AI" : "Nhận xét của AI"}</h3>
+      <div class="exam-ai-status" role="status" aria-live="polite"></div>
+      <button class="quiet" type="button" hidden>Thử nhận xét lại</button>`;
+    const status = $(".exam-ai-status", host), retry = $("button", host);
+    if (stages) {
+      const missing = stages.filter(s => s.scoreOutOf10 === null);
+      const coverage = document.createElement("p");
+      coverage.className = "small";
+      coverage.textContent = `Tại lần nộp này, em đã có điểm ở ${stages.length - missing.length}/${stages.length} giai đoạn.` +
+        (missing.length ? " Chưa có kết quả: " + missing.map(s => s.topic).join(", ") + "." : "");
+      status.before(coverage);
+    }
+    function display(report) {
+      status.innerHTML = `<p>${esc(report.feedback)}</p><p><strong>Em thử tiếp</strong> · ${esc(report.nextStep)}</p>
+        ${link(url(g, report.lesson), "Mở tiết " + report.lesson + " · " + c.lessons[report.lesson-1].title, "exam-lesson")}`;
+    }
+    async function load() {
+      retry.hidden = true;
+      status.textContent = stages ? "AI đang tổng hợp kết quả các giai đoạn…" : "AI đang nhận xét bài làm của em…";
+      try {
+        const report = await getFeedback(storageKey, attempt.id, examEvidence(g, u, c, attempt, stages));
+        if (host.isConnected && report) display(report);
+      } catch (err) {
+        if (!host.isConnected) return;
+        status.textContent = "Điểm bài thi đã được ghi nhận. " + err.message;
+        retry.hidden = false;
+      }
+    }
+    retry.onclick = load;
+    if (attempt.aiFeedback) display(attempt.aiFeedback);
+    else void load();
+  }
+
+  function historyPanel(history) {
     if (!history.length) return "";
     // Build detailed reviews on demand; long histories only need one expanded result.
     const rows = history.map((r,i) => `<details class="section-tools" data-attempt="${i}"${i === history.length-1 ? " open" : ""}>
       <summary>Lần ${i+1} · ${r.score}/10 · ${esc(dateLabel(r.finished))}</summary>
-      <div>${i === history.length-1 ? review(r,g) : ""}</div></details>`).reverse();
+      <div class="attempt-review"></div></details>`).reverse();
     return `<section class="panel exam-history"><h2>Kết quả từng lần thi</h2>${rows.join("")}</section>`;
   }
 
@@ -175,20 +299,26 @@ const StageExams = (() => {
         }
         change(current);
       };
-      if (navigator.locks) return navigator.locks.request(prefix + storageKey, write);
-      write();
+      return withLock(prefix + storageKey, write);
     }
     if (!draft) {
       const recent = history.at(-1);
-      screen.innerHTML = `<section class="panel"><h2>${recent ? "Lần thi gần nhất: "+recent.score+"/10" : "Sẵn sàng làm bài?"}</h2>
+      screen.innerHTML = recent ? `<section class="panel"><h2>Lần thi gần nhất: ${recent.score}/10</h2>
+        <button type="button" class="secondary" id="exam-start">Thi lại</button></section>` + historyPanel(history) :
+        `<section class="panel"><h2>Sẵn sàng làm bài?</h2>
         <p>Hai câu chung của chủ đề và ba câu chọn theo những phần em cần luyện. ${u === 6 ? "Phần ôn tổng hợp lấy từ ba chủ đề trước." : "Khi học lần đầu, em sẽ nhận một bộ câu từ các tiết trong chủ đề."}</p>
         <p>Em có thể sửa lựa chọn trước khi nộp. Bài đang làm tự lưu trên thiết bị này.</p>
-        <button type="button" class="primary" id="exam-start">${recent ? "Thi lại" : "Bắt đầu làm bài"}</button></section>` + historyPanel(history,g);
+        <button type="button" class="primary" id="exam-start">Bắt đầu làm bài</button></section>`;
       for (const details of $$("[data-attempt]", screen)) {
-        details.ontoggle = () => {
-          const body = details.querySelector("div");
-          if (details.open && !body.hasChildNodes()) body.innerHTML = review(history[Number(details.dataset.attempt)], g);
+        const showAttempt = () => {
+          const body = $(".attempt-review", details);
+          if (!details.open || !details.isConnected || body.hasChildNodes()) return;
+          const result = history[Number(details.dataset.attempt)];
+          body.innerHTML = '<section class="exam-ai"></section>' + review(result, g);
+          mountFeedback($(".exam-ai", body), g, u, c, result, storageKey);
         };
+        details.ontoggle = showAttempt;
+        showAttempt();
       }
       $("#exam-start",screen).onclick = () => update(current => {
         current.draft = makeDraft(g,u,c);
@@ -201,6 +331,7 @@ const StageExams = (() => {
     screen.innerHTML = `<form class="exam-form stack" novalidate>${draft.items.map((item,i) =>
       itemInput(item,draft.answers[i],i,g<=2)).join("")}
       <div class="panel"><p id="exam-count"></p><p id="exam-error" class="feedback wrong" role="status"></p>
+      <p class="small exam-ai-notice">Khi em nộp bài, hệ thống tự gửi câu hỏi, câu trả lời, đáp án và điểm tới AI để nhận xét.${u === 6 ? " AI cũng nhận tóm tắt kết quả các giai đoạn đã thi trong khóa này." : ""} Tên hồ sơ được giữ trên thiết bị.</p>
       <button class="primary" type="submit">Nộp bài và xem điểm</button></div></form>`;
     const form = $(".exam-form",screen);
     function count(current) {

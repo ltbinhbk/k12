@@ -608,6 +608,20 @@ footer .wrap {
   margin: 4px 0;
   overflow-wrap: anywhere;
 }
+.exam-ai {
+  border-left: 3px solid #56735b;
+  background: #edf3e9;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 10px 0 14px;
+  overflow-wrap: anywhere;
+}
+.exam-ai h3 {
+  margin-top: 0;
+}
+.exam-ai p, .exam-ai-notice {
+  margin-bottom: 8px;
+}
 .panel h3 {
   margin: 13px 0 8px;
 }
