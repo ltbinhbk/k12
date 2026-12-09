@@ -1,4 +1,30 @@
 window.courses[12] = {
+  "examPairs": [
+    [
+      [3,"Quan sát thấy 4 lượt phải hỏi máy chiếu còn rảnh không. Phát biểu nào có bằng chứng?","Bốn lượt quan sát cần xác nhận tình trạng","Mọi người trong trường muốn mua máy mới","Ai cũng thích cùng một giao diện"],
+      [5,"Để biết dự án có giảm thời gian tìm thiết bị, cần số gốc nào?","Thời gian tìm trước khi dùng bản thử","Tên thư mục dự án","Số ảnh trên màn hình"]
+    ],
+    [
+      [7,"Đồ án chỉ kịp làm một luồng để kiểm giá trị. Nên ưu tiên gì?","Luồng giải quyết nhu cầu cốt lõi đã xác nhận","Trang trang trí đẹp nhất","Tất cả ý tưởng cùng lúc"],
+      [10,"Tiêu chí nào có thể nghiệm thu bằng quan sát?","Mượn D02 xong, mở lại thấy D02 đang được mượn","Sản phẩm trông hiện đại","Ai cũng sẽ rất thích"]
+    ],
+    [
+      [13,"Bản mẫu giấy có danh sách, xác nhận và kết quả. Bạn thử không biết đang xác nhận thiết bị nào. Sửa gì?","Hiện mã thiết bị tại bước xác nhận","Đổi màu nền trang đầu","Chèn thêm nhạc"],
+      [15,"Khi chọn giữa hai thiết kế, nên ghi gì để người tiếp quản hiểu quyết định?","Nhu cầu, lý do chọn và giới hạn chấp nhận","Chỉ tên người chọn","Chỉ tên công cụ dùng để vẽ"]
+    ],
+    [
+      [17,"Một lát cắt chức năng mượn thiết bị chạy xuyên suốt cần kiểm gì?","Từ thao tác mượn tới đọc lại bản đã lưu","Chỉ thử một nút đổi màu","Chỉ xem biểu tượng thiết bị"],
+      [19,"Bạn đưa một thay đổi do AI gợi ý. Trước khi chấp nhận, nhóm cần gì?","Giải thích được thay đổi và có ca thử độc lập","Chỉ biết tên mô hình","Chỉ đếm số dòng mã"]
+    ],
+    [
+      [23,"#Thời gian tra thiết bị trung bình từ 70 giây còn 45 giây. Mỗi lượt giảm bao nhiêu giây?","25"],
+      [24,"Bản sao lưu lúc 9h, lượt mượn mới lúc 10h. Khi chỉ khôi phục bản 9h, nên kỳ vọng gì?","Không có lượt 10h trong riêng bản sao đó","Chắc chắn đủ cả lượt 10h","Không còn dữ liệu nào trước 9h"]
+    ],
+    [
+      [31,"Người trực dùng bản hướng dẫn nhưng dừng ở bước trả. Minh chứng nào hữu ích cho lần sửa?","Ghi bước họ dừng và mời họ thử lại sau khi sửa","Chỉ ghi số trang đã in","Chỉ hỏi nhóm tác giả có thích không"],
+      [33,"Trước khi bàn giao, ca nào kiểm được quy tắc mỗi thiết bị chỉ có một lượt mượn hiệu lực?","Hai yêu cầu mượn cùng D01 và kiểm số lượt đang hiệu lực","Một lần đăng nhập thành công","Một lần mở màn hình đầu"]
+    ]
+  ],
   "guides": [
     {
       "title": "Phân biệt điều thấy được với phỏng đoán",

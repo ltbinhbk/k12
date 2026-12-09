@@ -1,4 +1,30 @@
 window.courses[2] = {
+  "examPairs": [
+    [
+      [3,"#Một vòng gồm vỗ và gõ. Em diễn bốn vòng. Tổng cộng có bao nhiêu động tác?","8"],
+      [5,"Em chào một lần rồi nhảy hai lần. Phần nào nên đặt trong khung lặp hai lượt?","Chỉ nhảy","Cả chào và nhảy","Chỉ chào"]
+    ],
+    [
+      [7,"Muốn chim trông như vỗ cánh, em nên đổi qua lại giữa hai hình nào?","Cánh nâng và cánh hạ","Hai hình giống hệt nhau","Hai hình chỉ khác tên tệp"],
+      [9,"Giữ nguyên số lần đổi hình nhưng tăng thời gian chờ giữa hai hình. Điệu nhảy thay đổi ra sao?","Chậm hơn","Nhanh hơn","Thêm một động tác mới"]
+    ],
+    [
+      [11,"Em chia bài thành mở đầu, phần lặp và kết thúc. Cái cúi chào khán giả sau cùng thuộc đoạn nào?","Kết thúc","Mở đầu","Mọi lượt lặp"],
+      [15,"Hai bạn làm hai đoạn riêng. Muốn biết chỗ ghép có thừa một nhịp, em xem ở đâu?","Cuối đoạn trước và đầu đoạn sau","Tên hai bạn","Màu của thẻ đầu tiên"]
+    ],
+    [
+      [17,"#Cứ vỗ xong một cặp nhảy–vỗ thì em đặt một hạt. Sau 3 cặp có mấy hạt?","3"],
+      [18,"Muốn gõ ba lần nhưng gõ thành bốn. Thân vòng chỉ có một lệnh gõ. Sửa gì?","Đổi số lượt từ bốn thành ba","Thêm lệnh gõ","Đảo thứ tự các thẻ màu"]
+    ],
+    [
+      [22,"Dãy trống, chuông, trống, chuông đang theo mẫu hai tiếng. Nếu giữ mẫu, tiếng tiếp theo là gì?","Trống","Chuông","Cả hai cùng lúc"],
+      [25,"Bạn đổi nhịp sau ba lượt giống nhau. Vì sao máy dự đoán từ các lượt trước có thể đoán sai?","Mẫu vừa thay đổi","Máy đã nhìn thấy thẻ mới","Đếm nhịp cũ luôn cho biết chắc nhịp mới"]
+    ],
+    [
+      [27,"Trên bản phác có “chào, lặp hai lần gõ–vỗ, cúi”. Em khoanh phần nào làm thân vòng?","Gõ–vỗ","Chào và cúi","Cả bốn động tác"],
+      [32,"Sau khi sửa số lần nhảy, em nên nhờ bạn kiểm thế nào?","Diễn lại từ đầu và đếm từng vòng","Chỉ nhìn tên điệu nhảy","Chỉ đếm số khối màu"]
+    ]
+  ],
   "guides": [
     {
       "title": "Một vòng có mấy nhịp?",

@@ -1,4 +1,30 @@
 window.courses[8] = {
+  "examPairs": [
+    [
+      [2,"Trình duyệt đã gửi đăng ký, màn hình còn chờ. Điều gì có thể đang xảy ra?","Máy chủ đã ghi nhưng phản hồi chưa về","Chắc chắn chưa ghi","Chắc chắn đã bị từ chối"],
+      [4,"Máy chủ báo CLB đã đủ chỗ. Giao diện cần hiển thị gì?","Lý do chưa đăng ký được và cách chọn lại","Đăng ký thành công","Số điện thoại của mọi thành viên"]
+    ],
+    [
+      [7,"Biểu mẫu có hai ô mã. Cách nào giúp người dùng hiểu từng ô?","Gắn nhãn mã học sinh và mã CLB với đúng ô","Cùng đặt cả hai nhãn là “Mã”","Chỉ phân biệt bằng màu nền"],
+      [10,"Khi dùng phím Tab, điều gì cần quan sát?","Mọi điều khiển cần dùng đều tới được và có dấu tiêu điểm","Chuột có đổi màu không","Trang có phát nhạc không"]
+    ],
+    [
+      [13,"H01 đăng ký C01 rồi tải lại. Bằng chứng thích hợp nhất là gì?","Thấy đúng cặp H01–C01 khi đọc lại","Chỉ thấy một dấu tích lúc bấm","Tiêu đề trang đổi màu"],
+      [15,"H01 bấm gửi C01 hai lần. Quy tắc mỗi học sinh chỉ đăng ký mỗi CLB một lần. Kho nên có mấy bản ghi cho cặp này?","Một bản ghi","Hai bản ghi","Không bản ghi nào dù lượt đầu hợp lệ"]
+    ],
+    [
+      [17,"GV chỉ được xem C02. Danh sách nào đúng với phạm vi phụ trách?","Các thành viên C02","Toàn bộ học sinh mọi CLB","Mọi số điện thoại phụ huynh"],
+      [19,"H01 và H02 cùng tên An. Khi cập nhật đăng ký, quyết định dựa trên dữ kiện nào?","Mã người dùng trong phiên và chủ sở hữu bản ghi","Chỉ tên An hiển thị","Màu nút đăng nhập"]
+    ],
+    [
+      [23,"Gợi ý AI chỉ kiểm trường trống ở giao diện. Quy tắc bắt buộc trước khi ghi nên đặt thêm ở đâu?","Nơi máy chủ xử lý dữ liệu","Chỉ trong lời hướng dẫn","Trong tên tệp ảnh"],
+      [24,"Muốn đánh giá câu “mọi đăng ký đều hợp lệ”, chọn cặp ca thử nào?","Mã CLB có thật và mã không tồn tại","Hai ảnh chụp giống nhau","Hai kiểu chữ trên nút"]
+    ],
+    [
+      [28,"Mẫu đăng ký cho thấy câu “Đã lưu” trước khi máy chủ trả lời. Nên thay bằng gì lúc đang chờ?","Đang gửi, cập nhật khi có kết quả","Luôn báo đã lưu","Xóa ngay mã học sinh đang dùng"],
+      [33,"Trước khi nghiệm thu, cần thử nào để kiểm cả hai vai trò?","Học sinh thấy đăng ký của mình và giáo viên thấy đúng CLB phụ trách","Chỉ xem tên ứng dụng","Chỉ kiểm bảng màu"]
+    ]
+  ],
   "guides": [
     {
       "title": "Một lần bấm gửi có những chặng nào?",

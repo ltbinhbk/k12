@@ -1,4 +1,30 @@
 window.courses[10] = {
+  "examPairs": [
+    [
+      [2,"Hai phòng cùng có tên Tin học. Người xếp lịch cần mã phòng, ngày và khung giờ để làm gì?","Xác định đúng một chỗ trong lịch","Tự suy ra tên giáo viên","Thay cho mọi phép đo thời gian"],
+      [5,"P01 và P02 cùng được đặt K1 một ngày. Theo quy tắc không trùng phòng/ngày/khung, điều nào đúng?","Hợp lệ vì khác phòng","Hai lượt luôn xung đột","Phải hủy cả hai"]
+    ],
+    [
+      [7,"Lập chỉ mục mã phòng trước khi tra nhiều lần. Khi đổi mã, cần làm gì?","Cập nhật cả chỉ mục và bản ghi liên quan","Giữ mã cũ trong chỉ mục mãi","Xóa mọi lịch trong ngày"],
+      [9,"#Tìm tuần tự một mã vắng mặt trong danh sách có 16 phòng cần xét bao nhiêu phòng nếu duyệt hết?","16"]
+    ],
+    [
+      [14,"Bảng Dat có mã phòng, bảng Phong có tên. JOIN theo cặp nào?","Dat.ma_phong và Phong.ma","Dat.ngay và Phong.ten","Dat.khung và Phong.ten"],
+      [15,"Ràng buộc duy nhất chỉ đặt trên ma_phong. Nó chặn nhầm trường hợp nào?","Cùng phòng được đặt ở hai ngày khác nhau","Cùng phòng cùng ngày cùng khung","Không có trường hợp nào"]
+    ],
+    [
+      [17,"Hai lượt đặt cùng K1 đều thấy P03 trống trước khi ghi. Cơ chế nào giữ chỉ một lượt hợp lệ?","Ràng buộc duy nhất khi ghi và xử lý kết quả giao dịch","Để từng màn hình tự quyết","Chờ người dùng tự phát hiện"],
+      [19,"Sau khi hủy lượt duy nhất, cần kiểm tra gì trước khi nhận bản sửa?","Chỗ được đặt lại đúng một lần và phòng khác giữ nguyên","Chỉ tiêu đề lịch","Chỉ tên người viết mã"]
+    ],
+    [
+      [23,"Bạn sửa phần lọc theo ngày. Khi duyệt thay đổi nên thử gì?","Hai ngày khác nhau và số dòng trả về cho từng ngày","Chỉ đếm số dòng thay đổi trong Git","Chỉ đổi tên nhánh"],
+      [25,"Điều gì nên hoàn thành trước khi ghép thay đổi vào nhánh chung?","Kiểm thử và duyệt thay đổi","Xóa toàn bộ ca thử","Ghi đè mọi nhánh khác"]
+    ],
+    [
+      [30,"P01 và P02 đều có lượt ở K2. Hủy P01 khiến P02 mất theo. Điều kiện hủy cần kiểm gì trước?","Đủ mã phòng cùng ngày và khung","Chỉ tên người dùng","Chỉ khung K2"],
+      [33,"Ca nào cho thấy lịch chống đặt trùng đúng mà vẫn cho phép lượt hợp lệ?","Thử hai yêu cầu cùng chỗ và một yêu cầu khác phòng","Chỉ thử mỗi phòng một lần","Chỉ đếm số nút đặt"]
+    ]
+  ],
   "guides": [
     {
       "title": "Một lượt đặt cần những dữ kiện nào?",

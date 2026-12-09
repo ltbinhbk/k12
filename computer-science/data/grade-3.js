@@ -1,4 +1,30 @@
 window.courses[3] = {
+  "examPairs": [
+    [
+      [2,"Một cốc giấy và một tờ báo có thể khác màu. Chia theo vật liệu thì chúng có điểm gì chung?","Đều bằng giấy","Đều dùng để uống","Đều có cùng hình"],
+      [3,"#Trong túi có hai lon nhôm, một nắp thép và một tờ bìa. Có mấy vật bằng kim loại?","3"]
+    ],
+    [
+      [7,"Luật là “nếu bằng giấy, vào hộp xanh, còn lại vào hộp vàng”. Miếng gỗ vào đâu?","Hộp vàng","Hộp xanh","Cả hai hộp"],
+      [10,"Để thử đủ hai nhánh của luật “có tay cầm hay không”, em chọn cặp nào?","Một cốc có quai và một cốc không quai","Hai cốc đều có quai","Hai cốc đều không quai"]
+    ],
+    [
+      [13,"Một thẻ ghi “giấy và nhựa”. Nhóm có một hộp riêng cho vật pha trộn. Hỏi gì trước sẽ nhận ra thẻ này?","Vật có nhiều vật liệu không?","Tên vật dài mấy chữ?","Vật có màu trắng không?"],
+      [14,"Ảnh bị che kín, không nhìn được chất liệu. Nên cho phép trò chơi chọn gì?","Chưa đủ thông tin","Chắc chắn là nhôm","Chắc chắn là giấy"]
+    ],
+    [
+      [18,"#Mai chọn sai, sai rồi đúng. Mỗi lần chọn được ghi một lượt. Tổng cộng có mấy lượt?","3"],
+      [20,"Muốn biết câu nào khó dù cuối cùng các bạn đều làm đúng, nên so thêm gì?","Số lần phải thử ở từng câu","Màu chữ của đề","Tên người nhập dài hay ngắn"]
+    ],
+    [
+      [23,"Hai đồ vật trông giống nhau trên ảnh nhưng khác chất liệu. Dùng riêng màu để đoán có thể gây ra gì?","Gán cùng nhãn dù vật liệu khác","Luôn phân biệt chính xác","Tự đọc được thành phần bên trong"],
+      [25,"Em sửa luật sau khi nó nhầm chiếc thìa nhựa. Nên kiểm tra tiếp bằng gì?","Đồ vật mới đã biết chất liệu thật","Chỉ nhìn tên luật","Lặp duy nhất ảnh vừa sửa"]
+    ],
+    [
+      [27,"Bạn không lần được cây phân loại vì một nút chỉ ghi “Có” mà thiếu câu hỏi. Em thêm gì?","Điều kiện cần kiểm tại nút đó","Thêm màu vào hộp cuối","Xóa toàn bộ nhánh"],
+      [31,"Muốn bạn giải thích vì sao một vật rơi vào hộp lạ, em nhờ bạn ghi gì?","Các câu hỏi và nhánh đã chọn","Chỉ tên hộp cuối","Số màu trên bản vẽ"]
+    ]
+  ],
   "guides": [
     {
       "title": "Cùng đồ vật, khác cách chia nhóm",

@@ -1,4 +1,30 @@
 window.courses[11] = {
+  "examPairs": [
+    [
+      [2,"Một phản hồi có nội dung và mã nguồn. Lợi ích trực tiếp của mã nguồn tài liệu là gì?","Người đọc tìm lại đoạn dùng làm căn cứ","Tự bảo đảm luôn đúng","Thay cho nội dung trả lời"],
+      [4,"Chờ phản hồi hết thời gian quy định. Có thể kết luận gì?","Chưa nhận được phản hồi đúng hạn","Nội quy chắc chắn không có câu trả lời","Câu hỏi chắc chắn sai"]
+    ],
+    [
+      [8,"Câu hỏi “trả sách chỗ nào?” khớp hai đoạn có chữ “sách”. Tiêu chí nào hữu ích hơn?","Đoạn nêu địa điểm trả","Đoạn có nhiều chữ nhất","Đoạn đứng đầu tệp"],
+      [9,"Hai phiên bản đều có Điều 4. Khi lưu bằng chứng cần gắn gì?","Phiên bản và mã điều","Chỉ số 4","Chỉ ngày học sinh gửi câu hỏi"]
+    ],
+    [
+      [13,"Đoạn nguồn chỉ nêu “mượn tối đa 10 ngày”. Kết luận nào được đoạn đó hỗ trợ?","Thời hạn mượn tối đa 10 ngày","Phí phạt là 10 đồng","Thư viện mở cửa 10 giờ"],
+      [14,"Kho nội quy không đề cập việc mượn máy ảnh. Trợ lý nên trả lời gì?","Tài liệu hiện có chưa cho biết quy định này","Chắc chắn được mượn miễn phí","Lấy nội quy sách thay cho máy ảnh"]
+    ],
+    [
+      [18,"Trả lời đúng số ngày nhưng dẫn nhầm điều về nơi trả. Chấm thế nào?","Nội dung đúng, nguồn sai","Đúng toàn bộ","Sai toàn bộ vì không có chữ nào đúng"],
+      [19,"#Trong 5 câu thực sự thiếu căn cứ, trợ lý tự đoán 2 câu. Có bao nhiêu lỗi do đoán?","2"]
+    ],
+    [
+      [22,"#Yêu cầu gửi lúc 250 ms, trả xong lúc 850 ms. Độ trễ là bao nhiêu mili giây?","600"],
+      [23,"#10 câu hỏi mẫu tốn 3.000 đồng. Nếu giữ cùng chi phí trung bình, 100 câu ước tính tốn bao nhiêu đồng?","30000"]
+    ],
+    [
+      [29,"Mẫu trợ lý chỉ hiện “Điều 2” dù có cả bản cũ và mới. Thêm gì để người dùng mở đúng nguồn?","Mã phiên bản và đoạn trích gắn với điều","Số lượng người hỏi","Tên màu giao diện"],
+      [31,"Người dùng hỏi ngoài phạm vi nhưng nhận câu trả lời tự tin. Ca nào nên giữ để thử lại sau khi sửa?","Câu ngoài phạm vi với kết quả mong đợi “chưa đủ căn cứ”","Chỉ câu có đoạn nguồn rõ ràng","Chỉ câu đã trả lời hoàn hảo"]
+    ]
+  ],
   "guides": [
     {
       "title": "Hợp đồng giữa nơi hỏi và nơi trả lời",

@@ -283,7 +283,7 @@ function topic(g, u, c) {
         );
       })
       .join("") +
-    "</div>";
+    "</div>" + StageExams.topicCard(g, u);
 }
 const hues = [
   "#fffdf6",
@@ -511,10 +511,11 @@ function after(g, n, l) {
         : "Em đã làm đúng bài kiểm tra nhanh ở tiết này.") +
       "</p>" +
       '<div class="actions">' +
+      (n === bounds(unitOf(n))[1] ? link(StageExams.url(g, unitOf(n)), "Kiểm tra cuối giai đoạn", "primary") : "") +
       link(
         dest,
         n === 35 ? "Về lớp học →" : "Học tiết " + (n + 1) + " →",
-        "primary",
+        n === bounds(unitOf(n))[1] ? "secondary" : "primary",
       ) +
       "</div></section>"
     : "";
@@ -1280,7 +1281,8 @@ function notebook(g, c) {
     names[g] +
     " · " +
     progress(g).done +
-    ' / 35 tiết hoàn thành</p><div class="lesson-list" style="margin-top:18px">' +
+    ' / 35 tiết hoàn thành</p>' + StageExams.notebook(g, c) +
+    '<div class="lesson-list" style="margin-top:18px">' +
     (works.length
       ? works
           .map(
@@ -1316,7 +1318,7 @@ function notebook(g, c) {
               '</div><span class="arrow" aria-hidden="true">→</span></a>',
           )
           .join("")
-      : '<section class="empty"><h3>Sổ tay đang trống</h3><p>Những tiết em đã mở, kết quả và sản phẩm em lưu sẽ xuất hiện ở đây.</p><div class="actions">' +
+      : '<section class="empty"><h3>Em chưa mở tiết học nào</h3><p>Những tiết em đã mở, kết quả và sản phẩm em lưu sẽ xuất hiện ở đây.</p><div class="actions">' +
         link(url(g), "Vào lớp học", "primary") +
         "</div></section>") +
     "</div>";
@@ -1369,24 +1371,25 @@ function profileDialog() {
   };
   $("#reset").onclick = () => {
     $("#confirm-reset").innerHTML =
-      '<p>Tất cả bài làm, kết quả và hình vẽ của hồ sơ này trên thiết bị sẽ bị xóa. Em có muốn tiếp tục?</p><div class="actions"><button class="secondary" id="cancel-reset">Giữ bài làm</button><button class="secondary danger" id="yes-reset">Xóa tiến trình</button></div>';
+      '<p>Tất cả bài làm, hình vẽ, bài thi đang làm và lịch sử điểm của hồ sơ này trên thiết bị sẽ bị xóa. Em có muốn tiếp tục?</p><div class="actions"><button class="secondary" id="cancel-reset">Giữ bài làm</button><button class="secondary danger" id="yes-reset">Xóa tiến trình</button></div>';
     $("#cancel-reset").focus();
     $("#cancel-reset").onclick = () => {
       $("#confirm-reset").textContent = "";
       $("#reset").focus();
     };
     $("#yes-reset").onclick = () => {
-      const start = "lesson." + active + ".";
+      const belongsToProfile = key =>
+        key.startsWith("lesson." + active + ".") || key.startsWith("exam." + active + ".") || key === prefsKey();
       try {
         for (const k of Object.keys(localStorage)) {
-          if (k.startsWith(prefix + start) || k === prefix + prefsKey())
+          if (k.startsWith(prefix) && belongsToProfile(k.slice(prefix.length)))
             localStorage.removeItem(k);
         }
       } catch {
         $("#storage-error").hidden = false;
       }
       for (const k of memory.keys())
-        if (k.startsWith(start) || k === prefsKey()) memory.delete(k);
+        if (belongsToProfile(k)) memory.delete(k);
       changeProfile(active);
     };
   };
@@ -1397,7 +1400,7 @@ async function render() {
   const token = ++renderId,
     current = location.hash.slice(1);
   if ("speechSynthesis" in window) speechSynthesis.cancel();
-  const m = /^lop\/(\d{1,2})(?:\/(chu-de|tiet)\/(\d{1,2}))?$/.exec(current);
+  const m = /^lop\/(\d{1,2})(?:\/(chu-de|tiet|kiem-tra)\/(\d{1,2}))?$/.exec(current);
   const book = /^so-tay(?:\/(\d{1,2}))?$/.exec(current);
   let g = m ? +m[1] : book?.[1] !== undefined ? +book[1] : gradeDefault();
   if (!names[g]) g = gradeDefault();
@@ -1415,6 +1418,7 @@ async function render() {
     else $(sel).removeAttribute("aria-current");
   }
   const isLesson = m?.[2] === "tiet" && n >= 1 && n <= 35;
+  const isExam = m?.[2] === "kiem-tra" && n >= 1 && n <= 6;
   try {
     const c = await loadGrade(g);
     if (token !== renderId) return;
@@ -1424,9 +1428,10 @@ async function render() {
         ? "Sổ tay"
         : isLesson
           ? "Tiết " + n + " · " + c.lessons[n - 1].title
-          : c.title) + " · Pixel Lab";
+          : isExam ? "Kiểm tra · " + c.modules[n - 1] : c.title) + " · Pixel Lab";
     if (book) notebook(g, c);
     else if (isLesson) lesson(g, n, c);
+    else if (isExam) StageExams.open(g, n, c);
     else if (m?.[2] === "chu-de" && n >= 1 && n <= 6) topic(g, n, c);
     else dashboard(g, c);
   } catch (error) {
@@ -1447,6 +1452,7 @@ $(".skip").onclick = (e) => {
 window.addEventListener("hashchange", render);
 window.addEventListener("storage", (e) => {
   if (dialog.open || !e.key) return;
-  if (e.key === prefix + prefsKey() && e.newValue === null) render();
+  if ((e.key === prefix + prefsKey() && e.newValue === null) ||
+      e.key === prefix + $(".exam-screen")?.dataset.examKey) render();
 });
 void render();

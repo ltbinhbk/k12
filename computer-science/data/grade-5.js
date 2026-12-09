@@ -1,4 +1,30 @@
 window.courses[5] = {
+  "examPairs": [
+    [
+      [2,"Ghi “27” vào sổ đo nhiệt độ. Bổ sung gì để bạn so với buổi sau?","Giờ đo và đơn vị °C","Chỉ màu bút ghi","Tên ứng dụng ghi sổ"],
+      [4,"Ô lúc 11 giờ bị bỏ trống do mất tín hiệu. Em nên ghi gì?","Thiếu số đo","0 °C","Bằng số lúc 10 giờ"]
+    ],
+    [
+      [8,"#Một bản tin có bốn phần đánh số 1 đến 4. Bảng đã nhận 4, 2, 1. Còn thiếu phần số mấy?","3"],
+      [9,"Một gói chưa tới. Vì sao nên yêu cầu gửi lại thay vì chép số ở gói trước?","Hai gói có thể mang giá trị khác nhau","Mọi gói luôn giống nhau","Số thứ tự tự cho biết số đo"]
+    ],
+    [
+      [13,"Thủ tục ghi(gio, nhiet) được gọi với ghi(9, 24). Giá trị nào cần đưa vào cột nhiệt độ?","24","9","Tên thủ tục"],
+      [15,"Một khối ghi nhiệt độ luôn lưu 26 dù nhận 27. Nên kiểm phần nào?","Lệnh ghi có dùng đúng tham số không","Màu nền biểu đồ","Tên lớp học"]
+    ],
+    [
+      [18,"Lúc 10h, ngày A là 24 °C và B là 27 °C. Kết luận nào đúng?","B cao hơn A tại 10h","B cao hơn A mọi giờ","A nóng hơn B cả ngày"],
+      [19,"Trạm đo 24, 25 rồi 90 °C trong lớp. Trước khi sửa bảng, nên làm gì?","Kiểm tra thiết bị và ghi nhận khả năng sai số","Tự đổi 90 thành 26","Xóa mọi lần đo"]
+    ],
+    [
+      [23,"AI nói “mỗi lần đo sau đều cao hơn lần trước”. Dãy nào bác nhận xét đó?","20, 23, 21 °C","20, 21, 22 °C","18, 19, 20 °C"],
+      [25,"Muốn kết luận về cả ngày nhưng chỉ có số đo lúc 8h, cần làm gì?","Đo thêm ở những thời điểm khác","Nhân số 8h với 24","Chỉ đổi thang màu"]
+    ],
+    [
+      [28,"Một số 28 °C đi từ cảm biến đến bảng. Khi kiểm sản phẩm, nên so gì?","Cùng mốc giờ và giá trị ở hai đầu","Chỉ xem bảng có bao nhiêu màu","Chỉ đổi tên trạm"],
+      [32,"Biểu đồ đặt số đúng dưới giờ sai trong khi bảng gốc đúng. Sửa và thử ở đâu trước?","Ghép mốc giờ với điểm vẽ rồi đối chiếu lại","Thay mọi cảm biến","Đổi tất cả số thành trung bình"]
+    ]
+  ],
   "guides": [
     {
       "title": "Một phép đo cần cả đơn vị",

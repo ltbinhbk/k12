@@ -1,4 +1,30 @@
 window.courses[0] = {
+  "examPairs": [
+    [
+      [2,"Muốn bỏ khối gỗ vào hộp đang đóng, con làm gì trước?","Mở nắp hộp","Đóng nắp hộp","Lắc hộp"],
+      [4,"Bạn mở vòi, làm ướt tay rồi xả ngay. Trước khi xả, bạn quên làm gì?","Xoa xà phòng","Cầm khăn","Đóng cửa"]
+    ],
+    [
+      [6,"Gấu nhìn về phía cửa. Con cho gấu bước tới một ô. Gấu tiến về phía nào?","Phía cửa","Phía sau lưng","Gấu đứng yên"],
+      [7,"Con xoay gấu sang trái nhưng chưa cho bước. Chân gấu ở đâu?","Ô lúc đầu","Ô bên trái","Ô phía trước"]
+    ],
+    [
+      [13,"Con đặt ngón tay ở ô giữa. Theo thẻ ↓, ngón tay đi đâu?","Xuống một ô","Lên một ô","Sang phải một ô"],
+      [15,"Thỏ và gấu cùng tới sao. Thỏ dùng hai thẻ, gấu dùng ba thẻ. Bạn nào dùng ít thẻ hơn?","Thỏ","Gấu","Hai bạn bằng nhau"]
+    ],
+    [
+      [17,"Đường mẫu là ↑ →. Bạn nhỏ đi ↑ ↓. Hai đường khác nhau lần đầu ở bước nào?","Bước hai","Bước một","Cả hai bước đều giống"],
+      [18,"Gấu cần đi sang trái một ô nhưng thẻ cuối chỉ sang phải. Con thay bằng thẻ nào?","←","→","↑"]
+    ],
+    [
+      [22,"Ấn nút hình chiếc chuông ở cửa, con chờ điều gì xảy ra?","Chuông kêu","Cửa sổ tự mở","Đèn đường tắt"],
+      [24,"Máy gọi quả táo là quả bóng vì cả hai đều tròn. Con nhìn thêm gì để giúp phân biệt?","Cuống và vỏ táo","Cả hai đều tròn","Chỉ nghe lại lời máy"]
+    ],
+    [
+      [27,"Con đưa bản đồ cho bạn. Trên bản đồ có ngôi sao nhưng bạn chưa biết đặt gấu ở đâu. Con thêm gì?","Dấu chân ở ô bắt đầu","Một ngôi sao nữa ở đích","Xóa hết các ô"],
+      [32,"Con sửa một thẻ đường đi. Muốn xem thẻ mới có giúp gấu tới đích, con làm gì?","Đặt gấu về ô đầu rồi đi lại","Đặt gấu thẳng vào đích","Đổi tất cả các thẻ"]
+    ]
+  ],
   "guides": [
     {
       "title": "Đi tất rồi mới đi giày",

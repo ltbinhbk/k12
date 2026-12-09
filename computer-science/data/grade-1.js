@@ -1,4 +1,30 @@
 window.courses[1] = {
+  "examPairs": [
+    [
+      [3,"Chạm biểu tượng trống, em nghe một tiếng tùng. Đâu là tín hiệu em đưa vào máy?","Cú chạm","Tiếng tùng","Hình chiếc loa"],
+      [5,"Hôm qua em đã lưu truyện Thỏ. Hôm nay muốn xem tiếp bản đó, em chọn gì?","Mở truyện Thỏ đã lưu","Tạo truyện trống","Tắt âm thanh"]
+    ],
+    [
+      [7,"Mèo có lệnh “khi bấm cờ, nói xin chào”. Em làm gì để mèo chào?","Bấm cờ","Chạm vào nền","Chờ màn hình tắt"],
+      [10,"Em chạm thỏ, nhưng đoạn chào đang gắn với sự kiện “chạm mèo”. Muốn thỏ chào khi được chạm, sửa gì?","Gắn đoạn chào với sự kiện chạm thỏ","Chỉnh loa to hơn","Đổi màu cờ"]
+    ],
+    [
+      [12,"Thỏ đứng ngoài cửa. Thỏ nói trước rồi mới bước vào nhà. Lời nói vang lên ở đâu?","Ngoài cửa","Trong nhà","Cả hai nơi cùng lúc"],
+      [13,"Muốn khán giả kịp nhìn quả bóng trước khi nó biến mất, chèn lệnh gì sau khi bóng hiện ra?","Chờ một nhịp","Ẩn bóng ngay","Đổi tên bóng"]
+    ],
+    [
+      [17,"Mèo hỏi rồi thỏ đáp. Lệnh nói câu trả lời nên đặt ở nhân vật nào?","Thỏ","Mèo","Phông nền"],
+      [20,"Cả hai bạn diễn nói cùng lúc. Thay đổi nào giúp em nghe rõ từng vai?","Cho vai thứ hai chờ hết lời vai đầu","Cho hai vai cùng nói to hơn","Cho hai vai bắt đầu sớm hơn cùng lúc"]
+    ],
+    [
+      [24,"Em cần hình cho truyện. Hình nào phù hợp để chia sẻ?","Tranh cây em tự vẽ","Ảnh có địa chỉ nhà bạn","Ảnh có thẻ học sinh của bạn"],
+      [25,"Minh vẽ và An thu giọng. Cuối truyện nên ghi gì?","Hình của Minh, giọng của An","An vẽ và Minh thu giọng","Cả hai phần đều của máy"]
+    ],
+    [
+      [28,"Muốn biết truyện có bắt đầu theo cú chạm, em thử từ đâu?","Mở cảnh đầu rồi chạm nhân vật","Kéo nhân vật đến sẵn cảnh cuối","Chỉ xem hình bìa"],
+      [31,"Bạn xem không biết chạm ai để nghe lời đáp. Em sửa điều gì?","Thêm lời mời chạm đúng nhân vật","Xóa nhân vật trả lời","Cho mọi nhân vật cùng đáp"]
+    ]
+  ],
   "guides": [
     {
       "title": "Từ cú chạm đến tiếng chuông",

@@ -1,4 +1,30 @@
 window.courses[7] = {
+  "examPairs": [
+    [
+      [2,"Hàm tra(ma) dùng cho hai mã S01 và S02. Để tái sử dụng hàm, mã cần nằm ở đâu?","Trong tham số của hàm","Cố định thành S01 trong mọi lần gọi","Chỉ ghi trong tiêu đề bảng"],
+      [4,"Tìm S90 trong sổ chỉ có S10 và S11. Kết quả nào giúp bên gọi xử lý đúng?","Không tìm thấy","Trả cuốn cuối cùng","Tự mượn một cuốn bất kỳ"]
+    ],
+    [
+      [9,"Hai cuốn cùng tên Gió nhưng có mã riêng. Khi ghi trả một cuốn cần dùng gì?","Mã cuốn thực sự được trả","Tên Gió của cả hai","Vị trí ngẫu nhiên trên kệ"],
+      [8,"#Có 5 cuốn trong sổ, 2 cuốn đang được mượn. Nếu lọc đúng sách rảnh thì được mấy cuốn?","3"]
+    ],
+    [
+      [12,"Tệp CSV quy ước đúng ba cột. Một dòng chỉ có hai trường. Nên xử lý thế nào?","Đánh dấu dòng lỗi trước khi nhập","Lấy trường thứ ba của dòng kế tiếp","Tự ghi một người mượn thật"],
+      [14,"Bấm lưu xong, phép thử nào kiểm xem bản ghi mượn đã được giữ trong tệp?","Đóng rồi mở lại đúng tệp","Chỉ nhìn nút đổi màu","Kéo rộng ô tên sách"]
+    ],
+    [
+      [17,"#Sổ theo thứ tự S09, S08, S07, S06. Tìm tuần tự S07 từ đầu cần mấy lần so mã?","3"],
+      [19,"Tìm theo tên gần đúng trả về hai cuốn. Bước trước khi ghi mượn là gì?","Cho chọn đúng mã cuốn sách","Ghi mượn cả hai","Tự chọn cuốn tên ngắn"]
+    ],
+    [
+      [23,"AI nêu nguyên nhân làm đếm hai lần trả. Để đánh giá gợi ý cần gì?","Tái hiện với một lượt mượn và hai lần trả","Chỉ đọc tên tập tin","Tăng số người mượn"],
+      [25,"Sau khi sửa lỗi trả lần hai, ca thử nên khẳng định gì?","Lượt trả thứ hai không làm đổi số lượt thật","Tệp đổi màu","Mọi sách đều bị xóa tên"]
+    ],
+    [
+      [29,"Nếu nút “Mượn” luôn báo thành công, kể cả với sách đã có người giữ, kiểm gì?","Trạng thái trước khi ghi và người mượn sau khi ghi","Thay toàn bộ tên sách","Đổi biểu tượng nút"],
+      [32,"Sửa lỗi thiếu dòng khi mở lại sổ. Nên giữ phép thử nào?","Lưu hai cuốn rồi mở lại, đối chiếu cả hai mã","Chỉ thử một tệp trắng","Chỉ in tiêu đề cột"]
+    ]
+  ],
   "guides": [
     {
       "title": "Hàm tra cứu nên trả về gì?",

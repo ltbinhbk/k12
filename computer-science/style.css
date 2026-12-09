@@ -560,6 +560,54 @@ footer .wrap {
   font-size: 1.45rem;
   margin: 0 0 12px;
 }
+.exam-entry {
+  margin-top: 20px;
+}
+.exam-screen {
+  max-width: 850px;
+}
+.exam-item {
+  min-inline-size: 0;
+  margin-inline: 0;
+}
+.exam-item legend {
+  font-weight: 700;
+  color: #355d47;
+  padding: 0 6px;
+}
+.exam-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.exam-choice input {
+  flex: none;
+  accent-color: #365b43;
+}
+.exam-choice:has(:checked) {
+  background: #eaf1e5;
+  border-color: #56735b;
+}
+.exam-number {
+  max-width: 18rem;
+}
+.exam-undo, .exam-history details + details {
+  margin-top: 12px;
+}
+.exam-review li {
+  padding: 8px 0;
+  border-top: 1px solid var(--edge);
+}
+.exam-review p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
 .panel h3 {
   margin: 13px 0 8px;
 }

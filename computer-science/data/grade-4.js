@@ -1,4 +1,30 @@
 window.courses[4] = {
+  "examPairs": [
+    [
+      [3,"#Điểm đầu ván là 1, mỗi câu đúng cộng 2. Sau hai câu đúng liên tiếp, em có bao nhiêu điểm?","5"],
+      [5,"Ván cũ kết thúc ở 6 điểm. Ván mới cần bắt đầu từ 0. Đặt lệnh đặt lại điểm ở đâu?","Khi mở ván mới","Sau mỗi câu đúng","Chỉ lúc đóng trò chơi"]
+    ],
+    [
+      [8,"Luật lên mức là điểm ≥ 5. Cặp điểm nào nằm ở hai phía sát ngưỡng?","4 và 5","5 và 6","2 và 3"],
+      [9,"Chơi lại sau khi thua cần phục hồi cả điểm và mức. Trạng thái nào đúng nếu luật đầu ván là 0 điểm, mức 1?","0 điểm, mức 1","0 điểm, mức cuối ván trước","Điểm cũ, mức 1"]
+    ],
+    [
+      [12,"Muốn phân biệt các bạn mà không công khai tên thật, bảng điểm nên dùng gì?","Bí danh riêng cho từng bạn","Số điện thoại gia đình","Địa chỉ nhà"],
+      [14,"Ảnh đồ vật có giấy ghi tên thật ở mép ảnh. Trước khi dùng để học, em chọn gì?","Cắt bỏ hoặc che kín phần tên","Chép tên vào chú thích","Gửi nguyên ảnh cho mọi người"]
+    ],
+    [
+      [17,"Máy chỉ thấy bút trên bàn đỏ và cốc trên bàn xanh. Ảnh nào kiểm tra được máy có dựa nhầm vào nền không?","Bút trên bàn xanh","Một ảnh cũ đã học","Bút trên chính bàn đỏ cũ"],
+      [19,"Cùng chiếc cốc, đổi nền thì máy đổi nhãn. Kết quả gợi ý điều gì?","Màu nền có thể ảnh hưởng dự đoán","Cốc đã đổi vật liệu","Mọi ảnh đều nhận đúng"]
+    ],
+    [
+      [22,"#Có 8 ảnh bút, 2 ảnh cốc. Máy luôn đoán bút. Trong 2 ảnh cốc, máy nhận đúng mấy ảnh?","0"],
+      [24,"Để so hai phiên bản sau khi thêm ví dụ học, nên đánh giá thế nào?","Dùng cùng bộ ảnh thử giữ riêng","Chỉ thử lại ảnh vừa thêm để học","Đổi cả bộ thử và đáp án tùy phiên bản"]
+    ],
+    [
+      [29,"Bạn trả lời đúng một lần nhưng bảng cộng hai điểm dù luật chỉ cộng một. Điều gì đáng kiểm trước?","Số lần xử lý cùng một lần trả lời","Màu của bảng điểm","Kiểu chữ tên trò chơi"],
+      [33,"Để chứng minh điểm ván mới không lẫn với ván cũ, nên trình diễn gì?","Kết thúc một ván rồi mở ván khác và xem điểm đầu","Chỉ chụp màn hình mở đầu","Đổi hình nền giữa hai ván"]
+    ]
+  ],
   "guides": [
     {
       "title": "Một ô nhớ mang tên điểm",

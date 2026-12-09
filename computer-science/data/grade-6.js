@@ -1,4 +1,30 @@
 window.courses[6] = {
+  "examPairs": [
+    [
+      [3,"Nhập 09 qua input() trong Python, chưa đổi kiểu. Dữ liệu ban đầu là gì?","Chuỗi gồm hai ký tự 0 và 9","Số nguyên 9","Số nguyên 90"],
+      [5,"#Biểu thức int(\"08\") + 2 cho số nào?","10"]
+    ],
+    [
+      [8,"#Vé gốc 36.000 đồng. Hai khách đều trả nửa giá. Tổng số đồng phải trả là bao nhiêu?","36000"],
+      [10,"Giá gốc 50.000, giảm 10.000 mỗi vé. Công thức nào tính đúng cho 3 vé?","3 × (50.000 − 10.000)","3 × 50.000 − 10.000","50.000 − 3 × 10.000"]
+    ],
+    [
+      [12,"Luật vé miễn phí dưới 6 tuổi và nửa giá từ 6 đến 11. Khách vừa tròn 6 thuộc nhóm nào?","Nửa giá","Miễn phí","Nguyên giá"],
+      [15,"Một chương trình chỉ xử lý tuổi < 12 và > 12. Tuổi hợp lệ nào bị bỏ sót?","12","11","13"]
+    ],
+    [
+      [18,"#Tổng trước lượt là 20.000 đồng. Lượt kế cộng vé 40.000 rồi một vé 0 đồng. Tổng cuối bằng bao nhiêu đồng?","60000"],
+      [20,"Đoàn rỗng và tổng được khởi tạo bằng 0 trước vòng lặp. Sau vòng lặp tổng là gì?","0","Giá một vé chuẩn","Số thành viên âm"]
+    ],
+    [
+      [22,"int(\"tám\") gây lỗi chuyển kiểu. Dữ kiện nào giúp xác định nguyên nhân?","Giá trị chuỗi ngay trước lệnh int","Màu của màn hình","Tên người viết bài"],
+      [24,"AI cho rằng giá ở tuổi 12 bị tính nửa thay vì nguyên. Kiểm nhanh nhất bằng gì?","Chạy tuổi 12 và so với vé nguyên giá tính tay","Đổi luôn luật giá","Chỉ thử tuổi 4"]
+    ],
+    [
+      [30,"Vé dự kiến là 0 và 40.000, chương trình in hai vé 20.000. Vì sao tổng đúng vẫn chưa đủ?","Giá từng người sai nhưng bù trừ nhau","Tổng đúng chứng minh mọi nhánh đúng","Chỉ số người trong đoàn sai"],
+      [33,"Đề yêu cầu báo lỗi cho tuổi âm. Ca nghiệm thu nào có ích nhất?","Gửi tuổi −1 và kiểm tra không xuất hóa đơn hoàn tất","Chỉ thử đoàn toàn tuổi 10","Chỉ đổi tên hàm tính vé"]
+    ]
+  ],
   "guides": [
     {
       "title": "Chuỗi nhập vào và số để tính",

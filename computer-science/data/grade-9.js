@@ -1,4 +1,30 @@
 window.courses[9] = {
+  "examPairs": [
+    [
+      [3,"Một góp ý vừa nói thiếu sách vừa nói bóng đèn hỏng. Chưa có quy ước ưu tiên. Nên xử lý thế nào?","Ghi là ca cần người đọc phân xử","Chọn nhãn ngẫu nhiên rồi giấu đi","Chọn nhãn có tên dài"],
+      [5,"#Hai người cùng gắn nhãn cho 10 câu, trùng nhau 8 câu. Tỷ lệ nhất trí tính theo phần trăm là bao nhiêu?","80"]
+    ],
+    [
+      [8,"#Trong 12 góp ý có 7 câu nhãn học tập, 3 câu sinh hoạt, còn lại là cơ sở vật chất. Có mấy câu cơ sở vật chất?","2"],
+      [10,"Nếu trùng nguyên văn một câu ở tập học và tập kiểm, điểm đo có thể ra sao?","Cao hơn khả năng xử lý câu mới","Luôn bằng 0","Phản ánh chắc chắn khả năng khái quát"]
+    ],
+    [
+      [13,"#Trong 6 câu có nhãn thật là SH, bộ lọc gán nhầm 2 câu. Có mấy câu SH được gán đúng?","4"],
+      [14,"Vì sao phải ghi dự đoán của luật trước khi mở nhãn thật?","Để không sửa dự đoán theo đáp án kiểm tra","Để bỏ qua sai sót","Để giảm số câu cần đọc"]
+    ],
+    [
+      [18,"Trên 4 câu thật sự là HT, máy đưa 3 sang CS. Đây là nhầm theo hướng nào?","HT bị dự đoán thành CS","CS bị dự đoán thành HT","Mọi câu đều đúng nhãn"],
+      [20,"Khi giảm ngưỡng để máy tự quyết nhiều hơn, cần theo dõi hai số nào?","Số lỗi tự quyết và số câu chuyển người đọc","Màu giao diện và cỡ chữ","Chỉ số dòng trong mã"]
+    ],
+    [
+      [23,"#Một người cần 2 phút để đọc một góp ý khó. Nếu có 9 góp ý như vậy thì cần bao nhiêu phút?","18"],
+      [25,"Trước khi đưa công cụ cho trường dùng, phiếu giới hạn nên ghi gì?","Loại câu dễ nhầm và cách chuyển cho người đọc","Chỉ ghi tên nhóm làm","Khẳng định đúng với mọi cách diễn đạt"]
+    ],
+    [
+      [30,"Hai bộ lọc đều đúng 9/10 nhưng một bộ bỏ sót câu cảnh báo nghiêm trọng. Cần xét thêm gì?","Loại lỗi và hậu quả với người nhận","Tên mô hình ngắn hơn","Chỉ số 9/10"],
+      [33,"Để nghiệm thu khả năng phân loại trên câu mới, em chọn gì?","Bộ đánh giá giữ riêng và quy ước nhãn đã chốt","Các câu vừa dùng sửa luật","Chỉ các câu dễ nhất của nhóm"]
+    ]
+  ],
   "guides": [
     {
       "title": "Hai người gắn nhãn một góp ý",
