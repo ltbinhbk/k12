@@ -1,4 +1,54 @@
 window.courses[3] = {
+  "guides": [
+    {
+      "title": "Cùng đồ vật, khác cách chia nhóm",
+      "example": "Trên bàn có ly nhựa đỏ, ly nhựa xanh và lon đỏ. Nếu chia theo màu, ly đỏ đi cùng lon đỏ. Nếu chia theo vật liệu, hai chiếc ly đi cùng nhau.",
+      "question": "Để đếm đồ bằng nhựa, em cần quan sát đặc điểm nào?",
+      "answer": "Vật liệu",
+      "alternative": "Màu sắc",
+      "why": "Hai chiếc ly khác màu vẫn cùng bằng nhựa. Chọn đặc điểm theo đúng điều em muốn đếm."
+    },
+    {
+      "title": "Đi theo một nhánh của cây",
+      "example": "Luật của trò chơi là “nếu thẻ có chấm tròn, đặt vào hộp A; nếu không, đặt vào hộp B”. Mỗi lần chơi em chỉ cầm một thẻ và chỉ trả lời một câu hỏi.",
+      "question": "Thẻ có hai chấm tròn đi đâu?",
+      "answer": "Hộp A",
+      "alternative": "Cả hai hộp",
+      "why": "Thẻ có ít nhất một chấm tròn nên điều kiện đúng. Em chỉ thực hiện nhánh đúng cho lượt đó."
+    },
+    {
+      "title": "Khi một vật có hai chất liệu",
+      "example": "Một tấm bìa có phủ lá kim loại. Nếu kiểm tra “có giấy” đầu tiên rồi dừng ngay, chương trình sẽ bỏ qua lớp phủ. Muốn tách riêng đồ pha trộn, cần xét dấu hiệu ấy đúng lúc.",
+      "question": "Nên hỏi câu nào trước để nhận ra tấm bìa này?",
+      "answer": "Vật có cả giấy và kim loại không?",
+      "alternative": "Vật có giấy không, nếu có thì kết thúc?",
+      "why": "Câu hỏi hẹp nhận ra trường hợp có cả hai chất trước khi luật rộng xếp nó vào nhóm giấy."
+    },
+    {
+      "title": "Mỗi lần bấm được đếm thế nào?",
+      "example": "Trong trò phân loại, lần đầu An chọn sai, lần hai An chọn đúng. Nếu muốn biết câu nào khó, ta có thể lưu riêng số lần chọn và kết quả cuối.",
+      "question": "Nên ghi gì cho câu của An?",
+      "answer": "Hai lần chọn, cuối cùng đúng",
+      "alternative": "Một lần chọn vì cuối cùng đúng",
+      "why": "Chỉ ghi lần đúng sẽ mất dấu lần An đã thử và cần được hướng dẫn."
+    },
+    {
+      "title": "Màu bạc có đủ để phân loại không?",
+      "example": "Ảnh một chiếc thìa nhựa sơn bạc và ảnh một chiếc thìa thép trông gần giống nhau. Nếu máy chỉ nhìn màu, nó có thể xếp cả hai vào cùng nhóm.",
+      "question": "Thông tin nào giúp em kiểm tra dự đoán?",
+      "answer": "Nhãn vật liệu trên bao bì",
+      "alternative": "Một ảnh khác vẫn chỉ cho thấy màu bạc",
+      "why": "Nhãn cho biết thuộc tính đang cần phân loại. Nếu thiếu bằng chứng, em có thể đánh dấu “chưa biết”."
+    },
+    {
+      "title": "Thử cây phân loại với thẻ chưa gặp",
+      "example": "Bạn giấu tên một đồ vật và chỉ đưa một thẻ ghi “bằng giấy và kim loại”. Em cho thẻ đi qua từng câu hỏi rồi ghi nhánh đã chọn.",
+      "question": "Điều gì giúp bạn khác tìm chỗ cây rẽ sai?",
+      "answer": "Ghi câu hỏi và câu trả lời ở từng nhánh",
+      "alternative": "Chỉ ghi màu hộp cuối cùng",
+      "why": "Dấu vết từng nhánh chỉ ra quyết định đầu tiên khiến thẻ đi sai hướng."
+    }
+  ],
  "name": "Lớp 3",
  "title": "Điều kiện và phân loại",
  "goal": "Xử lý hai loại và một loại chưa rõ, có ca thử từng nhánh.",

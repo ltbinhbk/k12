@@ -312,9 +312,44 @@ function readQuestion(text) {
   utterance.rate = 0.88;
   speechSynthesis.speak(utterance);
 }
+function teachingPanel(g, n, u, l, guide) {
+  const choices = (g + u) % 2 ? [guide.answer, guide.alternative] : [guide.alternative, guide.answer];
+  return `<section class="panel teaching-panel" aria-labelledby="teaching-title">
+    <h2 id="teaching-title" tabindex="-1">Làm mẫu trong tiết này</h2>
+    <p>${esc(l.demo)}</p>
+    <details class="section-tools" id="topic-example" ${n === bounds(u)[0] ? "open" : ""}>
+      <summary>Ví dụ của chủ đề · ${esc(guide.title)}</summary>
+      <p>${esc(guide.example)}</p>
+      ${g <= 2 && "speechSynthesis" in window ? '<button class="quiet" type="button" id="hear-example">Nghe ví dụ và câu hỏi</button>' : ""}
+      <fieldset class="example-check"><legend>${esc(guide.question)}</legend>
+        <div class="options">${choices.map(choice =>
+          `<button class="option" type="button" data-example-choice aria-pressed="false">${esc(choice)}</button>`
+        ).join("")}</div>
+      </fieldset>
+      <p class="example-feedback" role="status" aria-live="polite"></p>
+    </details>
+  </section>`;
+}
+
+function bindTeachingPanel(guide) {
+  const example = $("#topic-example");
+  const choices = $$("[data-example-choice]", example);
+  const feedback = $(".example-feedback", example);
+  for (const choice of choices) {
+    choice.onclick = () => {
+      for (const button of choices) button.setAttribute("aria-pressed", String(button === choice));
+      const lead = choice.textContent === guide.answer ? "Đúng rồi. " : "Em thử lại nhé. ";
+      feedback.textContent = lead + guide.why;
+    };
+  }
+  const listen = $("#hear-example", example);
+  if (listen) listen.onclick = () =>
+    readQuestion([guide.example, guide.question, ...choices.map(button => button.textContent), feedback.textContent].join(" "));
+}
 function lesson(g, n, c) {
   const l = c.lessons[n - 1],
     u = unitOf(n),
+    guide = n === 35 ? null : c.guides?.[u - 1],
     project = n > 25;
   const r = record(g, n);
   const stages = ["Dự đoán", project ? "Làm đồ án" : "Thực hành", "Đối chiếu"];
@@ -347,6 +382,7 @@ function lesson(g, n, c) {
         <div class="actions"><button class="primary" data-go="1">Bắt đầu ${project ? "làm đồ án" : "thực hành"} →</button></div>
       </section>
       <section id="stage-1" class="stack">
+        ${guide ? teachingPanel(g, n, u, l, guide) : ""}
         ${
           project
             ? `<div class="panel"><h2 tabindex="-1">Nhiệm vụ của em</h2><p>${esc(l.task)}</p></div>`
@@ -368,7 +404,7 @@ function lesson(g, n, c) {
         <div id="after"></div>
       </section>
     </div><aside class="stack">
-      ${n !== 35 ? `<details class="panel"><summary>Gợi ý của tiết</summary><p>${esc(l.demo)}</p><p class="info">${esc(l.support)}</p></details>` : ""}
+      ${n !== 35 ? `<details class="panel"><summary>Gợi ý của tiết</summary>${guide ? "" : `<p>${esc(l.demo)}</p>`}<p class="info">${esc(l.support)}</p></details>` : ""}
       ${!project ? `<details class="panel"><summary>Thử sức thêm</summary><p>${esc(l.task)}</p></details>` : ""}
       ${reference}
       <div class="panel"><h2>Trong chủ đề này</h2><p class="small">${esc(c.modules[u - 1])}</p>
@@ -376,6 +412,7 @@ function lesson(g, n, c) {
       </div></aside></div>`;
 
   if (!project) quiz(g, n, c);
+  if (guide) bindTeachingPanel(guide);
   workspace(g, n, l);
   $("#prediction").value = r.prediction || "";
   $("#reflection").value = r.reflection || "";

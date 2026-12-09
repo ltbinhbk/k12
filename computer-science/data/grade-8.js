@@ -1,4 +1,54 @@
 window.courses[8] = {
+  "guides": [
+    {
+      "title": "Một lần bấm gửi có những chặng nào?",
+      "example": "Khi em đăng ký CLB, trình duyệt gửi yêu cầu tới máy chủ. Máy chủ kiểm tra, ghi kết quả rồi trả lời. Mạng chậm có thể làm lời xác nhận về sau thao tác ghi.",
+      "question": "Đang chờ phản hồi, em có thể kết luận đăng ký thất bại chưa?",
+      "answer": "Chưa, cần kiểm tra trạng thái",
+      "alternative": "Có, cứ chậm là chưa ghi",
+      "why": "Yêu cầu và phản hồi đi hai chiều. Chỉ nhìn thời gian chờ ở trình duyệt chưa biết được máy chủ đã ghi hay chưa."
+    },
+    {
+      "title": "Một nhãn rõ giúp điền đúng ô",
+      "example": "Biểu mẫu có ô chỉ ghi “Mã”. Người đăng ký phân vân giữa mã học sinh và mã CLB. Nhãn “Mã CLB” kèm ví dụ “C01” làm rõ dữ liệu cần điền.",
+      "question": "Cách nào giúp bạn dùng bàn phím vẫn biết mình đang ở ô nào?",
+      "answer": "Gắn nhãn “Mã CLB” với ô nhập và giữ dấu hiệu tiêu điểm",
+      "alternative": "Chỉ tô ô nhập màu xanh",
+      "why": "Nhãn xác định ý nghĩa của ô, còn tiêu điểm cho biết bàn phím đang tác động lên điều khiển nào."
+    },
+    {
+      "title": "Một học sinh đăng ký cùng CLB hai lần",
+      "example": "H01 có thể tham gia C01 và C02. H02 cũng có thể tham gia C01. Điều cần tránh là hai bản ghi cùng cặp học sinh và CLB.",
+      "question": "Nên kiểm tra trùng dựa trên gì?",
+      "answer": "Cặp mã học sinh và mã CLB",
+      "alternative": "Chỉ mã CLB",
+      "why": "Kiểm tra riêng mã CLB sẽ chặn cả học sinh khác. Cặp mã mới mô tả chính xác một lượt đăng ký."
+    },
+    {
+      "title": "Được xem danh sách nào?",
+      "example": "Trong tình huống của lớp, giáo viên A phụ trách C01, giáo viên B phụ trách C02. Bảng quyền ghi rõ ai được xem danh sách nào. Hãy đọc vai trò và phạm vi cùng nhau.",
+      "question": "Giáo viên A được xem danh sách nào theo bảng quyền này?",
+      "answer": "Danh sách C01",
+      "alternative": "Mọi CLB vì đều là giáo viên",
+      "why": "Vai trò nói được làm việc gì. CLB được phân công giới hạn phạm vi áp dụng quyền đó."
+    },
+    {
+      "title": "Đọc một gợi ý sửa biểu mẫu",
+      "example": "AI đề nghị báo “Đã đăng ký” ngay sau cú bấm. Nhưng máy chủ có thể từ chối một mã CLB đã ngừng dùng. Hãy viết kết quả mong đợi cho cả trường hợp chấp nhận và từ chối.",
+      "question": "Khi nào giao diện nên báo đăng ký thành công?",
+      "answer": "Sau khi máy chủ xác nhận đã ghi",
+      "alternative": "Ngay khi nút được bấm",
+      "why": "Thông báo cần phản ánh kết quả xử lý. Nếu bị từ chối, học sinh cần thấy lý do để chọn lại."
+    },
+    {
+      "title": "Theo dấu một lượt đăng ký đến khi tải lại",
+      "example": "Bạn dùng tài khoản mẫu chọn CLB, gửi và thấy lời xác nhận. Một bạn khác mở lại đúng hồ sơ sau đó. Cả hai cần nhìn thấy cùng một lượt đăng ký.",
+      "question": "Bằng chứng nào cho thấy dữ liệu đã lưu và được nạp đúng?",
+      "answer": "Tải lại đúng hồ sơ vẫn thấy CLB đã chọn",
+      "alternative": "Nút đổi màu ngay khi bấm",
+      "why": "Đổi màu xác nhận thao tác ở giao diện. Tải lại kiểm tra được đường đi dài hơn qua phần lưu và đọc dữ liệu."
+    }
+  ],
  "name": "Lớp 8",
  "title": "Ứng dụng web và quyền truy cập",
  "goal": "Hai tài khoản chỉ sửa được đăng ký của mình; thao tác gửi lặp và trường trống có phản hồi rõ.",

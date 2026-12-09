@@ -1,4 +1,54 @@
 window.courses[12] = {
+  "guides": [
+    {
+      "title": "Phân biệt điều thấy được với phỏng đoán",
+      "example": "Khi quan sát bàn mượn thiết bị, em thấy ba lượt phải hỏi lại máy chiếu đã có người mượn chưa. Đây là dấu hiệu cụ thể. “Mọi người đều muốn một ứng dụng mới” vẫn là giả thuyết.",
+      "question": "Câu hỏi tiếp theo nên là gì?",
+      "answer": "Anh/chị đang kiểm tra thiết bị còn rảnh bằng cách nào?",
+      "alternative": "Anh/chị thích nút màu nào trong ứng dụng mới?",
+      "why": "Hiểu cách kiểm tra hiện tại và chi phí của nó giúp xác định nhu cầu trước khi chọn giải pháp."
+    },
+    {
+      "title": "Một yêu cầu có thể nghiệm thu",
+      "example": "“Dễ dùng” là mong muốn nhưng hai người có thể hiểu khác nhau. Nhóm viết lại thành một ca có đầu vào, hành động và dấu hiệu quan sát được sau thao tác.",
+      "question": "Mô tả nào có thể đem thử ngay?",
+      "answer": "Với D01 đang rảnh, U01 mượn xong thì danh sách hiện D01 đang được mượn",
+      "alternative": "Người dùng sẽ cảm thấy hệ thống hiện đại",
+      "why": "Ca đầu chỉ rõ trạng thái ban đầu, người thực hiện và trạng thái cần kiểm tra sau khi mượn."
+    },
+    {
+      "title": "Bản mẫu giấy cũng kiểm tra được thiết kế",
+      "example": "Em phác ba màn hình: danh sách thiết bị, xác nhận mượn, kết quả. Nhờ một bạn mới dùng chỉ đường mượn D02. Bạn dừng ở màn thứ hai vì không còn thấy mã thiết bị.",
+      "question": "Sửa gì để giải quyết đúng điểm vướng?",
+      "answer": "Hiện mã và tên thiết bị ngay trên màn xác nhận",
+      "alternative": "Vẽ thêm ảnh trang trí ở danh sách",
+      "why": "Người dùng cần biết mình đang đồng ý mượn thứ gì. Đưa dữ kiện đó tới nơi ra quyết định rồi mời bạn thử lại."
+    },
+    {
+      "title": "Làm một chức năng xuyên suốt",
+      "example": "Thay vì làm hết các màn hình rồi mới nghĩ tới lưu dữ liệu, nhóm chọn một luồng nhỏ: mượn D01, ghi bản mượn, mở lại và thấy trạng thái mới. Luồng này có thể thử từ đầu đến cuối.",
+      "question": "Bằng chứng nào cho thấy luồng đã chạy xuyên suốt?",
+      "answer": "Tải lại vẫn đọc được bản mượn vừa ghi",
+      "alternative": "Nút “Mượn” đã có màu và biểu tượng",
+      "why": "Đọc lại sau khi ghi kiểm tra được điểm nối giữa giao diện, xử lý và lưu trữ."
+    },
+    {
+      "title": "Một bản sao có khôi phục được không?",
+      "example": "Nhóm tạo bản sao dữ liệu thử lúc 9 giờ rồi tạo thêm một lượt mượn lúc 10 giờ. Khi phục hồi bản 9 giờ vào môi trường thử, cần biết chính xác mốc mà dữ liệu quay về.",
+      "question": "Có nên mong thấy lượt 10 giờ trong riêng bản sao 9 giờ không?",
+      "answer": "Không, lượt đó xảy ra sau mốc sao lưu",
+      "alternative": "Có, vì tên tệp có chữ “mới”",
+      "why": "Nội dung bản sao phụ thuộc thời điểm chụp. Đối chiếu bản ghi trước và sau mốc giúp đánh giá phần dữ liệu cần phục hồi thêm."
+    },
+    {
+      "title": "Bàn giao sao cho người khác tự vận hành",
+      "example": "Em đưa bản thử và hướng dẫn cho người trực khác, rồi quan sát họ tự mượn và trả một thiết bị giả. Họ làm được bước mượn nhưng dừng lại khi cần xác nhận trả.",
+      "question": "Nên bổ sung gì vào bản bàn giao?",
+      "answer": "Hướng dẫn bước trả và cách kiểm tra trạng thái sau khi trả",
+      "alternative": "Chỉ thêm ảnh màn hình đăng nhập",
+      "why": "Ghi đúng chỗ người nhận đã vướng, sau đó mời họ lặp lại quy trình để kiểm tra tài liệu mới."
+    }
+  ],
  "name": "Lớp 12",
  "title": "Đồ án khoa học máy tính với người dùng",
  "goal": "Có bản chạy được, bằng chứng từ người dùng, kiểm thử, hướng dẫn bàn giao và phần bảo vệ cá nhân.",

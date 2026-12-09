@@ -1,4 +1,54 @@
 window.courses[6] = {
+  "guides": [
+    {
+      "title": "Chuỗi nhập vào và số để tính",
+      "example": "Trong Python, input() trả về chuỗi. Khi em nhập 07, chuỗi giữ cả ký tự 0 đầu tiên. int(\"07\") tạo ra số nguyên 7 để dùng trong phép tính.",
+      "question": "Biểu thức int(\"07\") + 1 cho kết quả nào?",
+      "answer": "8",
+      "alternative": "071",
+      "why": "Sau khi chuyển kiểu, dấu cộng thực hiện phép cộng số. Nối hai chuỗi sẽ là một phép toán khác."
+    },
+    {
+      "title": "Tính giá trước khi nhân số vé",
+      "example": "Một vé giảm còn nửa giá gốc 40.000 đồng. Với hai vé như vậy, em có thể tính giá một vé trước: 40.000 chia 2 được 20.000, rồi nhân số vé.",
+      "question": "Ba vé cùng mức đó có tổng bao nhiêu?",
+      "answer": "60.000 đồng",
+      "alternative": "20.000 đồng",
+      "why": "20.000 là giá của một vé. Tổng cho ba vé là 3 × 20.000."
+    },
+    {
+      "title": "Ai được tính đúng ngay tại ngưỡng?",
+      "example": "Quầy vé miễn phí cho tuổi dưới 6, nửa giá từ 6 đến hết 11, nguyên giá từ 12. Hãy đặt hai thẻ 11 và 12 cạnh nhau trên trục tuổi rồi xem nơi luật đổi nhánh.",
+      "question": "Nếu viết “tuổi <= 12 thì nửa giá” sau nhánh miễn phí, thẻ nào bị tính sai?",
+      "answer": "12",
+      "alternative": "11",
+      "why": "12 đã thuộc nhóm nguyên giá. Dấu bằng gộp nhầm đúng một giá trị ở ranh giới này."
+    },
+    {
+      "title": "Tổng phải giữ được lượt trước",
+      "example": "Em đặt tong = 0 trước khi duyệt đoàn. Hai vé lần lượt là 20.000 và 40.000 đồng. Sau lượt đầu tong là 20.000. Lượt thứ hai cộng thêm vào giá trị đang có.",
+      "question": "Nếu đặt tong = 0 ở đầu mỗi lượt, kết quả cuối sẽ là bao nhiêu?",
+      "answer": "40.000 đồng",
+      "alternative": "60.000 đồng",
+      "why": "Lượt thứ hai xóa tổng của lượt đầu. Với đoàn một người, lỗi này dễ bị che đi."
+    },
+    {
+      "title": "Chọn phép thử phân biệt hai giả thuyết",
+      "example": "Chương trình tính sai tiền. Một bạn nghi giá gốc bị sai, một bạn nghi nhánh nửa giá bị sai. Em thử riêng vé nguyên giá trước và ghi kết quả dự kiến.",
+      "question": "Nếu vé nguyên giá đúng nhưng vé nửa giá sai, nên xem đâu tiếp theo?",
+      "answer": "Điều kiện và biểu thức của nhánh nửa giá",
+      "alternative": "Đổi ngay mọi giá trong chương trình",
+      "why": "Ca nguyên giá giúp thu hẹp vùng nghi ngờ. Sau khi sửa, chạy lại cả hai ca để kiểm tra ảnh hưởng."
+    },
+    {
+      "title": "Đừng để tổng đúng che mất vé sai",
+      "example": "Trong một lần thử đoàn hai người, kết quả dự kiến từng vé là 0 và 40.000 đồng. Chương trình lại tính 20.000 và 20.000. Tổng vẫn giống nhau.",
+      "question": "Bổ sung minh chứng nào để thấy lỗi?",
+      "answer": "Ghi nhánh và giá của từng người",
+      "alternative": "Chỉ in tổng đoàn thêm lần nữa",
+      "why": "Hai sai số đã bù trừ. Bảng theo từng người cho thấy cả hai vé đều vào nhầm nhánh."
+    }
+  ],
  "name": "Lớp 6",
  "title": "Lập trình Python và kiểm thử biên",
  "goal": "Tính đúng cho đoàn nhiều người, có ca dưới ngưỡng, bằng ngưỡng và đầu vào sai.",

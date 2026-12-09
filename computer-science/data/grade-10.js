@@ -1,4 +1,54 @@
 window.courses[10] = {
+  "guides": [
+    {
+      "title": "Một lượt đặt cần những dữ kiện nào?",
+      "example": "Có hai phòng cùng tên “Tin học” nhưng ở hai tòa nhà, mang mã P01 và P02. Lượt đặt còn phải ghi ngày và khung giờ để phân biệt các buổi học.",
+      "question": "Hai lượt cùng phòng, cùng khung K1 nhưng khác ngày có trùng lịch không?",
+      "answer": "Không, ngày là một phần của lượt đặt",
+      "alternative": "Có, chỉ mã phòng và khung là đủ",
+      "why": "Một chỗ trong lịch được xác định bởi cả phòng, ngày và khung. Thay ngày là sang một chỗ khác."
+    },
+    {
+      "title": "Chi phí lập chỉ mục",
+      "example": "Tra cuối danh sách 100 phòng có thể cần 100 phép so sánh. Một từ điển theo mã thường cho phép tra nhanh hơn, nhưng trước đó phải đọc dữ liệu để tạo chỉ mục và sau đó phải cập nhật khi phòng thay đổi.",
+      "question": "Khi so tổng chi phí của hai cách, nên tính thêm việc gì?",
+      "answer": "Thời gian dựng và duy trì chỉ mục",
+      "alternative": "Chỉ số ký tự trong tên hàm",
+      "why": "Nếu chỉ tra một lần, chi phí chuẩn bị có thể lớn so với lợi ích. Tra lặp lại nhiều lần sẽ dẫn tới lựa chọn khác."
+    },
+    {
+      "title": "Vì sao ghép bảng bằng mã phòng?",
+      "example": "Bảng Phong giữ mã và tên. Bảng Dat giữ mã phòng, ngày, khung. Khi muốn hiện tên phòng trong lịch, JOIN ghép hai dòng có cùng mã phòng.",
+      "question": "Nếu chỉ ghép hai phòng theo tên “Tin học”, điều gì có thể xảy ra?",
+      "answer": "Một lượt đặt có thể bị ghép với cả hai phòng cùng tên",
+      "alternative": "Tên trùng sẽ tự động chọn đúng tòa",
+      "why": "Mã phòng là định danh riêng. So tên không phân biệt được hai bản ghi có cùng tên hiển thị."
+    },
+    {
+      "title": "Hai yêu cầu cùng thấy chỗ trống",
+      "example": "Hai học sinh cùng nhìn lịch trước khi có ai ghi. Cả hai đều thấy P01 còn trống trong cùng khung giờ. Cần có ràng buộc duy nhất tại dữ liệu và xử lý kết quả khi ghi.",
+      "question": "Nếu lượt thứ nhất đã ghi thành công, lượt thứ hai nên nhận gì?",
+      "answer": "Báo khung đã được đặt và chỉ giữ một chỗ",
+      "alternative": "Báo thành công vì trước đó màn hình còn trống",
+      "why": "Chính kết quả ghi quyết định ai giữ chỗ. Kiểm tra trên màn hình trước đó không đủ để giải quyết hai yêu cầu đồng thời."
+    },
+    {
+      "title": "Đọc thay đổi trước khi ghép",
+      "example": "Bạn sửa chức năng hủy lịch trên một nhánh Git. Mã chạy được với một phòng, nhưng người duyệt muốn biết tác động lên phòng khác trong cùng khung giờ.",
+      "question": "Ca thử nào kiểm tra được nguy cơ sửa quá rộng?",
+      "answer": "Hủy P01 rồi kiểm tra lượt đặt P02 vẫn còn",
+      "alternative": "Chỉ xem màn hình khởi động",
+      "why": "Hai lượt khác nhau chỉ bởi mã phòng giúp phát hiện thao tác hủy quên lọc theo phòng."
+    },
+    {
+      "title": "Bàn giao một lịch đã thử",
+      "example": "Nhóm trình diễn đặt một phòng, nhận thông báo rồi hủy chỗ. Người xếp lịch muốn biết sau khi hủy tình trạng thực của chỗ có thay đổi hay chưa.",
+      "question": "Bước nào cung cấp thêm bằng chứng?",
+      "answer": "Đọc lại lịch rồi đặt lại đúng chỗ vừa hủy",
+      "alternative": "Chỉ đọc thông báo “Đã hủy”",
+      "why": "Đọc lại và đặt lại kiểm tra cả dữ liệu đã lưu và khả năng tái sử dụng chỗ cho người tiếp theo."
+    }
+  ],
  "name": "Lớp 10",
  "title": "Cấu trúc dữ liệu và hệ thống đặt phòng",
  "goal": "Không có đặt trùng khi hai yêu cầu cạnh tranh; truy vấn trả đúng và thiết kế được giải thích bằng số liệu.",

@@ -1,4 +1,54 @@
 window.courses[1] = {
+  "guides": [
+    {
+      "title": "Từ cú chạm đến tiếng chuông",
+      "example": "Em bấm biểu tượng chuông trên màn hình, loa phát “ting”. Cú bấm đưa yêu cầu vào máy. Âm thanh là điều máy gửi trở lại cho em.",
+      "question": "Trong ví dụ này, đâu là đầu ra?",
+      "answer": "Tiếng “ting” từ loa",
+      "alternative": "Ngón tay chạm màn hình",
+      "why": "Đầu ra là thứ em nghe hoặc nhìn thấy do máy tạo ra sau khi nhận yêu cầu."
+    },
+    {
+      "title": "Điều gì đánh thức nhân vật?",
+      "example": "Mèo có kịch bản “khi chạm mèo, nói meo”. Chữ “khi” cho biết việc gì phải xảy ra để mèo bắt đầu. Em có thể đóng vai mèo và chờ đúng tín hiệu.",
+      "question": "Nếu chỉ chạm vào nền sân khấu, mèo sẽ làm gì theo kịch bản này?",
+      "answer": "Tiếp tục chờ",
+      "alternative": "Nói meo ngay",
+      "why": "Sự kiện được gắn với mèo. Chạm vào nền chưa phải tín hiệu mà mèo đang chờ."
+    },
+    {
+      "title": "Lời chào ở khung tranh nào?",
+      "example": "Thỏ đứng ở cửa, bước tới bàn rồi nói “Chào bạn!”. Em vẽ một khung trước khi thỏ đi và một khung khi thỏ nói. Đổi hai lệnh cũng đổi nơi vang lên lời chào.",
+      "question": "Muốn thỏ chào ngay ở cửa, em đặt lệnh nào trước?",
+      "answer": "Nói lời chào",
+      "alternative": "Bước tới bàn",
+      "why": "Khi lệnh nói chạy đầu tiên, thỏ vẫn còn đứng ở cửa."
+    },
+    {
+      "title": "Hai bạn nói nối lượt",
+      "example": "Mèo bắt đầu nói lúc em giơ cờ và nói trong hai nhịp. Thỏ cũng nhìn thấy cờ. Nếu thỏ nói ngay thì người xem nghe hai câu cùng lúc.",
+      "question": "Thỏ cần làm gì trước câu đáp?",
+      "answer": "Chờ hai nhịp",
+      "alternative": "Nói nhanh hơn",
+      "why": "Khi thỏ chờ đủ hai nhịp, mèo đã kết thúc câu. Khán giả có thể nghe riêng từng vai."
+    },
+    {
+      "title": "Ai tạo tiếng mưa?",
+      "example": "Lan gõ nhẹ lên hộp để làm tiếng mưa rồi tự vẽ một đám mây. Khi dùng cả hai trong truyện, em ghi tên người làm và cách tạo từng phần.",
+      "question": "Dòng nào mô tả đúng âm thanh của truyện?",
+      "answer": "Lan gõ hộp và thu âm",
+      "alternative": "Ghi âm một cơn mưa thật",
+      "why": "Nhiều nguồn có thể tạo tiếng gần giống nhau. Ghi đúng nguồn giúp người xem hiểu nó đến từ đâu."
+    },
+    {
+      "title": "Cho khán giả biết cần chạm gì",
+      "example": "Trong bản truyện thử, mèo mời bạn xem chạm vào thỏ. Bạn chạm thỏ và nghe thỏ đáp. Em nhờ một bạn chưa xem truyện thử từ đầu.",
+      "question": "Dấu hiệu nào cho thấy lời mời dễ hiểu?",
+      "answer": "Bạn tự chạm đúng thỏ sau lời mời",
+      "alternative": "Người làm truyện chỉ vào thỏ hộ bạn",
+      "why": "Bạn tự làm được cho thấy chính lời mời và hình trên sân khấu đã giúp bạn tìm ra thao tác."
+    }
+  ],
  "name": "Lớp 1",
  "title": "Kể chuyện tương tác",
  "goal": "Truyện có hai sự kiện, ba hành động và em dự đoán đúng phản hồi.",

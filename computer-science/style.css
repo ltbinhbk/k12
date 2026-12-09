@@ -615,6 +615,31 @@ footer .wrap {
 .lesson-body .lesson-start {
   border-top: 4px solid #82a37d;
 }
+.teaching-panel details {
+  border-top: 1px solid var(--edge);
+  margin-top: 14px;
+  padding-top: 8px;
+}
+.example-check {
+  min-width: 0;
+  padding: 0;
+  margin: 14px 0 0;
+  border: 0;
+}
+.example-check legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-weight: 650;
+}
+.example-feedback:not(:empty) {
+  background: #edf3e9;
+  border-left: 3px solid #56735b;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+}
+.example-feedback:empty {
+  margin: 0;
+}
 .prediction-heading {
   display: flex;
   align-items: center;

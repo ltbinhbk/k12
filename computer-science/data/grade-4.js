@@ -1,4 +1,54 @@
 window.courses[4] = {
+  "guides": [
+    {
+      "title": "Một ô nhớ mang tên điểm",
+      "example": "Hãy tưởng tượng biến điểm là tấm bảng chỉ giữ một số. Bảng đang ghi 2. Khi trả lời đúng, em đọc số cũ, cộng 1 rồi ghi 3 đè lên số cũ.",
+      "question": "Nếu lượt tiếp theo cũng đúng và cộng 1, bảng ghi gì?",
+      "answer": "4",
+      "alternative": "1",
+      "why": "Phép cộng bắt đầu từ 3 đang được lưu. Chỉ ghi 1 sẽ xóa mất điểm của các lượt trước."
+    },
+    {
+      "title": "Qua màn khi điểm vừa đủ",
+      "example": "Giả sử trò chơi chuyển màn khi điểm đạt ít nhất 3. Em viết ba thẻ điểm 2, 3, 4 rồi thử thẻ sát ngưỡng để kiểm tra luật.",
+      "question": "Thẻ nào giúp phát hiện nhầm lẫn giữa “hơn 3” và “ít nhất 3”?",
+      "answer": "Thẻ 3",
+      "alternative": "Thẻ 4",
+      "why": "Với điểm 3, hai luật cho kết quả khác nhau. Với điểm 4, cả hai đều cho qua."
+    },
+    {
+      "title": "Bảng điểm cần biết những gì?",
+      "example": "Hai bạn cùng có thể đặt tên nhân vật là Mèo. Lớp phát bí danh M01 và M02 để phân biệt các lượt chơi. Bảng chỉ cần bí danh, mã ván và điểm.",
+      "question": "Để tìm lại điểm của ván chơi, em nên lưu gì?",
+      "answer": "Bí danh và mã ván",
+      "alternative": "Địa chỉ nhà của bạn chơi",
+      "why": "Bí danh và mã ván đã đủ để tìm bản ghi. Địa chỉ nhà không giúp tính hay tra điểm."
+    },
+    {
+      "title": "Máy có đang nhìn nền ảnh không?",
+      "example": "Bộ mẫu chỉ có bút trên nền đỏ và cốc trên nền xanh. Khi đoán đúng một chiếc cốc nền xanh, máy có thể dựa vào màu nền hoặc hình cốc.",
+      "question": "Ảnh nào giúp phân biệt hai khả năng đó?",
+      "answer": "Cùng chiếc cốc trên nền đỏ",
+      "alternative": "Thêm một ảnh cốc trên nền xanh",
+      "why": "Giữ nguyên đồ vật và đổi riêng nền giúp em xem dự đoán có bị màu nền chi phối hay không."
+    },
+    {
+      "title": "Đếm riêng từng nhóm ảnh",
+      "example": "Bộ thử có 8 ảnh bút và 2 ảnh cốc. Một máy luôn đoán “bút” sẽ đúng 8 lần. Chỉ nhìn số đúng chung dễ bỏ sót nhóm khó.",
+      "question": "Máy đã nhận đúng bao nhiêu trong hai ảnh cốc?",
+      "answer": "0 trong 2",
+      "alternative": "2 trong 2",
+      "why": "Máy luôn trả lời bút, nên cả hai ảnh cốc đều sai. Đếm theo nhóm cho biết ai hoặc vật gì đang bị bỏ sót."
+    },
+    {
+      "title": "Chơi lại để thử điểm đầu ván",
+      "example": "Bạn M01 kết thúc ván một với 3 điểm. Khi bạn bấm “chơi lại”, hãy quan sát điểm ngay trước câu hỏi mới, rồi mới trả lời câu đầu.",
+      "question": "Điều gì cho thấy điểm được đặt lại đúng lúc?",
+      "answer": "Đầu ván là 0, trả lời đúng một câu mới thành 1",
+      "alternative": "Đầu ván đã có 3, trả lời đúng thành 4",
+      "why": "Tách hai lần quan sát giúp em biết lỗi nằm lúc mở ván hay lúc cộng điểm."
+    }
+  ],
  "name": "Lớp 4",
  "title": "Biến và học từ ví dụ",
  "goal": "Điểm đúng sau hai ván; học sinh giải thích hai lỗi dự đoán trên ảnh mới.",

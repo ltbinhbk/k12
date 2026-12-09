@@ -1,4 +1,54 @@
 window.courses[5] = {
+  "guides": [
+    {
+      "title": "Một phép đo cần cả đơn vị",
+      "example": "An ghi “8 giờ, 26 °C”. Bình chỉ ghi “26”. Con số của Bình có thể là nhiệt độ, số học sinh hoặc một phép đếm khác.",
+      "question": "Để so nhiệt độ hai buổi, cần lưu thêm gì cạnh số đo?",
+      "answer": "Thời điểm và đơn vị",
+      "alternative": "Chỉ màu của nhiệt kế",
+      "why": "Thời điểm cho biết đang so hai lúc nào. Đơn vị cho biết các số có cùng ý nghĩa hay không."
+    },
+    {
+      "title": "Khi gói tin đến sai thứ tự",
+      "example": "Trạm gửi ba mảnh dữ liệu đánh số 1, 2, 3. Bảng nhận được theo thứ tự 3, 1, 2. Số trên mảnh giúp sắp lại trước khi đọc.",
+      "question": "Nếu bảng mới nhận 3 và 1, nên làm gì với mảnh số 2?",
+      "answer": "Đánh dấu còn thiếu và chờ hoặc xin gửi lại",
+      "alternative": "Điền số đo bằng 0",
+      "why": "Số thứ tự cho biết mảnh nào chưa tới. Nó không cho biết giá trị đo chứa trong mảnh đó."
+    },
+    {
+      "title": "Một thủ tục, nhiều lần đo",
+      "example": "Thủ tục ghi_nhiet_do(t) nhận một giá trị t và thêm giá trị đó vào bảng có đơn vị °C. Lần đầu gọi với 25, lần sau gọi với 27.",
+      "question": "Lần gọi thứ hai phải ghi giá trị nào?",
+      "answer": "27",
+      "alternative": "25",
+      "why": "t nhận giá trị mới ở mỗi lần gọi. Nếu dòng nào cũng ghi 25, hãy kiểm tra có viết cố định số 25 trong thủ tục không."
+    },
+    {
+      "title": "Khoảng trống trên biểu đồ",
+      "example": "Trạm đo được 25 °C lúc 8 giờ và 29 °C lúc 12 giờ. Lúc 10 giờ trạm mất kết nối. Nếu vẽ điểm 0 °C ở giữa, đường biểu diễn sẽ có một lần tụt nhiệt không hề được đo.",
+      "question": "Ở 10 giờ nên thể hiện điều gì?",
+      "answer": "Một khoảng trống có ghi “thiếu số đo”",
+      "alternative": "Một điểm ở 0 °C",
+      "why": "Số 0 là một giá trị đo có nghĩa. Khoảng trống cho người đọc biết ta chưa có bằng chứng cho thời điểm này."
+    },
+    {
+      "title": "Một dòng đủ để bác chữ “luôn”",
+      "example": "AI nói “mọi giờ hôm nay đều nóng hơn hôm qua”. Lúc 8 giờ, hôm nay 26 °C và hôm qua 25 °C. Lúc 10 giờ, hôm nay 28 °C và hôm qua 29 °C.",
+      "question": "Cặp số nào bác được nhận xét của AI?",
+      "answer": "Cặp 10 giờ",
+      "alternative": "Cặp 8 giờ",
+      "why": "28 nhỏ hơn 29. Chỉ một thời điểm đi ngược lại cũng đủ bác bỏ chữ “mọi”, dù lúc 8 giờ nhận xét đúng."
+    },
+    {
+      "title": "Theo dấu một số đo",
+      "example": "Cảm biến ghi 27 °C lúc 9 giờ và bảng nhận đúng 27. Trên biểu đồ, con số 27 lại nằm dưới nhãn 10 giờ. Em lần từ cảm biến tới bảng rồi đến hình vẽ.",
+      "question": "Nên kiểm tra bước nào trước?",
+      "answer": "Bước ghép cột giờ với điểm trên biểu đồ",
+      "alternative": "Thay ngay cảm biến",
+      "why": "Bảng đã ghi đúng cả giờ lẫn số đo. Chỗ lệch đầu tiên xuất hiện ở bước tạo biểu đồ."
+    }
+  ],
  "name": "Lớp 5",
  "title": "Dữ liệu môi trường và mạng",
  "goal": "Bảng có đơn vị, xử lý giá trị thiếu, gọi lại một thủ tục và dẫn đúng số liệu cho kết luận.",

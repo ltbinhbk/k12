@@ -1,4 +1,54 @@
 window.courses[2] = {
+  "guides": [
+    {
+      "title": "Một vòng có mấy nhịp?",
+      "example": "Vỗ tay rồi chạm vai là một vòng gồm hai động tác. Em dùng một hạt đếm cho mỗi vòng, đặt hạt xuống sau khi đã chạm vai.",
+      "question": "Nếu đặt xuống ba hạt thì em đã làm bao nhiêu động tác?",
+      "answer": "Sáu động tác",
+      "alternative": "Ba động tác",
+      "why": "Mỗi hạt ứng với cả hai động tác. Ba vòng có 2 + 2 + 2 động tác."
+    },
+    {
+      "title": "Vì sao nhân vật trông như đang bước?",
+      "example": "Em vẽ hai tư thế của chim: chân trái bước ra, rồi chân phải bước ra. Chim đổi qua lại giữa hai hình. Khoảng chờ quyết định em nhìn mỗi tư thế bao lâu.",
+      "question": "Giữ nguyên hai hình nhưng tăng thời gian chờ thì chim trông thế nào?",
+      "answer": "Bước chậm hơn",
+      "alternative": "Có thêm chân",
+      "why": "Số hình vẫn là hai. Mỗi hình ở lại trên màn hình lâu hơn nên nhịp bước chậm đi."
+    },
+    {
+      "title": "Đặt tên cho một đoạn múa",
+      "example": "Em đặt tên “mở màn” cho vẫy tay rồi cúi đầu. Khi ghép một bài múa, chỉ cần nói tên đoạn là bạn biết phải diễn hai động tác theo thứ tự.",
+      "question": "Muốn kiểm tra bạn hiểu “mở màn”, em nhờ bạn làm gì?",
+      "answer": "Diễn riêng vẫy tay rồi cúi đầu",
+      "alternative": "Đọc thật to tên đoạn",
+      "why": "Diễn riêng cho thấy cả hai hiểu cùng một chuỗi trước khi ghép nó với phần còn lại."
+    },
+    {
+      "title": "Khoanh đúng chỗ lặp",
+      "example": "Điệu múa cần gõ, vỗ, gõ, vỗ rồi chào một lần. Một bạn để cả lệnh chào trong khung “lặp hai lần”. Em thử diễn thật chậm từng vòng.",
+      "question": "Nên chuyển lệnh nào ra sau khung lặp?",
+      "answer": "Chào",
+      "alternative": "Vỗ",
+      "why": "Gõ và vỗ xuất hiện trong cả hai vòng. Lời chào chỉ xuất hiện sau khi hai vòng đã xong."
+    },
+    {
+      "title": "Làm theo luật và đoán nhịp",
+      "example": "Bạn cho em xem “vỗ, gõ, vỗ, gõ” rồi giấu thẻ tiếp theo. Em đoán thẻ vỗ vì thấy mẫu quen. Nhưng bạn vẫn có thể đưa ra một thẻ hoàn toàn mới.",
+      "question": "Nếu thẻ tiếp theo là “nhảy”, em vừa tìm ra điều gì?",
+      "answer": "Mẫu cũ không đủ để chắc chắn về thẻ mới",
+      "alternative": "Bạn phải giấu một thẻ vỗ khác",
+      "why": "Đoán dựa vào những gì đã thấy. Khi chưa có luật bắt buộc, nhịp tiếp theo có thể đổi."
+    },
+    {
+      "title": "Đếm xem khán giả có theo được không",
+      "example": "Em mở đầu bằng một cái vẫy tay, lặp cặp gõ–vỗ hai lần, cuối cùng giậm chân. Hãy cho bạn đặt một hạt sau mỗi lần vỗ.",
+      "question": "Khi em giậm chân, bạn nên có mấy hạt?",
+      "answer": "Hai hạt",
+      "alternative": "Bốn hạt",
+      "why": "Mỗi vòng có đúng một lần vỗ. Hai vòng có hai hạt, dù trong thân lặp có bốn động tác tất cả."
+    }
+  ],
  "name": "Lớp 2",
  "title": "Vòng lặp và gỡ lỗi",
  "goal": "Dùng đúng vòng lặp, chia ba đoạn và sửa lỗi thừa nhịp.",

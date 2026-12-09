@@ -1,4 +1,54 @@
 window.courses[7] = {
+  "guides": [
+    {
+      "title": "Hàm tra cứu nên trả về gì?",
+      "example": "Trong sổ mẫu, hàm tim_sach(ma) nhận mã và trả về bản ghi để nơi gọi quyết định cách hiển thị. Nếu không thấy mã, hàm trả về None. Như vậy cùng một hàm dùng được cho màn hình tra cứu và phiếu mượn.",
+      "question": "Khi tìm mã lạ, vì sao nên trả về None thay vì bản ghi đầu tiên?",
+      "answer": "Nơi gọi có thể báo không tìm thấy mà không chọn nhầm sách",
+      "alternative": "Để biến mã lạ thành mã của sách đầu",
+      "why": "None biểu diễn việc không có kết quả. Một bản ghi thật sẽ làm phần tiếp theo tưởng rằng đã tìm đúng."
+    },
+    {
+      "title": "Hai cuốn sách cùng tên",
+      "example": "S01 và S03 đều có tên Gió. Một cuốn đã được mượn, cuốn còn lại vẫn trên kệ. Tên sách giúp người đọc tìm kiếm, còn mã dùng để chỉ đúng từng cuốn.",
+      "question": "Khi ghi lượt trả, thông tin nào giúp chọn đúng bản ghi?",
+      "answer": "Mã cuốn sách",
+      "alternative": "Tên Gió",
+      "why": "Hai cuốn có thể cùng tên nhưng mỗi cuốn có mã riêng. Chọn theo tên sẽ dễ cập nhật nhầm."
+    },
+    {
+      "title": "Ô trống cũng là một trường",
+      "example": "Dòng CSV S08,Nắng, gồm mã, tên và người mượn. Dấu phẩy cuối giữ chỗ cho trường người mượn đang trống. Dòng S08,Nắng chỉ có hai trường.",
+      "question": "Dòng nào đúng cấu trúc ba cột khi chưa có người mượn?",
+      "answer": "S08,Nắng,",
+      "alternative": "S08,Nắng",
+      "why": "Giữ trường trống giúp phân biệt sách còn rảnh với một dòng bị thiếu cột khi nhập tệp."
+    },
+    {
+      "title": "Khi nào tìm tuần tự dừng lại?",
+      "example": "Sổ được xếp theo thứ tự S05, S02, S09. Hàm tìm so sánh từ trên xuống và dừng khi gặp đúng mã. Với S02, em đọc hai dòng.",
+      "question": "Nếu mã cần tìm là S07, em cần xem bao nhiêu dòng để biết mã vắng mặt?",
+      "answer": "Ba dòng",
+      "alternative": "Hai dòng",
+      "why": "Không có thứ tự sắp xếp nào ở đây cho phép loại dòng cuối. Chỉ sau khi xem hết mới kết luận được."
+    },
+    {
+      "title": "Thử lại thao tác trả hai lần",
+      "example": "Sách đang được B03 mượn. Lần trả đầu chuyển người mượn thành trống. Nếu vô tình bấm trả lần nữa, chương trình cần nhận ra sách đã ở trên kệ.",
+      "question": "Kết quả mong đợi ở lần trả thứ hai là gì?",
+      "answer": "Báo sách đã rảnh và giữ nguyên dữ liệu",
+      "alternative": "Ghi thêm một lượt trả thành công",
+      "why": "Một lượt mượn chỉ có một lần trả tương ứng. Ca thử này giúp phát hiện lỗi đếm hoặc ghi trùng."
+    },
+    {
+      "title": "Dữ liệu có sống qua lần mở lại?",
+      "example": "Khi em bấm mượn, màn hình lập tức hiện tên người mượn. Điều đó mới cho thấy bản đang mở đã thay đổi. Em đóng sổ rồi mở lại để kiểm tra phần lưu.",
+      "question": "Nếu người mượn biến mất sau khi mở lại, nên kiểm tra gì trước?",
+      "answer": "Bước ghi tệp và bước đọc lại đúng tệp",
+      "alternative": "Cỡ chữ của tiêu đề",
+      "why": "Hai màn hình có thể hiển thị khác nhau khi lần sau đọc dữ liệu cũ hoặc chưa ghi thành công."
+    }
+  ],
  "name": "Lớp 7",
  "title": "Tệp dữ liệu và sổ mượn sách",
  "goal": "Truy xuất bằng mã, dữ liệu còn sau khi mở lại, từ chối lượt mượn hoặc trả không hợp lệ.",

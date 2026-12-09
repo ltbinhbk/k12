@@ -1,4 +1,54 @@
 window.courses[11] = {
+  "guides": [
+    {
+      "title": "Hợp đồng giữa nơi hỏi và nơi trả lời",
+      "example": "Giao diện gửi văn bản câu hỏi. Dịch vụ trả lời theo cấu trúc đã thống nhất, gồm trạng thái, nội dung và nguồn nếu có. Nhờ vậy giao diện biết khi nào có thể hiển thị một kết luận.",
+      "question": "Khi dịch vụ hết thời gian chờ, nên hiển thị gì?",
+      "answer": "Trạng thái tạm thời chưa nhận được phản hồi",
+      "alternative": "Một câu trả lời rỗng nhưng gắn nhãn đã xác minh",
+      "why": "Lỗi kết nối không cho biết nội quy có câu trả lời hay không. Hai tình huống cần được thể hiện khác nhau."
+    },
+    {
+      "title": "Tìm đúng điều trong đúng phiên bản",
+      "example": "Nội quy giả có hai Điều 2: bản cũ quy định 7 ngày, bản hiện hành quy định 10 ngày. Từ khóa “mượn” khớp cả hai. Cần xét phiên bản trước khi chọn đoạn cho câu hỏi “hiện nay”.",
+      "question": "Khi lưu kết quả tìm kiếm, cần giữ mã nào?",
+      "answer": "Mã phiên bản kèm mã điều",
+      "alternative": "Chỉ số điều 2",
+      "why": "Cặp mã chỉ đến một đoạn cụ thể và cho phép người đọc mở đúng văn bản đã dùng."
+    },
+    {
+      "title": "Trích dẫn thật có nâng đỡ kết luận không?",
+      "example": "Điều 3 ghi địa điểm trả sách. Trợ lý nói “thư viện mở cửa chủ nhật” rồi dẫn Điều 3. Điều dẫn có tồn tại nhưng câu chữ không hề nêu giờ mở cửa.",
+      "question": "Trợ lý nên trả lời thế nào khi kho chỉ có thông tin đó?",
+      "answer": "Nêu rằng tài liệu hiện có chưa cho biết giờ mở cửa",
+      "alternative": "Giữ kết luận vì mã điều là có thật",
+      "why": "Kiểm tra nguồn gồm cả xác nhận đoạn tồn tại và tìm lời trong đoạn hỗ trợ đúng kết luận."
+    },
+    {
+      "title": "Tách điểm nội dung và điểm nguồn",
+      "example": "Trợ lý trả lời đúng thời hạn mượn nhưng dẫn điều khoản về nơi trả. Nếu chỉ đối chiếu con số, bài đánh giá sẽ bỏ qua lỗi khiến người đọc không thể xác minh.",
+      "question": "Nên chấm ca này thế nào?",
+      "answer": "Nội dung đúng, nguồn sai",
+      "alternative": "Đúng hoàn toàn vì con số khớp",
+      "why": "Hai tiêu chí đo hai khả năng khác nhau. Tách chúng giúp biết cần sửa bước truy xuất hay bước tạo câu trả lời."
+    },
+    {
+      "title": "Đo chi phí theo lượt hỏi",
+      "example": "Trong một lần thử giả định, 20 lượt hỏi có tổng chi phí 4.000 đồng. Trung bình là 200 đồng mỗi lượt. Khi ước lượng cần nói rõ giả định về độ dài câu hỏi và cấu hình.",
+      "question": "Nếu mức trung bình giữ nguyên, 100 lượt ước tính bao nhiêu?",
+      "answer": "20.000 đồng",
+      "alternative": "4.000 đồng",
+      "why": "Lấy 4.000 chia 20 rồi nhân 100. Khi độ dài câu hoặc cấu hình đổi, cần đo lại trước khi dùng dự toán."
+    },
+    {
+      "title": "Bộ kiểm cần cả câu thiếu căn cứ",
+      "example": "Nhóm làm trợ lý nội quy với hai loại câu: câu có điều khoản trả lời và câu không được tài liệu đề cập. Em giữ một câu mới của mỗi loại đến lúc nghiệm thu.",
+      "question": "Vì sao cần cả hai loại?",
+      "answer": "Để kiểm tra cả trả lời có nguồn lẫn biết dừng khi thiếu nguồn",
+      "alternative": "Để buộc trợ lý luôn trả lời thật dài",
+      "why": "Một hệ thống trả lời mọi câu có thể đạt ở nhóm quen thuộc nhưng đưa ra kết luận vô căn cứ ở nhóm còn lại."
+    }
+  ],
  "name": "Lớp 11",
  "title": "Trợ lý tra cứu có bằng chứng",
  "goal": "Truy được phiên bản và đoạn nguồn, công bố kết quả riêng cho câu có đáp án và câu thiếu căn cứ.",

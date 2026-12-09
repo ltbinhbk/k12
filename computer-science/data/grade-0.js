@@ -1,4 +1,54 @@
 window.courses[0] = {
+  "guides": [
+    {
+      "title": "Đi tất rồi mới đi giày",
+      "example": "Bé có hai thẻ: đi tất và đi giày. Bé chạm từng thẻ từ trái sang phải rồi diễn theo. Nếu đôi giày đã ở trên chân, bé khó kéo tất vào trong.",
+      "question": "Muốn chiếc tất nằm trong giày, bé làm gì trước?",
+      "answer": "Đi tất",
+      "alternative": "Đi giày",
+      "why": "Bé thử xỏ tất vào chân trần, rồi mới xỏ chân vào giày. Hai việc giống nhau nhưng đổi thứ tự sẽ cho kết quả khác."
+    },
+    {
+      "title": "Xoay có làm đổi ô không?",
+      "example": "Đặt gấu lên một ô, mũi nhìn về phía cửa. Bé xoay gấu nhìn sang cửa sổ, giữ hai chân gấu trên ô cũ. Bây giờ mới cho gấu tiến một bước.",
+      "question": "Ngay sau khi xoay, chân gấu ở đâu?",
+      "answer": "Ở ô cũ",
+      "alternative": "Ở ô bên cạnh",
+      "why": "Xoay chỉ đổi phía gấu nhìn. Đến lệnh tiến, chân gấu mới rời ô."
+    },
+    {
+      "title": "Ngón tay đi theo mũi tên",
+      "example": "Chấm một dấu tròn vào ô giữa của bảng. Đặt ngón tay lên dấu tròn. Trên bản đồ này, mỗi mũi tên dẫn ngón tay sang đúng một ô theo hướng đầu nhọn.",
+      "question": "Hai thẻ → rồi ← đưa ngón tay về đâu?",
+      "answer": "Về ô có dấu tròn",
+      "alternative": "Sang ô bên phải dấu tròn",
+      "why": "Thẻ đầu đưa tay sang phải một ô. Thẻ sau đưa tay sang trái một ô, vừa khéo trở về chỗ bắt đầu."
+    },
+    {
+      "title": "Dừng ở bước đầu tiên bị lệch",
+      "example": "Bé vạch đường đi lên rồi sang phải. Bạn gấu lại đi lên rồi sang trái. Bé đặt hai ngón tay cạnh nhau ở điểm đầu và di từng ngón theo một đường.",
+      "question": "Hai ngón tay bắt đầu tách nhau ở bước nào?",
+      "answer": "Bước thứ hai",
+      "alternative": "Bước thứ nhất",
+      "why": "Bước đầu cả hai cùng đi lên. Bước sau mới có một ngón sang phải và một ngón sang trái."
+    },
+    {
+      "title": "Khi máy đoán nhầm",
+      "example": "Nhìn hình quả cam tròn, máy đồ chơi nói “quả bóng”. Bé nhìn thấy cả chiếc lá nhỏ trên quả cam. Một dấu hiệu giống nhau có thể làm máy đoán nhầm.",
+      "question": "Muốn biết đó là gì, bé làm gì tiếp?",
+      "answer": "Nhìn thêm chiếc lá và hỏi cô",
+      "alternative": "Gọi là bóng vì máy đã nói vậy",
+      "why": "Bé có thể tìm thêm dấu hiệu và nhờ người lớn cùng xem khi chưa chắc."
+    },
+    {
+      "title": "Bạn có tìm được chỗ bắt đầu?",
+      "example": "Bé tô một ô có ngôi sao làm đích, rồi đưa bản đồ cho thỏ. Thỏ thấy sao nhưng chưa biết đứng ở đâu để đi bước đầu tiên.",
+      "question": "Bé nên thêm dấu gì để thỏ dùng được bản đồ?",
+      "answer": "Dấu chân ở chỗ bắt đầu",
+      "alternative": "Thêm một ngôi sao ở đích",
+      "why": "Dấu chân bảo thỏ đặt quân ở đâu. Từ đó thỏ mới thử được từng thẻ đường đi."
+    }
+  ],
  "name": "Mẫu giáo",
  "title": "Chỉ dẫn và đường đi",
  "goal": "Trẻ xếp được ba lệnh, dự đoán điểm đến và sửa một thẻ sai.",

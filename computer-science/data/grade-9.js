@@ -1,4 +1,54 @@
 window.courses[9] = {
+  "guides": [
+    {
+      "title": "Hai người gắn nhãn một góp ý",
+      "example": "Theo quy ước của lớp, đèn hỏng thuộc cơ sở vật chất (CS), thiếu sách bài tập thuộc học tập (HT). Hai bạn gắn nhãn độc lập cho bốn câu, rồi mới mở kết quả của nhau.",
+      "question": "Nếu hai bạn cùng nhãn ở ba trong bốn câu, mức nhất trí là bao nhiêu?",
+      "answer": "75%",
+      "alternative": "100%",
+      "why": "Mức nhất trí là 3 chia 4. Hai người đồng ý cũng chưa chứng minh nhãn đúng, vẫn cần đối chiếu quy ước."
+    },
+    {
+      "title": "Một câu xuất hiện ở cả hai tập",
+      "example": "Câu “đèn hành lang bị hỏng” xuất hiện hai lần. Nếu một bản dùng để học và bản kia để kiểm tra, máy có thể gặp lại chính ví dụ đã thấy.",
+      "question": "Nên xử lý các bản trùng như thế nào trước khi đo?",
+      "answer": "Loại bản lặp hoặc giữ cả nhóm ở cùng một tập",
+      "alternative": "Cố ý chia một bản sang mỗi tập",
+      "why": "Bài kiểm tra cần phản ánh khả năng xử lý góp ý mới. Một câu lặp lại có thể làm kết quả có vẻ tốt hơn thực tế."
+    },
+    {
+      "title": "Đường cơ sở là một mốc so sánh",
+      "example": "Một luật đơn giản xếp câu có chữ “đèn” vào nhóm cơ sở vật chất. Trước khi thử mô hình mới, em cố định luật và ghi dự đoán cho cùng các câu kiểm tra.",
+      "question": "Vì sao dùng cùng bộ câu cho cả hai cách?",
+      "answer": "Để chênh lệch không đến từ việc một bên gặp đề dễ hơn",
+      "alternative": "Để hai cách bắt buộc cho cùng nhãn",
+      "why": "Giữ bộ câu và đáp án cố định giúp so sự khác nhau giữa hai phương pháp."
+    },
+    {
+      "title": "Số đúng chung có thể che nhóm hiếm",
+      "example": "Trong 20 góp ý có 18 câu về học tập và 2 câu về sinh hoạt. Mô hình luôn đoán học tập, nên nhìn chung đúng 18/20.",
+      "question": "Trong nhóm sinh hoạt, mô hình nhận ra được bao nhiêu câu?",
+      "answer": "0 trên 2",
+      "alternative": "18 trên 20",
+      "why": "Mẫu số của nhóm sinh hoạt là hai câu có nhãn thật đó. Cả hai đều bị đẩy sang nhóm học tập."
+    },
+    {
+      "title": "Khi nào cần người đọc lại?",
+      "example": "Một câu viết “Không thiếu sách, chỉ thiếu ánh sáng ở góc đọc”. Một luật bắt từ “sách” chuyển câu tới nhóm học liệu. Hãy đọc cả phần phủ định và điều người viết thực sự yêu cầu.",
+      "question": "Nếu mô hình chưa xử lý tốt kiểu câu này, cách dùng nào hợp lý?",
+      "answer": "Chuyển câu chưa chắc cho người đọc xác nhận",
+      "alternative": "Coi từ đầu tiên khớp là quyết định cuối",
+      "why": "Chuyển người đọc giúp tránh gửi sai bộ phận. Cần đo thêm số câu phải đọc và thời gian xử lý."
+    },
+    {
+      "title": "So hai cách phân luồng góp ý",
+      "example": "Trên cùng mười câu, hai phương pháp đều đúng tám. Một cách bỏ sót cả hai phản ánh cơ sở vật chất, cách kia nhầm hai câu ở hai nhóm khác nhau.",
+      "question": "Nên đưa thêm gì vào báo cáo thử nghiệm?",
+      "answer": "Bảng nhầm theo từng nhãn và tác động của lỗi",
+      "alternative": "Chỉ số 80% in lớn hơn",
+      "why": "Cùng tỷ lệ đúng có thể dẫn đến hậu quả khác nhau. Người dùng cần biết loại phản ánh nào phải kiểm tra lại."
+    }
+  ],
  "name": "Lớp 9",
  "title": "Thuật toán và đánh giá mô hình",
  "goal": "So được thuật toán từ khóa và mô hình trên cùng tập giữ riêng; giải thích kết quả theo từng nhãn.",
