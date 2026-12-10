@@ -1,4 +1,114 @@
 window.courses[6] = {
+  "practicePairs": {
+    "1": [
+      ["Khối “hiện chữ Vé sáng” tương ứng lệnh Python nào?","print(\"Vé sáng\")","input()","int(0)","print đưa dữ liệu ra màn hình; input đọc một dòng vào chương trình."],
+      ["Muốn nhận một dòng chữ người dùng gõ vào thay cho khối hỏi, dùng gì?","input()","print(\"Vé sáng\")","int(0)","print đưa dữ liệu ra màn hình; input đọc một dòng vào chương trình."]
+    ],
+    "2": [
+      ["print(\"A\", 4) in ra gì?","A 4","A4","4A","print ngăn hai đối số bằng khoảng trắng mặc định, còn phép cộng hai chuỗi ghép sát chúng."],
+      ["print(\"A\" + \"4\") in ra gì?","A4","A 4","4A","print ngăn hai đối số bằng khoảng trắng mặc định, còn phép cộng hai chuỗi ghép sát chúng."]
+    ],
+    "3": [
+      ["Gõ 015 cho input(). Giá trị nhận được trước khi đổi kiểu là gì?","Chuỗi \"015\"","Số nguyên 15","Số nguyên 150","input giữ ký tự, int chuyển chuỗi số sang giá trị nguyên."],
+      ["Trong Python, int(\"015\") trả về giá trị nào?","Số nguyên 15","Chuỗi \"015\"","Số nguyên 150","input giữ ký tự, int chuyển chuỗi số sang giá trị nguyên."]
+    ],
+    "4": [
+      ["int(\"004\") + 1 cho bao nhiêu?","5","6","42","Đổi chuỗi thành số trước, sau đó thực hiện phép toán."],
+      ["int(\"008\") - 2 cho bao nhiêu?","6","5","42","Đổi chuỗi thành số trước, sau đó thực hiện phép toán."]
+    ],
+    "5": [
+      ["age là chuỗi \"9\", cần so với số nguyên 12. Nên đổi biến nào?","Đổi age sang số nguyên","Đổi ngưỡng sang số nguyên","So hai chuỗi theo bảng chữ cái","So tuổi theo giá trị số đòi hỏi cả hai toán hạng đều là số."],
+      ["Đã có age là số nguyên 9 nhưng ngưỡng do input đọc được là chuỗi \"12\". Nên sửa gì?","Đổi ngưỡng sang số nguyên","Đổi age sang số nguyên","So hai chuỗi theo bảng chữ cái","So tuổi theo giá trị số đòi hỏi cả hai toán hạng đều là số."]
+    ],
+    "6": [
+      ["Một khách mua vé nguyên giá 35.000 đồng. Tiền của khách là bao nhiêu?","35.000 đồng","70.000 đồng","17.500 đồng","Nhân số vé nguyên giá với giá mỗi vé."],
+      ["Hai khách đều mua vé nguyên giá 35.000 đồng. Tổng là bao nhiêu?","70.000 đồng","35.000 đồng","17.500 đồng","Nhân số vé nguyên giá với giá mỗi vé."]
+    ],
+    "7": [
+      ["gia_goc = 50000. Biểu thức lấy đúng một nửa giá hiện tại là gì?","gia_goc / 2","gia_goc * 2","gia_goc - 2","Dùng tên biến để phép tính tự theo giá gốc khi giá thay đổi."],
+      ["Biến gia_goc giữ giá một vé. Muốn tính tiền hai vé nguyên giá, dùng biểu thức nào?","gia_goc * 2","gia_goc / 2","gia_goc - 2","Dùng tên biến để phép tính tự theo giá gốc khi giá thay đổi."]
+    ],
+    "8": [
+      ["Vé 60.000 đồng, giảm 50%. Khách trả bao nhiêu?","30.000 đồng","45.000 đồng","15.000 đồng","Tiền phải trả bằng giá gốc nhân phần trăm còn lại sau giảm."],
+      ["Vé vẫn 60.000 đồng, giảm 25%. Khách trả bao nhiêu?","45.000 đồng","30.000 đồng","15.000 đồng","Tiền phải trả bằng giá gốc nhân phần trăm còn lại sau giảm."]
+    ],
+    "9": [
+      ["Tính tay: một vé 0 và hai vé 15.000 đồng có tổng bao nhiêu?","30.000 đồng","40.000 đồng","25.000 đồng","Cộng từng giá vé độc lập rồi đối chiếu với kết quả chương trình."],
+      ["Một vé 15.000 và một vé 25.000 đồng có tổng bao nhiêu?","40.000 đồng","30.000 đồng","25.000 đồng","Cộng từng giá vé độc lập rồi đối chiếu với kết quả chương trình."]
+    ],
+    "10": [
+      ["a=8, b=4. (a+b)/2 cho giá trị nào?","6","10","12","Có ngoặc thì cộng trước; không có ngoặc thì chia trước."],
+      ["a=8 và b=4. Biểu thức a+b/2 cho giá trị nào?","10","6","12","Có ngoặc thì cộng trước; không có ngoặc thì chia trước."]
+    ],
+    "11": [
+      ["Các khoảng là dưới 5, từ 5 tới 9, từ 10 trở lên. Tuổi 5 vào đâu?","Từ 5 tới 9","Từ 10 trở lên","Dưới 5","Kiểm xem mỗi đầu mút có nằm trong khoảng hay không."],
+      ["Có ba nhóm tuổi: dưới 5, từ 5 tới 9 và từ 10 trở lên. Tuổi 10 thuộc nhóm nào?","Từ 10 trở lên","Từ 5 tới 9","Dưới 5","Kiểm xem mỗi đầu mút có nằm trong khoảng hay không."]
+    ],
+    "12": [
+      ["if tuoi < 8 thì in A, else in B. tuoi=7 in gì?","A","B","Cả A lẫn B","Điều kiện nhỏ hơn không bao gồm trường hợp bằng."],
+      ["Nếu tuoi < 8 thì in A, còn lại in B. Khi tuoi=8, máy in gì?","B","A","Cả A lẫn B","Điều kiện nhỏ hơn không bao gồm trường hợp bằng."]
+    ],
+    "13": [
+      ["Miễn phí dưới 4, giảm giá từ 4 đến dưới 10. Sau nhánh miễn phí, elif nào bắt nhóm giảm?","tuoi < 10","tuoi <= 10","tuoi < 4","Nhánh trước đã loại tuổi nhỏ; dấu bằng quyết định tuổi ở mép trên."],
+      ["Thay quy định giảm đến hết 10 tuổi. Sau nhánh miễn phí, elif nào đúng?","tuoi <= 10","tuoi < 10","tuoi < 4","Nhánh trước đã loại tuổi nhỏ; dấu bằng quyết định tuổi ở mép trên."]
+    ],
+    "14": [
+      ["Vé 30.000, dưới 10 tuổi nửa giá, từ 10 nguyên giá. Khách đúng 10 trả bao nhiêu?","30.000 đồng","15.000 đồng","0 đồng","Thử hai số nguyên sát nhau ở hai phía của ngưỡng."],
+      ["Vé 30.000 đồng, khách dưới 10 tuổi trả nửa giá. Khách 9 tuổi trả bao nhiêu?","15.000 đồng","30.000 đồng","0 đồng","Thử hai số nguyên sát nhau ở hai phía của ngưỡng."]
+    ],
+    "15": [
+      ["Hai nhánh n < 8 và n > 8 bỏ sót số nguyên nào?","8","11","0","Cả hai bất đẳng thức chặt đều bỏ trường hợp bằng ngưỡng."],
+      ["Đổi ngưỡng thành n < 11 và n > 11. Bỏ sót số nào?","11","8","0","Cả hai bất đẳng thức chặt đều bỏ trường hợp bằng ngưỡng."]
+    ],
+    "16": [
+      ["Ba vé 10, 20, 15 nghìn. Tổng bao nhiêu nghìn?","45","35","30","Chỉ thay số hạng của khách vừa đổi vé rồi cộng lại."],
+      ["Ba khách lần lượt mua vé 10, 20 và 5 nghìn đồng. Tổng là bao nhiêu nghìn?","35","45","30","Chỉ thay số hạng của khách vừa đổi vé rồi cộng lại."]
+    ],
+    "17": [
+      ["for x in [4, 9, 2]: giá trị đầu tiên của x là gì?","4","2","9","Vòng for lấy từng phần tử theo thứ tự trong danh sách."],
+      ["Duyệt for x in [4, 9, 2]. Ở lượt cuối, x bằng bao nhiêu?","2","4","9","Vòng for lấy từng phần tử theo thứ tự trong danh sách."]
+    ],
+    "18": [
+      ["tong=12, sau tong += 8 thì tổng là gì?","20","23","11","Phép += giữ phần đã tích lũy rồi cộng thêm giá trị mới."],
+      ["tong đang bằng 20. Chạy tong += 3. Giá trị mới là gì?","23","20","11","Phép += giữ phần đã tích lũy rồi cộng thêm giá trị mới."]
+    ],
+    "19": [
+      ["Trong mỗi vòng lại gán tong=0 trước khi cộng. Duyệt [3,7] xong còn gì?","7","10","3","Khởi tạo trong vòng xóa tổng cũ mỗi lượt."],
+      ["Đặt tong=0 trước vòng lặp. Mỗi lượt cộng một số trong [3,7]. Tổng cuối là gì?","10","7","3","Khởi tạo trong vòng xóa tổng cũ mỗi lượt."]
+    ],
+    "20": [
+      ["Danh sách rỗng, tong ban đầu là 0. Lệnh trong thân vòng chạy bao nhiêu lượt?","0","1","2","Không có khách khác với có một khách giá vé bằng 0."],
+      ["Danh sách [0] chỉ có một vé miễn phí. Thân vòng chạy bao nhiêu lượt?","1","0","2","Không có khách khác với có một khách giá vé bằng 0."]
+    ],
+    "21": [
+      ["int(\"bảy\") báo ValueError. Trước hết kiểm phần nào?","Nội dung chữ đưa vào int","Tên biến và nơi gán","Màu chữ màn hình","Loại lỗi và dòng được chỉ ra giúp chọn đúng dữ liệu cần xem."],
+      ["Dòng dùng tên giaa chưa khai báo báo NameError. Kiểm phần nào?","Tên biến và nơi gán","Nội dung chữ đưa vào int","Màu chữ màn hình","Loại lỗi và dòng được chỉ ra giúp chọn đúng dữ liệu cần xem."]
+    ],
+    "22": [
+      ["int(s) lỗi khi s là \"9x\". Giá trị nào cần xem ngay trước lệnh?","s","so_ve","Tên người bán","Xem toán hạng có thể trực tiếp gây ra lỗi được báo."],
+      ["phep_chia = tong / so_ve báo chia cho 0. Biến nào kiểm trước?","so_ve","s","Tên người bán","Xem toán hạng có thể trực tiếp gây ra lỗi được báo."]
+    ],
+    "23": [
+      ["Kết quả sai ở tuổi 8. Thông tin nào giúp AI gợi ý một bước kiểm?","Tuổi 8, giá mong đợi và giá thực tế","Chạy lại tuổi 8 và ghi nhánh được chọn","Thay toàn bộ mã ngay","Đưa bằng chứng khi xin gợi ý rồi kiểm từng giả thuyết bằng lần chạy."],
+      ["Ca tuổi 8 cho giá sai. AI đoán chương trình đã chọn nhầm nhánh. Thử thế nào để kiểm?","Chạy lại tuổi 8 và ghi nhánh được chọn","Tuổi 8, giá mong đợi và giá thực tế","Thay toàn bộ mã ngay","Đưa bằng chứng khi xin gợi ý rồi kiểm từng giả thuyết bằng lần chạy."]
+    ],
+    "24": [
+      ["Nghi cách xử lý sai chỉ khi tuổi đúng 4. Ca thử nào nhắm vào giả thuyết?","Tuổi 4","Danh sách không có khách","Danh sách một khách 9 tuổi","Chọn đầu vào mà các giả thuyết dự đoán kết quả khác nhau."],
+      ["Giả thuyết khác nói lỗi chỉ xuất hiện với danh sách rỗng. Ca nào phân biệt?","Danh sách không có khách","Tuổi 4","Danh sách một khách 9 tuổi","Chọn đầu vào mà các giả thuyết dự đoán kết quả khác nhau."]
+    ],
+    "25": [
+      ["AI nói mọi khách 7 tuổi bị miễn phí. Chạy tuổi 7 thấy trả đúng nửa giá. Kết luận về lời đó?","Có bằng chứng bác bỏ","Chưa đủ bằng chứng","Chắc chắn đúng cho mọi tuổi","Ghi đầu vào và đầu ra thực tế làm bằng chứng cho kết luận."],
+      ["Chưa hề chạy tuổi 7, chỉ thấy mã có vẻ hợp lý. Kết luận gì?","Chưa đủ bằng chứng","Có bằng chứng bác bỏ","Chắc chắn đúng cho mọi tuổi","Ghi đầu vào và đầu ra thực tế làm bằng chứng cho kết luận."]
+    ],
+    "30": [
+      ["Hai giá dự kiến 10 và 30 nghìn, máy in 20 và 20. Đại lượng nào vẫn đúng?","Tổng tiền","Giá từng vé","Số vé được in","Các sai số có thể bù nhau nên cần so cả từng vé lẫn tổng."],
+      ["Hai vé dự kiến 10 và 30 nghìn nhưng chương trình in 20 và 20. Phần nào sai?","Giá từng vé","Tổng tiền","Số vé được in","Các sai số có thể bù nhau nên cần so cả từng vé lẫn tổng."]
+    ],
+    "33": [
+      ["Chỉ chấp nhận tuổi nguyên không âm. Đầu vào −2 phải dẫn đến gì?","Báo tuổi không hợp lệ","Xuất vé giá 0","Xuất vé nguyên giá","Tách ca dữ liệu không hợp lệ khỏi ca hợp lệ có giá bằng không."],
+      ["Theo cùng quy tắc, tuổi 0 hợp lệ và được miễn phí. Kết quả nào đúng?","Xuất vé giá 0","Báo tuổi không hợp lệ","Xuất vé nguyên giá","Tách ca dữ liệu không hợp lệ khỏi ca hợp lệ có giá bằng không."]
+    ]
+  },
   "examPairs": [
     [
       [3,"Nhập 09 qua input() trong Python, chưa đổi kiểu. Dữ liệu ban đầu là gì?","Chuỗi gồm hai ký tự 0 và 9","Số nguyên 9","Số nguyên 90"],

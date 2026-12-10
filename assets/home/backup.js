@@ -34,7 +34,8 @@ const FamilyBackup = (() => {
     if (a.aiFeedback && (!integer(a.aiFeedback.lesson,1,35) || typeof a.aiFeedback.feedback !== "string" ||
         typeof a.aiFeedback.nextStep !== "string")) fail();
     const p = a.practice;
-    if (p && (!Array.isArray(p.lessons) || !integer(p.lessons.length,1,2) || !p.lessons.every(n => integer(n,1,5)) ||
+    if (p && (!submitted || !Array.isArray(p.lessons) || !integer(p.lessons.length,1,2) ||
+        !p.lessons.every(n => a.items.some((item,i) => item.lesson === n && !a.correct[i])) ||
         new Set(p.lessons).size !== p.lessons.length || !time(p.seen) || (p.started && !time(p.started)) ||
         !Array.isArray(p.answers) || !p.answers.every(answer) || p.answers.length > p.lessons.length || (p.answers.length && !p.started) ||
         (!!p.finished !== (p.answers.length === p.lessons.length)) || (p.finished && !time(p.finished)) ||

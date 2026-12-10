@@ -1,4 +1,114 @@
 window.courses[8] = {
+  "practicePairs": {
+    "1": [
+      ["Bạn chọn CLB trên màn hình. Thành phần nào hiển thị ô chọn?","Trình duyệt","Máy chủ","Tờ giấy hướng dẫn","Trình duyệt tương tác với người học; máy chủ xử lý dữ liệu dùng chung."],
+      ["Phiếu cần được lưu vào kho chung của trường. Thành phần nào xử lý việc ghi?","Máy chủ","Trình duyệt","Tờ giấy hướng dẫn","Trình duyệt tương tác với người học; máy chủ xử lý dữ liệu dùng chung."]
+    ],
+    "2": [
+      ["Trình duyệt muốn xem danh sách CLB nhưng chưa có dữ liệu. Bước tiếp theo là gì?","Gửi yêu cầu lấy danh sách","Hiển thị danh sách trên trang","Tạo một CLB mới","Theo dõi chiều gửi yêu cầu rồi chiều nhận phản hồi."],
+      ["Máy chủ đã trả danh sách về. Bước nào giúp học sinh nhìn thấy các mục?","Hiển thị danh sách trên trang","Gửi yêu cầu lấy danh sách","Tạo một CLB mới","Theo dõi chiều gửi yêu cầu rồi chiều nhận phản hồi."]
+    ],
+    "3": [
+      ["Gửi mã CLB B7 đến /tham-gia. Phần nào cho biết nơi xử lý?","/tham-gia","B7","Tên trình duyệt","Đường dẫn xác định nơi xử lý, dữ liệu gửi mô tả lựa chọn."],
+      ["Phiếu gửi đến /tham-gia mang mã B7. Giá trị nào chỉ CLB được chọn?","B7","/tham-gia","Tên trình duyệt","Đường dẫn xác định nơi xử lý, dữ liệu gửi mô tả lựa chọn."]
+    ],
+    "4": [
+      ["Câu lạc bộ đã đủ chỗ. Thông báo nào giải thích được cách tiếp tục?","Đã đủ chỗ, hãy chọn CLB khác","Chưa nhận kết quả, kiểm tra trạng thái đăng ký","Đã đăng ký thành công","Báo đúng nguyên nhân đã biết và chỉ hành động tiếp theo."],
+      ["Mạng mất trước khi nhận xác nhận. Nên thông báo gì?","Chưa nhận kết quả, kiểm tra trạng thái đăng ký","Đã đủ chỗ, hãy chọn CLB khác","Đã đăng ký thành công","Báo đúng nguyên nhân đã biết và chỉ hành động tiếp theo."]
+    ],
+    "5": [
+      ["Phiếu đã gửi, chưa có phản hồi. Nhãn nào phù hợp?","Đang chờ xác nhận","Đã đăng ký","Chưa chọn CLB","Phân biệt giai đoạn đang gửi với khi đã được xác nhận."],
+      ["Máy chủ trả xác nhận đã ghi. Nhãn nào phù hợp?","Đã đăng ký","Đang chờ xác nhận","Chưa chọn CLB","Phân biệt giai đoạn đang gửi với khi đã được xác nhận."]
+    ],
+    "6": [
+      ["Biểu mẫu đã có danh sách CLB nhưng không có cách nộp. Thiếu gì?","Nút gửi đăng ký","Trường chọn CLB","Ảnh trang trí","Người dùng cần nhập được lựa chọn và gửi được lựa chọn ấy."],
+      ["Biểu mẫu có nút gửi nhưng học sinh không thể chỉ ra muốn tham gia nhóm nào. Thiếu gì?","Trường chọn CLB","Nút gửi đăng ký","Ảnh trang trí","Người dùng cần nhập được lựa chọn và gửi được lựa chọn ấy."]
+    ],
+    "7": [
+      ["Nhãn có for=\"club\". id của ô tương ứng là gì?","club","team","label","Giá trị for và id cần khớp chính xác."],
+      ["Ô chọn có id=\"team\". Nhãn của ô phải dùng giá trị for nào?","team","club","label","Giá trị for và id cần khớp chính xác."]
+    ],
+    "8": [
+      ["Ô CLB bắt buộc còn trống. Khi bấm gửi nên đưa tiêu điểm tới đâu?","Ô chọn CLB","Ô ngày sinh hoạt","Logo trang","Đưa người dùng tới đúng trường cần sửa."],
+      ["Ô CLB hợp lệ nhưng còn thiếu ngày sinh hoạt bắt buộc. Nên chỉ lỗi ở đâu?","Ô ngày sinh hoạt","Ô chọn CLB","Logo trang","Đưa người dùng tới đúng trường cần sửa."]
+    ],
+    "9": [
+      ["Kết quả đã lưu lượt tham gia B3. Thông báo nào đúng với bản ghi?","Đã tham gia B3","B3 đã đóng, lượt này chưa được ghi","Luôn báo đã lưu","Nội dung thông báo phải phản ánh kết quả thực tế của lượt gửi."],
+      ["Dịch vụ từ chối vì B3 đã đóng. Thông báo nào đúng?","B3 đã đóng, lượt này chưa được ghi","Đã tham gia B3","Luôn báo đã lưu","Nội dung thông báo phải phản ánh kết quả thực tế của lượt gửi."]
+    ],
+    "10": [
+      ["Đang ở ô thứ nhất, muốn chuyển tiêu điểm tới ô kế bằng bàn phím. Dùng gì?","Tab","Shift + Tab","Phím cách","Kiểm cả hai chiều di chuyển theo thứ tự tiêu điểm."],
+      ["Muốn trở về điều khiển liền trước bằng bàn phím. Dùng gì?","Shift + Tab","Tab","Phím cách","Kiểm cả hai chiều di chuyển theo thứ tự tiêu điểm."]
+    ],
+    "11": [
+      ["Hai bạn tên Bình có mã H7 và H8. H8 đăng ký. Chủ của dòng mới là mã nào?","H8","H7","Bình","Dùng mã riêng để phân biệt người có cùng tên."],
+      ["H7 tự đăng ký riêng. Dòng mới gắn với mã nào?","H7","H8","Bình","Dùng mã riêng để phân biệt người có cùng tên."]
+    ],
+    "12": [
+      ["Muốn đổi tên CLB B5 ở một chỗ duy nhất, cập nhật bảng nào?","Danh mục CLB","Bảng đăng ký học sinh–CLB","Bảng màu giao diện","Lưu thông tin CLB riêng và tham chiếu nó bằng mã từ bảng đăng ký."],
+      ["Muốn biết H3 đã tham gia B5 chưa, tra bảng nào?","Bảng đăng ký học sinh–CLB","Danh mục CLB","Bảng màu giao diện","Lưu thông tin CLB riêng và tham chiếu nó bằng mã từ bảng đăng ký."]
+    ],
+    "13": [
+      ["H6 đăng ký B4. Mở lại cần thấy cặp nào?","H6 – B4","H4 – B6","H6 – H4","Kiểm đúng cả người sở hữu và mã câu lạc bộ."],
+      ["H4 đăng ký B6. Mở lại cần thấy cặp nào?","H4 – B6","H6 – B4","H6 – H4","Kiểm đúng cả người sở hữu và mã câu lạc bộ."]
+    ],
+    "14": [
+      ["Danh mục hiện có B1 và B8. Phiếu chọn B2. Xử lý thế nào?","Báo mã chưa có và giữ dữ liệu cũ","Ghi đăng ký B8","Tự đổi sang B1","Kiểm mã và trạng thái CLB trước khi ghi lựa chọn."],
+      ["Phiếu hợp lệ chọn B8 đang mở và còn chỗ. Xử lý thế nào?","Ghi đăng ký B8","Báo mã chưa có và giữ dữ liệu cũ","Tự đổi sang B1","Kiểm mã và trạng thái CLB trước khi ghi lựa chọn."]
+    ],
+    "15": [
+      ["H4 gửi ba lần cùng lựa chọn B2. Mỗi cặp chỉ cho một hàng. Có mấy hàng?","1","2","3","Đếm các cặp học sinh–CLB khác nhau, không đếm các lần bấm."],
+      ["H4 và H5 mỗi bạn chọn B2, kho ban đầu rỗng. Có mấy cặp khác nhau?","2","1","3","Đếm các cặp học sinh–CLB khác nhau, không đếm các lần bấm."]
+    ],
+    "16": [
+      ["Ma trận quy định giáo viên B3 xem thành viên B3. Danh sách nào được cấp cho vai trò đó?","Thành viên B3","Các lượt của H9","Mọi thành viên trong trường","Quyền xem phụ thuộc vai trò và phạm vi được giao."],
+      ["Theo ma trận, học sinh chỉ xem đăng ký cá nhân. H9 xem được gì?","Các lượt của H9","Thành viên B3","Mọi thành viên trong trường","Quyền xem phụ thuộc vai trò và phạm vi được giao."]
+    ],
+    "17": [
+      ["Trang học sinh chỉ cần biết CLB mình đã vào. Phản hồi nên chứa gì?","CLB và trạng thái của chính học sinh","Số lượng theo CLB","Hồ sơ đầy đủ của từng bạn","Chỉ trả các trường cần cho mục đích và người xem."],
+      ["Trang thống kê công khai chỉ cần tổng số thành viên. Nên trả gì?","Số lượng theo CLB","CLB và trạng thái của chính học sinh","Hồ sơ đầy đủ của từng bạn","Chỉ trả các trường cần cho mục đích và người xem."]
+    ],
+    "18": [
+      ["Chủ phiếu là H3. Phiên của H3 còn hiệu lực và được phép sửa. Xử lý nào phù hợp?","Cho sửa phiếu H3","Giữ phiếu H3 và báo không có quyền","Chuyển chủ phiếu","Đối chiếu người dùng hiện tại, quyền và chủ của bản ghi."],
+      ["Chủ phiếu là H3 nhưng người dùng hiện tại chỉ có quyền trên phiếu của H4. Xử lý thế nào?","Giữ phiếu H3 và báo không có quyền","Cho sửa phiếu H3","Chuyển chủ phiếu","Đối chiếu người dùng hiện tại, quyền và chủ của bản ghi."]
+    ],
+    "19": [
+      ["Trên máy lớp học, M1 đã đăng xuất, M2 vừa đăng nhập. Trang cá nhân hiển thị dữ liệu ai?","M2","Lời mời đăng nhập","Lượt đăng ký của M1","Trang cá nhân dựa trên phiên hiện tại."],
+      ["Sau khi M2 đăng xuất và chưa ai đăng nhập, trang cá nhân nên hiển thị gì?","Lời mời đăng nhập","M2","Lượt đăng ký của M1","Trang cá nhân dựa trên phiên hiện tại."]
+    ],
+    "20": [
+      ["Ca kiểm ghi “chỉ B4 được truy cập”. Đây là cột nào trước khi thử?","Kết quả mong đợi","Kết quả thực tế","Tên màu của bảng","Tách điều dự kiến khỏi điều quan sát rồi đối chiếu."],
+      ["Chạy thử và quan sát “chỉ hiện B4”. Ghi ở cột nào?","Kết quả thực tế","Kết quả mong đợi","Tên màu của bảng","Tách điều dự kiến khỏi điều quan sát rồi đối chiếu."]
+    ],
+    "21": [
+      ["Xử lý phiếu đăng ký cần biết người gửi trước khi chọn bản ghi. Kiểm gì trước?","Phiên người dùng","Mã có thuộc danh mục đang mở","Màu của nút","Kiểm người thực hiện, quyền và dữ liệu trước bước ghi."],
+      ["Phiên hợp lệ và có quyền. Trước khi ghi mã CLB, kiểm gì tiếp?","Mã có thuộc danh mục đang mở","Phiên người dùng","Màu của nút","Kiểm người thực hiện, quyền và dữ liệu trước bước ghi."]
+    ],
+    "22": [
+      ["Đoạn xử lý kiểm mã CLB nhưng chưa biết ai đăng ký. Thiếu bước nào?","Xác nhận phiên","Đối chiếu mã với danh mục","Chọn phông chữ","Xác thực người dùng và xác nhận dữ liệu là hai việc riêng."],
+      ["Đã xác nhận phiên nhưng chưa kiểm CLB còn tồn tại. Thiếu bước nào?","Đối chiếu mã với danh mục","Xác nhận phiên","Chọn phông chữ","Xác thực người dùng và xác nhận dữ liệu là hai việc riêng."]
+    ],
+    "23": [
+      ["Nơi nào ra quyết định cuối cùng cho phép ghi vào kho chung?","Bộ xử lý phía máy chủ","Biểu mẫu trên trình duyệt","Bảng hướng dẫn giấy","Gợi ý ở biểu mẫu giúp thao tác; bộ xử lý chịu trách nhiệm kiểm tra trước khi ghi."],
+      ["Nơi nào giúp học sinh nhìn thấy ngay ô trống trước khi gửi?","Biểu mẫu trên trình duyệt","Bộ xử lý phía máy chủ","Bảng hướng dẫn giấy","Gợi ý ở biểu mẫu giúp thao tác; bộ xử lý chịu trách nhiệm kiểm tra trước khi ghi."]
+    ],
+    "24": [
+      ["Ca thử dùng phiên hợp lệ và CLB đang mở. Mong đợi trạng thái nào?","Tạo đúng một đăng ký","Kho giữ nguyên, yêu cầu đăng nhập","Tạo đăng ký vô danh","Mỗi ca thử cần nêu đầu vào, phản hồi và thay đổi dữ liệu mong đợi."],
+      ["Ca thử chưa có phiên đăng nhập. Mong đợi trạng thái nào?","Kho giữ nguyên, yêu cầu đăng nhập","Tạo đúng một đăng ký","Tạo đăng ký vô danh","Mỗi ca thử cần nêu đầu vào, phản hồi và thay đổi dữ liệu mong đợi."]
+    ],
+    "25": [
+      ["Hai học sinh tên Hân cùng tham gia B2. Trường nào phân biệt hai hàng?","Mã học sinh","Mã CLB","Tên hiển thị","Một lượt đăng ký gắn với cả mã người học và mã nhóm."],
+      ["Một học sinh vào cả B2 và B3. Trường nào phân biệt hai lượt của em ấy?","Mã CLB","Mã học sinh","Tên hiển thị","Một lượt đăng ký gắn với cả mã người học và mã nhóm."]
+    ],
+    "28": [
+      ["Nút gửi vừa bấm, mạng chậm. Sản phẩm nên hiện gì ngay lúc ấy?","Đang gửi phiếu","Chưa đăng ký vì hết chỗ","Đã lưu bất kể phản hồi","Luồng chính cần thể hiện cả chờ xử lý lẫn kết quả cuối."],
+      ["Phản hồi báo CLB đã đầy. Sau khi nhận, nên hiện gì?","Chưa đăng ký vì hết chỗ","Đang gửi phiếu","Đã lưu bất kể phản hồi","Luồng chính cần thể hiện cả chờ xử lý lẫn kết quả cuối."]
+    ],
+    "33": [
+      ["Nghiệm thu vai học sinh: H5 mở “của em”. Kiểm điều gì?","Chỉ có lượt của H5","Chỉ có danh sách thuộc phạm vi B9","Hai màn hình phải giống nhau","Mỗi vai trò cần một ca kiểm theo đúng dữ liệu được phép xem."],
+      ["Nghiệm thu vai giáo viên phụ trách B9. Kiểm điều gì?","Chỉ có danh sách thuộc phạm vi B9","Chỉ có lượt của H5","Hai màn hình phải giống nhau","Mỗi vai trò cần một ca kiểm theo đúng dữ liệu được phép xem."]
+    ]
+  },
   "examPairs": [
     [
       [2,"Trình duyệt đã gửi đăng ký, màn hình còn chờ. Điều gì có thể đang xảy ra?","Máy chủ đã ghi nhưng phản hồi chưa về","Chắc chắn chưa ghi","Chắc chắn đã bị từ chối"],

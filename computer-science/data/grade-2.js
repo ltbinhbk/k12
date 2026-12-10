@@ -1,4 +1,114 @@
 window.courses[2] = {
+  "practicePairs": {
+    "1": [
+      ["Một nhịp là “gõ rồi xoay”. Động tác đầu là gì?","Gõ","Xoay","Cúi","Đọc từ đầu nhịp để biết động tác làm trước."],
+      ["Bạn hô “xoay rồi gõ”. Lần này bắt đầu bằng gì?","Xoay","Gõ","Cúi","Đọc từ đầu nhịp để biết động tác làm trước."]
+    ],
+    "2": [
+      ["Chuỗi gõ, nhảy, gõ, nhảy lặp đoạn ngắn nào?","Gõ – nhảy","Nhảy – gõ","Gõ – gõ","Đọc từ vị trí đầu tiên đến khi mẫu bắt đầu lại."],
+      ["Chuỗi nhảy, gõ, nhảy, gõ bắt đầu với đoạn nào?","Nhảy – gõ","Gõ – nhảy","Gõ – gõ","Đọc từ vị trí đầu tiên đến khi mẫu bắt đầu lại."]
+    ],
+    "3": [
+      ["Gõ–vỗ / gõ–vỗ có mấy lượt trọn vẹn?","2 lượt","3 lượt","6 lượt","Đếm mỗi cặp như một lượt."],
+      ["Gõ–vỗ / gõ–vỗ / gõ–vỗ có mấy lượt?","3 lượt","2 lượt","6 lượt","Đếm mỗi cặp như một lượt."]
+    ],
+    "4": [
+      ["Bốn cái dậm chân giống nhau viết gọn thế nào?","Lặp 4 lần dậm","Lặp 5 lần dậm","Lặp 2 lần vỗ","Giữ đúng động tác và đếm số lần động tác xuất hiện."],
+      ["Năm cái dậm chân giống nhau viết gọn thế nào?","Lặp 5 lần dậm","Lặp 4 lần dậm","Lặp 2 lần vỗ","Giữ đúng động tác và đếm số lần động tác xuất hiện."]
+    ],
+    "5": [
+      ["Một vòng có ba động tác. Hai vòng có bao nhiêu động tác?","6","12","4","Lấy số vòng nhân số động tác trong một vòng."],
+      ["Bốn vòng, mỗi vòng ba động tác, có bao nhiêu động tác?","12","6","4","Lấy số vòng nhân số động tác trong một vòng."]
+    ],
+    "6": [
+      ["Dáng đầu là chim khép cánh. Muốn thấy chim dang cánh, dáng thứ hai là gì?","Chim dang cánh","Chim khép cánh","Cây đứng yên","Hai hình cần cho thấy cùng nhân vật ở hai tư thế."],
+      ["Dáng đầu là chim dang cánh. Muốn thấy chim khép cánh, cần dáng nào?","Chim khép cánh","Chim dang cánh","Cây đứng yên","Hai hình cần cho thấy cùng nhân vật ở hai tư thế."]
+    ],
+    "7": [
+      ["Chuỗi hiện dáng ngồi, chờ, hiện dáng đứng. Sau lúc chờ em thấy gì?","Dáng đứng","Dáng ngồi","Màn hình trống","Khoảng chờ giữ dáng trước; thẻ tiếp theo mới đổi dáng."],
+      ["Đổi thành hiện dáng đứng, chờ, hiện dáng ngồi. Sau lúc chờ em thấy gì?","Dáng ngồi","Dáng đứng","Màn hình trống","Khoảng chờ giữ dáng trước; thẻ tiếp theo mới đổi dáng."]
+    ],
+    "8": [
+      ["Muốn lặp cả bước trái và bước phải, đặt gì trong khung lặp?","Cả trái và phải","Chỉ bước phải","Chỉ bước trái","Chỉ đưa phần cần lặp lại vào trong khung."],
+      ["Muốn bước trái một lần rồi bước phải bốn lần, phần nào đặt trong khung lặp bốn lượt?","Chỉ bước phải","Cả trái và phải","Chỉ bước trái","Chỉ đưa phần cần lặp lại vào trong khung."]
+    ],
+    "9": [
+      ["Dáng đổi quá nhanh để thấy. Chỉnh khoảng chờ thế nào?","Dài hơn","Ngắn hơn","Xóa nhân vật","Khoảng chờ dài làm hình đổi chậm, khoảng chờ ngắn làm hình đổi nhanh."],
+      ["Dáng đứng im quá lâu trước khi đổi. Chỉnh khoảng chờ thế nào?","Ngắn hơn","Dài hơn","Xóa nhân vật","Khoảng chờ dài làm hình đổi chậm, khoảng chờ ngắn làm hình đổi nhanh."]
+    ],
+    "10": [
+      ["Muốn giữ dáng vẫy một nhịp trước khi đổi, thêm lệnh nào?","Chờ","Đổi dáng","Bắt đầu lại bản nhạc","Lệnh chờ giữ nguyên, lệnh đổi dáng mới làm hình khác đi."],
+      ["Đã chờ xong, muốn hiện tư thế kế, dùng lệnh nào?","Đổi dáng","Chờ","Bắt đầu lại bản nhạc","Lệnh chờ giữ nguyên, lệnh đổi dáng mới làm hình khác đi."]
+    ],
+    "11": [
+      ["Điệu múa mở bằng chào, giữa là xoay, cuối cúi người. Xoay thuộc đoạn nào?","Đoạn giữa","Đoạn kết","Đoạn mở","Tách điệu múa theo vị trí của từng việc trong câu chuyện."],
+      ["Bài múa có ba đoạn: chào, xoay, rồi cúi người khép màn. Cúi người thuộc đoạn nào?","Đoạn kết","Đoạn giữa","Đoạn mở","Tách điệu múa theo vị trí của từng việc trong câu chuyện."]
+    ],
+    "12": [
+      ["Đoạn A làm hai việc nhảy rồi vỗ. Tên nào tả đúng?","Nhảy – vỗ","Vỗ – xoay","Nhảy – ngồi","Tên đoạn giúp bạn biết cả động tác và thứ tự."],
+      ["Đoạn B làm hai việc vỗ rồi xoay. Tên nào tả đúng?","Vỗ – xoay","Nhảy – vỗ","Nhảy – ngồi","Tên đoạn giúp bạn biết cả động tác và thứ tự."]
+    ],
+    "13": [
+      ["Ghép đoạn Vẫy sau đoạn Nhảy. Đoạn nào chạy đầu?","Nhảy","Vẫy","Cả hai cùng lúc","Đọc chữ “sau” để đặt đoạn đó ở phía sau đoạn kia."],
+      ["Ghép đoạn Nhảy sau đoạn Vẫy. Lần này đoạn nào chạy đầu?","Vẫy","Nhảy","Cả hai cùng lúc","Đọc chữ “sau” để đặt đoạn đó ở phía sau đoạn kia."]
+    ],
+    "14": [
+      ["Em làm đầu đoạn B. Cần hỏi bạn về tư thế nào ở đoạn A ngay trước đó?","Tư thế kết thúc A","Tư thế bắt đầu C","Màu tên tệp","Hai đoạn gặp nhau ở tư thế kết thúc của đoạn trước và mở đầu của đoạn sau."],
+      ["Em làm cuối đoạn B. Để nối sang C, cần hỏi bạn về tư thế nào?","Tư thế bắt đầu C","Tư thế kết thúc A","Màu tên tệp","Hai đoạn gặp nhau ở tư thế kết thúc của đoạn trước và mở đầu của đoạn sau."]
+    ],
+    "15": [
+      ["Đoạn trước kết thúc quỳ. Đoạn sau bắt đầu đứng. Cần chuyển thế nào?","Từ quỳ lên đứng","Từ đứng xuống quỳ","Giữ nguyên tư thế","So tư thế hiện tại với tư thế mà đoạn kế tiếp cần."],
+      ["Đổi thứ tự hai tư thế: đang đứng, cần quỳ. Chuyển thế nào?","Từ đứng xuống quỳ","Từ quỳ lên đứng","Giữ nguyên tư thế","So tư thế hiện tại với tư thế mà đoạn kế tiếp cần."]
+    ],
+    "16": [
+      ["Mẫu cần hai nhịp nhưng bạn làm ba. Lỗi gì?","Thừa một nhịp","Thiếu một nhịp","Đủ nhịp","So số nhịp làm thật với số nhịp trong mẫu."],
+      ["Mẫu cần bốn nhịp nhưng bạn làm ba. Lỗi gì?","Thiếu một nhịp","Thừa một nhịp","Đủ nhịp","So số nhịp làm thật với số nhịp trong mẫu."]
+    ],
+    "17": [
+      ["Mỗi vòng đặt một hạt. Trên bàn có bốn hạt. Đã diễn mấy vòng?","4","6","2","Một hạt đánh dấu đúng một vòng."],
+      ["Mỗi vòng Lan đặt một hạt ra bàn. Sáu hạt vừa đặt ứng với mấy vòng?","6","4","2","Một hạt đánh dấu đúng một vòng."]
+    ],
+    "18": [
+      ["Mỗi vòng hai bước. Muốn tám bước, chọn mấy vòng?","4 vòng","2 vòng","6 vòng","Chia tổng số bước cần có cho số bước trong một vòng."],
+      ["Mỗi vòng ba bước. Muốn sáu bước, chọn mấy vòng?","2 vòng","4 vòng","6 vòng","Chia tổng số bước cần có cho số bước trong một vòng."]
+    ],
+    "19": [
+      ["Chưa chắc thứ tự gõ–vỗ đúng. Trước khi diễn tám vòng, thử bao nhiêu vòng cho gọn?","1 vòng","8 vòng","0 vòng","Thử một vòng giúp nhìn rõ thân lặp. Chạy đủ số vòng mới kiểm được tổng."],
+      ["Đã kiểm xong một vòng. Muốn kiểm điệu đủ tám vòng thì chạy bao nhiêu?","8 vòng","1 vòng","0 vòng","Thử một vòng giúp nhìn rõ thân lặp. Chạy đủ số vòng mới kiểm được tổng."]
+    ],
+    "20": [
+      ["Trước sửa có 5 tiếng, sau sửa có 3. Số tiếng thay đổi thế nào?","Giảm 2","Tăng 2","Giữ nguyên","Lấy số sau so với số trước để biết tăng hay giảm."],
+      ["Trước sửa có 2 tiếng, sau có 4. Thay đổi thế nào?","Tăng 2","Giảm 2","Giữ nguyên","Lấy số sau so với số trước để biết tăng hay giảm."]
+    ],
+    "21": [
+      ["Thẻ lệnh ghi “xoay rồi dừng”. Sau khi xoay em làm gì?","Dừng","Nhảy","Vỗ","Với lệnh rõ ràng, làm đúng phần sau chữ “rồi”."],
+      ["Thẻ khác ghi “xoay rồi nhảy”. Sau khi xoay em làm gì?","Nhảy","Dừng","Vỗ","Với lệnh rõ ràng, làm đúng phần sau chữ “rồi”."]
+    ],
+    "22": [
+      ["Nếu tiếp tục mẫu đỏ, xanh, đỏ, xanh, sau màu xanh là màu gì?","Đỏ","Xanh","Vàng","Mẫu xen kẽ đổi màu sau mỗi bước."],
+      ["Nếu tiếp tục mẫu đỏ, xanh, đỏ, sau màu đỏ là màu gì?","Xanh","Đỏ","Vàng","Mẫu xen kẽ đổi màu sau mỗi bước."]
+    ],
+    "23": [
+      ["Bạn vừa đổi từ gõ–vỗ sang nhảy–cúi. Muốn đoán tiếp, quan sát mẫu nào?","Nhảy – cúi","Gõ – vỗ","Luôn chỉ gõ","Khi luật đổi, dùng các nhịp mới để dự đoán."],
+      ["Bạn đổi lại thành gõ–vỗ. Mẫu đang dùng là gì?","Gõ – vỗ","Nhảy – cúi","Luôn chỉ gõ","Khi luật đổi, dùng các nhịp mới để dự đoán."]
+    ],
+    "24": [
+      ["Em đoán xoay nhưng bạn cúi. Em ghi vào ô “đã thấy” việc gì?","Cúi","Xoay","Nhảy","Ghi riêng dự đoán trước khi xem và hành động thực sự xảy ra."],
+      ["Em nghĩ bạn sẽ xoay, nhưng bạn lại cúi. Ô “đã đoán” ghi động tác nào?","Xoay","Cúi","Nhảy","Ghi riêng dự đoán trước khi xem và hành động thực sự xảy ra."]
+    ],
+    "25": [
+      ["Máy chỉ từng nghe nhịp gõ. Đột ngột có nhịp dậm. Điều gì đã đổi?","Mẫu đầu vào","Lời đoán của máy","Số bạn trong lớp","Phân biệt chuỗi nhịp đưa cho máy với nhịp máy dự đoán."],
+      ["Giữ nguyên bài nhảy nhưng máy từ đoán vỗ sang đoán dậm. Điều gì đã đổi?","Lời đoán của máy","Mẫu đầu vào","Số bạn trong lớp","Phân biệt chuỗi nhịp đưa cho máy với nhịp máy dự đoán."]
+    ],
+    "27": [
+      ["Phác thảo: chào, lặp ba lần gõ–xoay, cúi. Đoạn nào chỉ làm cuối điệu?","Cúi","Gõ – xoay","Chào","Dấu lặp bao lấy các động tác cần làm nhiều lần."],
+      ["Kịch bản có “chào, lặp ba lần gõ–xoay, cúi”. Hai động tác nào cần làm lại mỗi vòng?","Gõ – xoay","Cúi","Chào","Dấu lặp bao lấy các động tác cần làm nhiều lần."]
+    ],
+    "32": [
+      ["Mỗi vòng có hai cái vỗ. Sửa thành ba vòng. Bạn cần nghe mấy tiếng vỗ để xác nhận?","6 tiếng","8 tiếng","4 tiếng","Kiểm bản sửa bằng cách so số tiếng nghe được với số vòng nhân hai."],
+      ["Đổi thành bốn vòng, mỗi vòng vẫn hai cái vỗ. Cần nghe mấy tiếng?","8 tiếng","6 tiếng","4 tiếng","Kiểm bản sửa bằng cách so số tiếng nghe được với số vòng nhân hai."]
+    ]
+  },
   "examPairs": [
     [
       [3,"#Một vòng gồm vỗ và gõ. Em diễn bốn vòng. Tổng cộng có bao nhiêu động tác?","8"],

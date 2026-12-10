@@ -1,4 +1,114 @@
 window.courses[4] = {
+  "practicePairs": {
+    "1": [
+      ["Ô nhớ đang giữ 7, em chỉ đọc chứ chưa ghi. Số hiện ra là gì?","7","9","16","Đọc lấy giá trị hiện tại. Ghi một số mới thay giá trị cũ."],
+      ["Em ghi 9 thay cho 7 rồi đọc lại. Số hiện ra là gì?","9","7","16","Đọc lấy giá trị hiện tại. Ghi một số mới thay giá trị cũ."]
+    ],
+    "2": [
+      ["Luật tặng 2 điểm lúc bắt đầu. Ngay sau khi mở ván, bảng ghi gì?","2","0","Điểm cuối ván cũ","Giá trị khởi tạo phải theo luật của ván đang chơi."],
+      ["Luật mới bắt đầu với 0 điểm. Trước câu đầu, bảng ghi gì?","0","2","Điểm cuối ván cũ","Giá trị khởi tạo phải theo luật của ván đang chơi."]
+    ],
+    "3": [
+      ["Bảng đang có 5 điểm. Đúng được cộng 2. Điểm mới là mấy?","7","9","2","Cộng phần thưởng vào điểm đang có."],
+      ["Đang có 7, lại đúng một câu được cộng 2. Có mấy điểm?","9","7","2","Cộng phần thưởng vào điểm đang có."]
+    ],
+    "4": [
+      ["Một đáp án được thưởng 2 điểm. Từ 3 lên 7 sau một lần chọn, phần thưởng chạy mấy lần?","2 lần","1 lần","4 lần","So số điểm tăng với phần thưởng của một lần xử lý."],
+      ["Mỗi lần chạy lệnh thưởng cộng 2 điểm. Từ 3 lên 5, lệnh đã chạy mấy lần?","1 lần","2 lần","4 lần","So số điểm tăng với phần thưởng của một lần xử lý."]
+    ],
+    "5": [
+      ["Muốn điểm của ván mới độc lập, lúc nào đặt lại điểm?","Khi bắt đầu ván mới","Giữ giá trị đang có","Xóa điểm sau mỗi câu","Điểm là trạng thái của cả ván chứ không phải riêng từng câu."],
+      ["Muốn giữ điểm khi sang câu kế trong cùng ván, làm gì?","Giữ giá trị đang có","Khi bắt đầu ván mới","Xóa điểm sau mỗi câu","Điểm là trạng thái của cả ván chứ không phải riêng từng câu."]
+    ],
+    "6": [
+      ["Mức dễ đã có ba hình rất khác nhau. Muốn mức sau khó hơn, chọn gì?","Ba hình có đặc điểm gần nhau","Ba hình khác nhau rõ rệt","Ba hình giống hệt, cùng là đáp án","Chỉnh độ giống nhau của các lựa chọn mà vẫn giữ một đáp án rõ ràng."],
+      ["Bạn nhỏ mới học cần mức dễ nhận ra. Chọn bộ nào?","Ba hình khác nhau rõ rệt","Ba hình có đặc điểm gần nhau","Ba hình giống hệt, cùng là đáp án","Chỉnh độ giống nhau của các lựa chọn mà vẫn giữ một đáp án rõ ràng."]
+    ],
+    "7": [
+      ["Cờ vừa được bấm. Trước khi hỏi câu đầu, cần làm gì với điểm?","Đặt điểm đầu ván","Hiện câu đầu tiên","Cộng điểm đúng ngay","Khởi tạo xong rồi mới nhận câu trả lời."],
+      ["Đã đặt điểm đầu ván. Thao tác nào đưa người chơi vào thử thách?","Hiện câu đầu tiên","Đặt điểm đầu ván","Cộng điểm đúng ngay","Khởi tạo xong rồi mới nhận câu trả lời."]
+    ],
+    "8": [
+      ["Qua mức nếu điểm ≥ 5. Có 4 điểm thì sao?","Ở mức hiện tại","Qua mức kế","Kết thúc trò chơi","Dấu ≥ gồm cả giá trị bằng ngưỡng."],
+      ["Qua mức nếu đạt ít nhất 5 điểm. Vừa đạt đúng 5 thì điều gì xảy ra?","Qua mức kế","Ở mức hiện tại","Kết thúc trò chơi","Dấu ≥ gồm cả giá trị bằng ngưỡng."]
+    ],
+    "9": [
+      ["Sau khi thua, nút chơi lại mở ván từ mức 1. Nên về đâu?","Mức 1","Mức 3","Mức ngẫu nhiên","Phân biệt bắt đầu ván mới với tiếp tục ván cũ."],
+      ["Luật cho tiếp tục ở mức đang dở là mức 3. Nút tiếp tục mở đâu?","Mức 3","Mức 1","Mức ngẫu nhiên","Phân biệt bắt đầu ván mới với tiếp tục ván cũ."]
+    ],
+    "10": [
+      ["Ngưỡng qua mức là 6. Giá trị sát bên dưới là mấy?","5","7","6","Để kiểm biên số nguyên, thử ngưỡng và hai số liền kề."],
+      ["Giá trị sát bên trên ngưỡng 6 là mấy?","7","5","6","Để kiểm biên số nguyên, thử ngưỡng và hai số liền kề."]
+    ],
+    "11": [
+      ["Bảng điểm công khai có số điện thoại nhà và điểm trò chơi. Che trường nào?","Số điện thoại nhà","Điểm trò chơi","Địa chỉ nhà","Chỉ hiển thị thông tin cần cho mục đích của bảng."],
+      ["Chỉ cần so kết quả trong trò chơi, nên giữ trường nào?","Điểm trò chơi","Số điện thoại nhà","Địa chỉ nhà","Chỉ hiển thị thông tin cần cho mục đích của bảng."]
+    ],
+    "12": [
+      ["Cần tên hiển thị không lộ thông tin cá nhân. Chọn gì?","Sao-17","Một bí danh khác chưa dùng","Ngày sinh thật","Bí danh nên khác nhau và không chứa thông tin nhận diện thật."],
+      ["Có hai người cùng dùng Sao-17. Để phân biệt, cấp gì cho bạn sau?","Một bí danh khác chưa dùng","Sao-17","Ngày sinh thật","Bí danh nên khác nhau và không chứa thông tin nhận diện thật."]
+    ],
+    "13": [
+      ["Muốn dạy máy nhận dạng bút, ảnh nào vừa rõ vật vừa kín thông tin?","Bút trên bàn trống","Chụp lại chỉ có bút","Đăng nguyên ảnh lên bảng","Nhìn cả phông nền để tránh lộ tên và mặt người."],
+      ["Ảnh có thẻ tên cạnh bút. Trước khi dùng, làm gì?","Chụp lại chỉ có bút","Bút trên bàn trống","Đăng nguyên ảnh lên bảng","Nhìn cả phông nền để tránh lộ tên và mặt người."]
+    ],
+    "14": [
+      ["Ảnh bài tập có tên thật ở góc. Trước khi chiếu em làm gì?","Che phần tên thật","Mở bản xuất và kiểm tra","Chỉ đổi tên tệp","Kiểm tra đúng tệp sẽ được chia sẻ."],
+      ["Đã xuất ảnh mới. Làm gì để biết tên không còn đọc được?","Mở bản xuất và kiểm tra","Che phần tên thật","Chỉ đổi tên tệp","Kiểm tra đúng tệp sẽ được chia sẻ."]
+    ],
+    "15": [
+      ["Muốn biết 8 điểm thuộc bạn chơi nào mà vẫn giữ riêng tư, lưu trường nào cùng điểm?","Bí danh của người chơi","Điểm của lượt chơi","Số nhà","Bí danh cùng điểm là đủ cho mục đích xem kết quả."],
+      ["Đã có bí danh. Muốn xếp kết quả theo số điểm, cần cột nào?","Điểm của lượt chơi","Bí danh của người chơi","Số nhà","Bí danh cùng điểm là đủ cho mục đích xem kết quả."]
+    ],
+    "16": [
+      ["Phân theo loại vật: ảnh bút trên nền cốc in hoa, vật chính là bút. Gắn nhãn gì?","Bút","Cốc","Hoa","Gắn nhãn cho vật chính theo quy ước của bộ học."],
+      ["Vật chính là cốc có hình cây bút in trên thành. Gắn nhãn gì?","Cốc","Bút","Hoa","Gắn nhãn cho vật chính theo quy ước của bộ học."]
+    ],
+    "17": [
+      ["Mọi ảnh thìa đều trên khăn sọc, mọi ảnh đũa trên khăn trơn. Máy có thể học nhầm gì?","Vân khăn","Chụp mỗi loại trên cả hai khăn","Đổi tất cả nhãn thìa thành đũa","Đổi nền trong từng nhóm làm nền bớt gắn chặt với nhãn."],
+      ["Ảnh học luôn ghép thìa với khăn sọc, đũa với khăn trơn. Nên thay đổi bộ ảnh thế nào để máy tập nhìn đồ vật?","Chụp mỗi loại trên cả hai khăn","Vân khăn","Đổi tất cả nhãn thìa thành đũa","Đổi nền trong từng nhóm làm nền bớt gắn chặt với nhãn."]
+    ],
+    "18": [
+      ["Đã dạy bằng bộ ảnh A. Muốn đo trên ảnh chưa thấy thì dùng bộ nào?","Bộ B chưa dùng","Bộ A đã dạy","Một trang trắng","Tách ảnh để học với ảnh để kiểm khả năng nhận ra vật mới."],
+      ["Bộ A dùng để dạy, bộ B chỉ dùng để thử. Muốn xem lại nhãn mà máy đã học, mở bộ nào?","Bộ A đã dạy","Bộ B chưa dùng","Một trang trắng","Tách ảnh để học với ảnh để kiểm khả năng nhận ra vật mới."]
+    ],
+    "19": [
+      ["Máy gọi mọi ảnh nền vàng là thìa, nền tím là đũa. Một đôi đũa trên nền vàng bị đoán gì?","Thìa","Đũa","Cốc","Đổi riêng màu nền giúp thấy quy tắc máy đang dựa vào."],
+      ["Luật máy là “nền vàng → thìa, nền tím → đũa”. Đặt bút lên nền tím, máy đoán gì?","Đũa","Thìa","Cốc","Đổi riêng màu nền giúp thấy quy tắc máy đang dựa vào."]
+    ],
+    "20": [
+      ["Máy gọi ảnh bút thành thước. Cặp thật → đoán là gì?","Bút → thước","Thước → bút","Bút → bút","Ghi nhãn đã kiểm bằng mắt trước, rồi ghi nhãn máy đoán."],
+      ["Máy gọi ảnh thước thành bút. Cặp thật → đoán là gì?","Thước → bút","Bút → thước","Bút → bút","Ghi nhãn đã kiểm bằng mắt trước, rồi ghi nhãn máy đoán."]
+    ],
+    "21": [
+      ["Trong 9 ảnh có 4 ảnh bút, còn lại là cốc. Có mấy ảnh cốc?","5","4","9","Số ảnh còn lại bằng tổng số ảnh trừ số ảnh bút."],
+      ["Trong 9 ảnh chỉ có bút và cốc. Có 5 ảnh bút. Còn mấy ảnh cốc?","4","5","9","Số ảnh còn lại bằng tổng số ảnh trừ số ảnh bút."]
+    ],
+    "22": [
+      ["Bộ thử chỉ có cốc nền sáng. Muốn biết máy đọc cốc nền tối, thiếu ảnh gì?","Cốc nền tối","Cốc nền sáng","Thêm ảnh cốc trên nền đã có","Thử cả điều kiện chưa xuất hiện trước khi khái quát kết quả."],
+      ["Bộ khác chỉ có cốc nền tối. Muốn kiểm chiều ngược lại, thiếu ảnh gì?","Cốc nền sáng","Cốc nền tối","Thêm ảnh cốc trên nền đã có","Thử cả điều kiện chưa xuất hiện trước khi khái quát kết quả."]
+    ],
+    "23": [
+      ["Bộ học có nhiều bút đứng, chưa có bút nằm. Nên bổ sung gì?","Bút nằm","Cốc có quai","Thêm bản sao ảnh bút đứng","Bổ sung ví dụ ở phần còn thiếu thay vì sao lại phần đã nhiều."],
+      ["Cả hai tư thế bút đã đủ, còn nhóm cốc chưa có cốc có quai. Bổ sung gì?","Cốc có quai","Bút nằm","Thêm bản sao ảnh bút đứng","Bổ sung ví dụ ở phần còn thiếu thay vì sao lại phần đã nhiều."]
+    ],
+    "24": [
+      ["Trên cùng 10 ảnh, số đúng từ 5 lên 8. Tăng bao nhiêu?","3 ảnh","1 ảnh","5 ảnh","So số đúng trước và sau trên cùng một bộ ảnh."],
+      ["Từ 8 đúng xuống 7 đúng. Giảm bao nhiêu?","1 ảnh","3 ảnh","5 ảnh","So số đúng trước và sau trên cùng một bộ ảnh."]
+    ],
+    "25": [
+      ["Máy chỉ thử với ảnh đủ sáng. Điều gì chưa có bằng chứng?","Nhận dạng khi tối","Nhận dạng từ bên cạnh","Tên của lớp học","Giới hạn kết luận vào những điều kiện đã kiểm."],
+      ["Máy chỉ thử vật nhìn thẳng. Điều gì chưa có bằng chứng?","Nhận dạng từ bên cạnh","Nhận dạng khi tối","Tên của lớp học","Giới hạn kết luận vào những điều kiện đã kiểm."]
+    ],
+    "29": [
+      ["Nút trả lời đúng phát hai tín hiệu cho cùng một lượt. Bảng tăng gấp đôi. Cần sửa gì?","Chỉ ghi thưởng một lần cho lượt đó","Kiểm điều kiện đúng trước khi cộng","Tăng số điểm ban đầu","Tách số lần xử lý sự kiện khỏi điều kiện được thưởng."],
+      ["Nút phát đúng một tín hiệu, nhưng sai cũng được thưởng. Cần sửa gì?","Kiểm điều kiện đúng trước khi cộng","Chỉ ghi thưởng một lần cho lượt đó","Tăng số điểm ban đầu","Tách số lần xử lý sự kiện khỏi điều kiện được thưởng."]
+    ],
+    "33": [
+      ["Ca thử yêu cầu ván mới có 0 điểm. Cần nhìn bảng lúc nào?","Ngay khi mở ván mới","Trước và sau câu đúng đó","Chỉ khi tắt máy","Đo trạng thái tại đúng thời điểm mà tiêu chí mô tả."],
+      ["Ca khác yêu cầu câu đúng đầu tiên tăng 1 điểm. Cần nhìn lúc nào để kiểm mức tăng?","Trước và sau câu đúng đó","Ngay khi mở ván mới","Chỉ khi tắt máy","Đo trạng thái tại đúng thời điểm mà tiêu chí mô tả."]
+    ]
+  },
   "examPairs": [
     [
       [3,"#Điểm đầu ván là 1, mỗi câu đúng cộng 2. Sau hai câu đúng liên tiếp, em có bao nhiêu điểm?","5"],

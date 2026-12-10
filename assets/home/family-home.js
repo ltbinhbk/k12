@@ -25,11 +25,11 @@
     pending = null; el("family-import").value = "";
     el("family-preview").hidden = true;
   }
-  function pilotMetrics() {
+  function practiceMetrics() {
     const total = {viewed:0,started:0,answered:0,correct:0};
     for (const person of K12Family.people()) {
-      const exam = JSON.parse(localStorage.getItem("k12.pixel-lab.v1.exam." + person.id + ".1.1") || "{}");
-      const practices = (exam.history || []).map(a => a.practice).filter(Boolean);
+      const exams = Object.entries(K12Family.records(person.id,["exam"])).filter(([key]) => key.startsWith("exam."));
+      const practices = exams.flatMap(([,exam]) => exam.history.map(a => a.practice)).filter(Boolean);
       if (practices.some(p => p.seen)) total.viewed++;
       if (practices.some(p => p.started)) total.started++;
       // Count each pupil's first follow-up, even after retaking the exam.
@@ -38,7 +38,7 @@
     }
     if (!total.viewed) return;
     const details = document.createElement("details");
-    text(details,"summary","Kết quả thử nghiệm lớp 1 trên thiết bị này");
+    text(details,"summary","Kết quả luyện lại trên thiết bị này");
     text(details,"p",total.started + "/" + total.viewed + " hồ sơ bắt đầu luyện sau khi xem kết quả. " +
       (total.answered ? total.correct + "/" + total.answered + " hồ sơ làm đúng câu ôn buổi sau ở lượt đầu." : "Chưa có lượt trả lời câu ôn buổi sau."));
     report.append(details);
@@ -82,7 +82,14 @@
         evidence.push("Lần thi gần nhất (" + gradeName(+key.split(".")[1]) + ", giai đoạn " + key.split(".")[2] +
           ") đạt " + a.score + "/10." + (skill ? " Bé làm đúng câu về “" + skill + "”." : ""));
       }
-      if (recalls.some(p => p.recall.correct)) evidence.push("Bé làm đúng câu mới khi ôn lại chủ đề Thiết bị vào buổi sau.");
+      const recalled = allExams.filter(({a}) => a.practice?.recall?.correct && inWeek(a.practice.recall.at))
+        .sort((left,right) => right.a.practice.recall.at - left.a.practice.recall.at)[0];
+      if (recalled) {
+        const {a,key} = recalled, p = a.practice;
+        const lesson = p.lessons[Math.max(0,p.answers.findIndex(answer => !answer.correct))];
+        const skill = a.items.find(item => item.lesson === lesson)?.skill;
+        evidence.push("Buổi ôn sau, bé đã tự làm đúng câu mới về “" + skill + "” (" + gradeName(+key.split(".")[1]) + ").");
+      }
       text(report,"p",evidence.join(" ") || "Gia đình có thể mở bài làm đã lưu và cùng bé thử lại một câu.");
       text(report,"h4","Buổi tới nên luyện gì?");
       const lastExam = exams[0]?.a;
@@ -113,7 +120,7 @@
         };
       }
     }
-    pilotMetrics();
+    practiceMetrics();
   }
   async function refresh() {
     const token = ++view, child = K12Family.selected(), directory = K12Family.directory();
@@ -140,14 +147,13 @@
     enLink.search = csLink.search = "?ho-so=" + encodeURIComponent(child.id);
     enLink.hash = "#hoc-tiep";
     el("en-enter").textContent = (started ? "Học tiếp · " : "Bắt đầu · ") + lessons[level][i][0] + " →";
-    const review = Object.entries(records).some(([key,r]) => key === "exam.1.1" && r.history.some(a => {
-      const p = a.practice; return p?.started && (!p.finished || (!p.recall && p.finished < new Date().setHours(0,0,0,0)));
-    }));
+    const review = PracticeProgress.next(Object.entries(records),g);
     if (draft) {
       csLink.hash = "#lop/" + g + "/kiem-tra/" + draft[0].split(".")[2];
       el("cs-enter").textContent = "Làm tiếp bài kiểm tra →";
     } else if (review) {
-      csLink.hash = "#lop/1"; el("cs-enter").textContent = "Tiếp tục luyện lại →";
+      csLink.hash = "#lop/" + review.grade;
+      el("cs-enter").textContent = (review.recall ? "Câu ôn hôm nay · " : "Tiếp tục luyện lại · ") + gradeName(review.grade) + " →";
     } else {
       let next = recent || 1;
       if (recent && records["lesson." + g + "." + recent]?.done) {

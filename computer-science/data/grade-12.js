@@ -1,4 +1,114 @@
 window.courses[12] = {
+  "practicePairs": {
+    "1": [
+      ["Trong ba lượt mượn, người trực đều tra hai sổ trước khi xác nhận. Dòng ghi nào là quan sát?","Cả ba lượt đều phải tra hai sổ","Giả thuyết cần kiểm","Thước đo đã được xác nhận","Tách điều nhìn thấy khỏi cách giải thích hoặc giải pháp được phỏng đoán."],
+      ["Nhận định “họ chắc chắn sẽ thích dùng app” hiện thuộc loại nào?","Giả thuyết cần kiểm","Cả ba lượt đều phải tra hai sổ","Thước đo đã được xác nhận","Tách điều nhìn thấy khỏi cách giải thích hoặc giải pháp được phỏng đoán."]
+    ],
+    "2": [
+      ["Muốn biết người trực kiểm hàng trả thế nào, phỏng vấn ai?","Người trực nhận trả","Người mượn đã dừng ở bước đó","Chỉ hỏi người viết mã","Chọn vai trò trực tiếp thực hiện hoặc gặp vướng mắc ở bước đang xét."],
+      ["Muốn biết tại sao người mượn dừng ở bước chọn thiết bị, hỏi ai trước?","Người mượn đã dừng ở bước đó","Người trực nhận trả","Chỉ hỏi người viết mã","Chọn vai trò trực tiếp thực hiện hoặc gặp vướng mắc ở bước đang xét."]
+    ],
+    "3": [
+      ["Ghi nhận 4 người không tìm được tình trạng còn hàng. Nhu cầu nào có bằng chứng?","Thấy tình trạng sẵn có khi chọn","Thấy hạn trả sau khi mượn","Đổi mọi biểu tượng","Diễn đạt nhu cầu từ đúng điểm người dùng gặp khó."],
+      ["Ba người kiểm được tình trạng nhưng không biết thời điểm phải trả. Nhu cầu nào có bằng chứng?","Thấy hạn trả sau khi mượn","Thấy tình trạng sẵn có khi chọn","Đổi mọi biểu tượng","Diễn đạt nhu cầu từ đúng điểm người dùng gặp khó."]
+    ],
+    "4": [
+      ["Bản trình diễn chỉ cần mô phỏng trạng thái thiết bị. Dùng gì cho người mượn?","Mã người dùng giả","Đồng ý cho mục đích ghi hình cụ thể","Danh bạ thật của cả lớp","Chọn dữ liệu tối thiểu cho mục đích và xin phép khi ghi dữ liệu nhận diện."],
+      ["Muốn ghi hình một người dùng thật để nghiên cứu, trước tiên cần gì?","Đồng ý cho mục đích ghi hình cụ thể","Mã người dùng giả","Danh bạ thật của cả lớp","Chọn dữ liệu tối thiểu cho mục đích và xin phép khi ghi dữ liệu nhận diện."]
+    ],
+    "5": [
+      ["Mục tiêu là rút ngắn thời gian tra cứu. Đo đại lượng nào?","Số giây từ bắt đầu tra đến thấy kết quả","Lượt chọn nhầm trên tổng lượt thử","Số dòng mã","Thước đo cần phản ánh trực tiếp mục tiêu của người dùng."],
+      ["Mục tiêu đổi thành giảm nhầm thiết bị. Nên đếm gì?","Lượt chọn nhầm trên tổng lượt thử","Số giây từ bắt đầu tra đến thấy kết quả","Số dòng mã","Thước đo cần phản ánh trực tiếp mục tiêu của người dùng."]
+    ],
+    "6": [
+      ["Thiết bị chưa được chọn. Bước nào cần trước khi xác nhận mượn?","Tìm và chọn thiết bị","Kết quả mượn kèm thiết bị đã chọn","Màn hình trống","Sắp bước theo thông tin cần có và phản hồi sau hành động."],
+      ["Đã xác nhận mượn và máy ghi xong. Người dùng cần thấy gì tiếp?","Kết quả mượn kèm thiết bị đã chọn","Tìm và chọn thiết bị","Màn hình trống","Sắp bước theo thông tin cần có và phản hồi sau hành động."]
+    ],
+    "7": [
+      ["Chỉ cần thử nhu cầu “biết máy nào còn rảnh”. Lát thử nhỏ nhất là gì?","Tra thiết bị và xem trạng thái","Trả một thiết bị đang mượn và xem trạng thái mới","Làm trang quảng cáo","Chọn chức năng đủ để người dùng hoàn tất đúng việc đang kiểm chứng."],
+      ["Nhu cầu cần kiểm là “ghi nhận trả lại”. Chức năng tối thiểu cho ca đó là gì?","Trả một thiết bị đang mượn và xem trạng thái mới","Tra thiết bị và xem trạng thái","Làm trang quảng cáo","Chọn chức năng đủ để người dùng hoàn tất đúng việc đang kiểm chứng."]
+    ],
+    "8": [
+      ["Tab đi tới nút mượn nhưng không biết đang ở nút nào. Cần sửa gì?","Dấu tiêu điểm nhìn được","Thứ tự và khả năng lấy tiêu điểm","Tên tệp ảnh nền","Phải đến được điều khiển bằng bàn phím và thấy mình đang ở đâu."],
+      ["Dấu tiêu điểm rõ nhưng Tab không tới được nút trả. Cần sửa gì?","Thứ tự và khả năng lấy tiêu điểm","Dấu tiêu điểm nhìn được","Tên tệp ảnh nền","Phải đến được điều khiển bằng bàn phím và thấy mình đang ở đâu."]
+    ],
+    "9": [
+      ["Hai người cùng chọn bản D8 cuối cùng. Rủi ro nào cần ghi?","Hai lượt mượn cùng có hiệu lực","Người dùng gửi lặp vì chưa biết kết quả","Tên thiết bị quá ngắn","Mô tả điểm hỏng theo trình tự hành động và hậu quả quan sát được."],
+      ["Đã ghi lượt mượn nhưng mạng ngắt trước màn xác nhận. Rủi ro nào đáng thử?","Người dùng gửi lặp vì chưa biết kết quả","Hai lượt mượn cùng có hiệu lực","Tên thiết bị quá ngắn","Mô tả điểm hỏng theo trình tự hành động và hậu quả quan sát được."]
+    ],
+    "10": [
+      ["Tiêu chí “dễ mượn” còn mơ hồ. Thay bằng tiêu chí kiểm được nào?","Chọn D3 rảnh và thấy lượt mượn D3 sau khi mở lại","Ngưỡng thời gian và điều kiện thử","Số màu của thiết bị","Tiêu chí nghiệm thu cần tình huống và kết quả có thể đối chiếu."],
+      ["Mục tiêu “tra nhanh” cần chốt thêm thông tin nào trước khi đo?","Ngưỡng thời gian và điều kiện thử","Chọn D3 rảnh và thấy lượt mượn D3 sau khi mở lại","Số màu của thiết bị","Tiêu chí nghiệm thu cần tình huống và kết quả có thể đối chiếu."]
+    ],
+    "11": [
+      ["Sau khi trình duyệt gửi yêu cầu mượn, thành phần nào kiểm quyền ghi?","Bộ xử lý máy chủ","Kho dữ liệu bền","Nút vừa bấm","Lần theo yêu cầu từ giao diện qua xử lý đến lưu trữ."],
+      ["Sau khi ghi thành công, nơi nào giữ được dữ liệu qua lần tải trang mới?","Kho dữ liệu bền","Bộ xử lý máy chủ","Nút vừa bấm","Lần theo yêu cầu từ giao diện qua xử lý đến lưu trữ."]
+    ],
+    "12": [
+      ["Một trường cần làm việc khi mất mạng. Khi so hai kiến trúc, tiêu chí nào quan trọng?","Khả năng thao tác và lưu lúc ngoại tuyến","Đồng bộ và xử lý cập nhật đồng thời","Độ dài tên kiến trúc","So phương án theo ràng buộc vận hành của trường."],
+      ["Nhu cầu chính là nhiều quầy cùng thấy một trạng thái. Cần so khả năng nào?","Đồng bộ và xử lý cập nhật đồng thời","Khả năng thao tác và lưu lúc ngoại tuyến","Độ dài tên kiến trúc","So phương án theo ràng buộc vận hành của trường."]
+    ],
+    "13": [
+      ["Muốn thử xem bạn có tìm thấy nút trả thiết bị không. Mẫu nào phù hợp?","Màn hình có thiết bị đang mượn và thao tác trả","Màn kết quả mượn có mã và hạn trả","Trang giới thiệu thành viên nhóm","Mẫu cần cho người dùng thực hiện hoặc đọc đúng phần đang kiểm."],
+      ["Muốn kiểm câu xác nhận sau khi mượn có đủ thông tin. Cần đưa cho bạn mẫu nào?","Màn kết quả mượn có mã và hạn trả","Màn hình có thiết bị đang mượn và thao tác trả","Trang giới thiệu thành viên nhóm","Mẫu cần cho người dùng thực hiện hoặc đọc đúng phần đang kiểm."]
+    ],
+    "14": [
+      ["Bạn đang thử mẫu lần đầu và dừng ở bước chọn máy. Người quan sát nên làm gì trước?","Ghi chỗ dừng và hỏi bạn đang tìm gì","Vì sao bạn đã chọn đường đi đó?","Bấm thay để hoàn thành thật nhanh","Tránh dẫn đường trong lúc quan sát rồi hỏi lại về hành động cụ thể."],
+      ["Bạn đã kết thúc thử. Muốn kiểm nguyên nhân vướng, hỏi gì?","Vì sao bạn đã chọn đường đi đó?","Ghi chỗ dừng và hỏi bạn đang tìm gì","Bấm thay để hoàn thành thật nhanh","Tránh dẫn đường trong lúc quan sát rồi hỏi lại về hành động cụ thể."]
+    ],
+    "15": [
+      ["Nhật ký chỉ ghi “chọn lưu cục bộ”. Thiếu phần nào để hiểu quyết định?","Lý do chọn và điều kiện áp dụng","Phương án thay thế và đánh đổi đã ghi","Tổng số buổi họp","Lưu cả căn cứ và các phương án để có thể xét lại quyết định."],
+      ["Điều kiện thay đổi thành nhiều quầy dùng chung. Để xét lại, cần mở phần nào của nhật ký?","Phương án thay thế và đánh đổi đã ghi","Lý do chọn và điều kiện áp dụng","Tổng số buổi họp","Lưu cả căn cứ và các phương án để có thể xét lại quyết định."]
+    ],
+    "16": [
+      ["Thẻ việc ghi “làm luồng trả” nhưng hai bạn đều nghĩ người kia phụ trách. Cần thêm gì?","Người chịu trách nhiệm","Dấu hiệu hoàn tất có thể kiểm tra","Tên máy tính của nhóm","Mỗi việc cần người nhận rõ ràng và kết quả có thể xác nhận."],
+      ["Đã rõ người phụ trách nhưng hai bạn hiểu khác nhau thế nào là xong. Cần thêm gì?","Dấu hiệu hoàn tất có thể kiểm tra","Người chịu trách nhiệm","Tên máy tính của nhóm","Mỗi việc cần người nhận rõ ràng và kết quả có thể xác nhận."]
+    ],
+    "17": [
+      ["Trang mượn báo xong nhưng đang dùng dữ liệu giả trong giao diện. Để kiểm lát cắt xuyên suốt cần gì?","Ghi thật vào kho thử rồi đọc lại","Đường phản hồi từ xử lý tới giao diện","Chỉ thay màu nút","Lát cắt hoàn chỉnh đi từ hành động đến lưu dữ liệu và phản hồi."],
+      ["Kho thử đã lưu đúng nhưng giao diện không hiện phản hồi. Kiểm đoạn nào tiếp?","Đường phản hồi từ xử lý tới giao diện","Ghi thật vào kho thử rồi đọc lại","Chỉ thay màu nút","Lát cắt hoàn chỉnh đi từ hành động đến lưu dữ liệu và phản hồi."]
+    ],
+    "18": [
+      ["Test hai người mượn cùng máy. Phải kiểm số lượt hiệu lực tối đa là mấy?","1","2","0","Test cần bảo vệ quy tắc chống trùng mà không chặn lượt độc lập."],
+      ["Hai người mượn hai máy khác nhau, đều còn rảnh. Kỳ vọng có mấy lượt thành công?","2","1","0","Test cần bảo vệ quy tắc chống trùng mà không chặn lượt độc lập."]
+    ],
+    "19": [
+      ["AI gợi ý bỏ kiểm trạng thái để mã ngắn hơn. Ca nào cho biết hậu quả?","Thử mượn thiết bị đang có người giữ","So giờ hiển thị với giờ lưu cho một lượt mẫu","Đếm dòng mã ít hơn","Chọn ca thử nhắm vào hành vi mà thay đổi có thể làm sai."],
+      ["AI gợi ý đổi cách hiển thị giờ trả. Ca nào kiểm trực tiếp thay đổi đó?","So giờ hiển thị với giờ lưu cho một lượt mẫu","Thử mượn thiết bị đang có người giữ","Đếm dòng mã ít hơn","Chọn ca thử nhắm vào hành vi mà thay đổi có thể làm sai."]
+    ],
+    "20": [
+      ["Nhóm khác không biết chạy phiên bản nào. Bổ sung gì vào gói bàn giao?","Mã phiên bản và lệnh khởi chạy","Dữ liệu mẫu cùng trạng thái ban đầu","Ảnh chụp màn hình thay cho dữ liệu","Bản thử tái lập cần mã, hướng dẫn và dữ liệu cho ca thử."],
+      ["Chạy được nhưng kho rỗng nên không thử được mượn và trả. Cần bổ sung gì?","Dữ liệu mẫu cùng trạng thái ban đầu","Mã phiên bản và lệnh khởi chạy","Ảnh chụp màn hình thay cho dữ liệu","Bản thử tái lập cần mã, hướng dẫn và dữ liệu cho ca thử."]
+    ],
+    "21": [
+      ["Bộ dữ liệu chỉ gồm máy rảnh. Muốn thử nhánh từ chối mượn trùng, thêm gì?","Máy đang có người mượn","Mã ngoài danh mục","Thêm bản sao của một mã hợp lệ","Tạo dữ liệu phù hợp từng nhánh trong quy trình thực tế."],
+      ["Bộ chỉ có mã hợp lệ. Muốn thử trường hợp tra không thấy, thêm đầu vào nào?","Mã ngoài danh mục","Máy đang có người mượn","Thêm bản sao của một mã hợp lệ","Tạo dữ liệu phù hợp từng nhánh trong quy trình thực tế."]
+    ],
+    "22": [
+      ["Người thử chỉ đồng ý lưu nhận xét chữ. Nhóm có thể giữ gì theo thỏa thuận?","Nhận xét chữ đã đồng ý","Sự đồng ý riêng cho ghi âm","Tự bật micro trong nền","Phạm vi đồng ý phải khớp dữ liệu và mục đích thu."],
+      ["Muốn dùng thêm bản ghi âm ở buổi sau, nhóm cần gì trước khi ghi?","Sự đồng ý riêng cho ghi âm","Nhận xét chữ đã đồng ý","Tự bật micro trong nền","Phạm vi đồng ý phải khớp dữ liệu và mục đích thu."]
+    ],
+    "23": [
+      ["Thời gian tra giảm từ 36 còn 24 giây. Mỗi lượt tiết kiệm mấy giây?","12","6","30","So hiệu giữa số đo trước và sau trong cùng điều kiện."],
+      ["Thời gian tra giảm từ 36 còn 30 giây. Mỗi lượt tiết kiệm mấy giây?","6","12","30","So hiệu giữa số đo trước và sau trong cùng điều kiện."]
+    ],
+    "24": [
+      ["Khôi phục xong, muốn kiểm dữ liệu đủ. Nên so gì?","Các mã và trạng thái với bản sao mẫu","Chạy một lượt mượn rồi trả trên bản phục hồi","Chỉ kiểm tên tệp","Kiểm nội dung đã phục hồi và khả năng thực hiện luồng thật."],
+      ["Dữ liệu đã khớp. Muốn kiểm hệ thống hoạt động sau phục hồi, làm gì?","Chạy một lượt mượn rồi trả trên bản phục hồi","Các mã và trạng thái với bản sao mẫu","Chỉ kiểm tên tệp","Kiểm nội dung đã phục hồi và khả năng thực hiện luồng thật."]
+    ],
+    "25": [
+      ["Một lỗi làm mất bản ghi và một lỗi lệch màu. Nên xử lý gì trước bàn giao?","Lỗi mất bản ghi","Ca từng gây mất dữ liệu nay đọc lại đủ bản ghi","Đã đổi màu cho đẹp","Ưu tiên theo hậu quả và đóng việc sau phép thử xác nhận."],
+      ["Đã sửa lỗi mất bản ghi. Chứng cứ nào cho thấy mục này có thể đóng?","Ca từng gây mất dữ liệu nay đọc lại đủ bản ghi","Lỗi mất bản ghi","Đã đổi màu cho đẹp","Ưu tiên theo hậu quả và đóng việc sau phép thử xác nhận."]
+    ],
+    "31": [
+      ["Bạn thử trả D7 nhưng lạc sang màn mượn. Bằng chứng nào giúp sửa?","Các bước bạn đã đi và chỗ rẽ nhầm","Người thử mới tìm đúng luồng trả với cùng nhiệm vụ","Số ảnh thiết kế","Ghi hành vi ban đầu rồi thử lại cùng mục tiêu sau chỉnh sửa."],
+      ["Đã đổi nhãn nút. Bằng chứng nào cho thấy vấn đề được cải thiện?","Người thử mới tìm đúng luồng trả với cùng nhiệm vụ","Các bước bạn đã đi và chỗ rẽ nhầm","Số ảnh thiết kế","Ghi hành vi ban đầu rồi thử lại cùng mục tiêu sau chỉnh sửa."]
+    ],
+    "33": [
+      ["D6 đang rảnh. Hai yêu cầu mượn D6 đồng thời. Điều kiện nghiệm thu là gì?","Chỉ một người có lượt hiệu lực trên D6","Người kế tiếp có thể mượn D6 thành công","Cấm mượn D6 vĩnh viễn","Kiểm quy tắc trong khi đang mượn và sau khi trạng thái đã được giải phóng."],
+      ["D6 đã được trả hợp lệ. Muốn nghiệm thu khả năng dùng lại, kiểm gì?","Người kế tiếp có thể mượn D6 thành công","Chỉ một người có lượt hiệu lực trên D6","Cấm mượn D6 vĩnh viễn","Kiểm quy tắc trong khi đang mượn và sau khi trạng thái đã được giải phóng."]
+    ]
+  },
   "examPairs": [
     [
       [3,"Quan sát thấy 4 lượt phải hỏi máy chiếu còn rảnh không. Phát biểu nào có bằng chứng?","Bốn lượt quan sát cần xác nhận tình trạng","Mọi người trong trường muốn mua máy mới","Ai cũng thích cùng một giao diện"],

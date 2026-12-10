@@ -43,6 +43,21 @@ test("a recording-free export and a partly answered order question can be restor
   assert.doesNotThrow(()=>backup.parse(JSON.stringify(input)));
 });
 
+test("final exams can restore practice on a missed project lesson and an earlier stage", () => {
+  const input = saved(), exam = input.science["exam.1.1"];
+  delete input.science["exam.1.1"];
+  input.science["exam.12.6"] = exam;
+  const a = exam.history[0];
+  a.items[0].lesson=33;
+  a.items[1].lesson=14;
+  a.practice.lessons=[33,14];
+  a.practice.answers.push({choice:1,correct:false,at:140});
+  assert.doesNotThrow(()=>backup.parse(JSON.stringify(input)));
+  a.correct[1]=true;
+  a.score=2;
+  assert.throws(()=>backup.parse(JSON.stringify(input)),/định dạng/);
+});
+
 test("invalid data cannot target another profile, omit a claimed recording or corrupt a lesson",() => {
   for (const change of [
     p=>{p.version=2;},

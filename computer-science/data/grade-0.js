@@ -1,4 +1,114 @@
 window.courses[0] = {
+  "practicePairs": {
+    "1": [
+      ["Tay đang khô. Muốn rửa tay, con làm gì trước khi xoa xà phòng?","Làm ướt tay","Lau bằng khăn","Thổi lên xà phòng","Nước làm ướt tay trước khi rửa. Khăn dùng sau khi tay đã sạch."],
+      ["Tay vừa xả hết bọt. Con làm gì để tay khô?","Lau bằng khăn","Làm ướt tay","Thổi lên xà phòng","Nước làm ướt tay trước khi rửa. Khăn dùng sau khi tay đã sạch."]
+    ],
+    "2": [
+      ["Quả chuối còn nguyên vỏ. Trước khi ăn phần ruột, con làm gì?","Bóc vỏ","Ăn phần ruột","Cất quả vào hộp","Bóc vỏ để lấy được phần ruột rồi mới ăn."],
+      ["Con đã bóc vỏ xong. Bước tiếp để thưởng thức quả chuối là gì?","Ăn phần ruột","Bóc vỏ","Cất quả vào hộp","Bóc vỏ để lấy được phần ruột rồi mới ăn."]
+    ],
+    "3": [
+      ["Bạn giơ thẻ “vỗ tay”. Con làm robot thì làm gì?","Vỗ hai bàn tay","Đưa tay lên cao","Ngồi xuống đất","Nhìn thẻ bạn đang giơ rồi làm đúng động tác trên thẻ."],
+      ["Bạn đổi sang thẻ “giơ tay”. Con làm gì?","Đưa tay lên cao","Vỗ hai bàn tay","Ngồi xuống đất","Nhìn thẻ bạn đang giơ rồi làm đúng động tác trên thẻ."]
+    ],
+    "4": [
+      ["Con mở hộp bút, …, đóng nắp. Muốn cất bút thì thiếu bước nào?","Đặt bút vào hộp","Lấy bút ra","Vỗ tay","Để cất thì đưa bút vào. Để viết thì lấy bút ra."],
+      ["Con mở hộp, …, rồi viết bằng bút. Lần này thiếu bước nào?","Lấy bút ra","Đặt bút vào hộp","Vỗ tay","Để cất thì đưa bút vào. Để viết thì lấy bút ra."]
+    ],
+    "5": [
+      ["Con muốn lấy bóng khỏi túi có khóa. Việc đầu tiên là gì?","Mở khóa túi","Đóng khóa túi","Lăn bóng đi","Mở túi trước khi lấy đồ. Đóng túi sau khi cất đồ."],
+      ["Bóng đã ở trong túi. Muốn bóng khỏi rơi, việc cuối là gì?","Đóng khóa túi","Mở khóa túi","Lăn bóng đi","Mở túi trước khi lấy đồ. Đóng túi sau khi cất đồ."]
+    ],
+    "6": [
+      ["Gấu nhìn sang trái. Nó bước thẳng một ô. Ô mới ở đâu?","Bên trái","Phía dưới","Phía trên","Một bước thẳng đưa gấu sang ô ngay trước mặt."],
+      ["Gấu nhìn xuống hàng dưới. Nó bước thẳng một ô. Ô mới ở đâu?","Phía dưới","Bên trái","Phía trên","Một bước thẳng đưa gấu sang ô ngay trước mặt."]
+    ],
+    "7": [
+      ["Gấu đứng trên ô hoa. Nó xoay đầu sang phải. Chân còn ở đâu?","Ô hoa","Ô lá","Ô sao ở xa","Xoay chỉ đổi hướng nhìn. Bước mới làm chân đổi ô."],
+      ["Từ ô hoa, gấu nhìn về ô lá sát bên rồi bước một bước. Chân ở đâu?","Ô lá","Ô hoa","Ô sao ở xa","Xoay chỉ đổi hướng nhìn. Bước mới làm chân đổi ô."]
+    ],
+    "8": [
+      ["Robot nhìn lên. Nó xoay trái rồi bước. Nó đến ô nào?","Ô bên trái","Ô phía trên","Ô phía dưới","Xem robot đang nhìn hướng nào vào đúng lúc bước."],
+      ["Robot nhìn lên. Nó bước trước rồi mới xoay trái. Nó dừng ở ô nào?","Ô phía trên","Ô bên trái","Ô phía dưới","Xem robot đang nhìn hướng nào vào đúng lúc bước."]
+    ],
+    "9": [
+      ["Con làm robot, bạn làm người ra lệnh. Ai giơ thẻ?","Bạn","Con","Cả hai cùng bước","Người ra lệnh giơ thẻ. Bạn đóng robot nhìn thẻ rồi làm theo."],
+      ["Bạn làm robot. Con cầm bộ thẻ để ra lệnh. Ai giơ thẻ?","Con","Bạn","Cả hai cùng bước","Người ra lệnh giơ thẻ. Bạn đóng robot nhìn thẻ rồi làm theo."]
+    ],
+    "10": [
+      ["Xe ở ô giữa, nhìn sang phải. Con đoán một bước nữa xe tới đâu?","Sát bên phải","Ngay bên dưới","Ở nguyên ô giữa","Đặt ngón tay ở ô của xe rồi dịch một ô theo hướng xe nhìn."],
+      ["Xe ở ô giữa, nhìn xuống. Một bước nữa xe tới đâu?","Ngay bên dưới","Sát bên phải","Ở nguyên ô giữa","Đặt ngón tay ở ô của xe rồi dịch một ô theo hướng xe nhìn."]
+    ],
+    "11": [
+      ["Đường đi bắt đầu ở bông hoa và kết thúc ở lá. Con vẽ dấu chân đầu ở đâu?","Ô hoa","Ô lá","Giữa hai ô","Dấu chân đầu cho biết phải đặt bạn chơi ở đâu trước khi đi."],
+      ["Đổi đường đi từ lá đến hoa. Dấu chân đầu đặt ở đâu?","Ô lá","Ô hoa","Giữa hai ô","Dấu chân đầu cho biết phải đặt bạn chơi ở đâu trước khi đi."]
+    ],
+    "12": [
+      ["Gấu muốn tới ô trăng. Con đặt cờ đích ở đâu?","Ô trăng","Ô mây","Ô xuất phát","Cờ đích đánh dấu nơi cần tới sau thẻ cuối."],
+      ["Đổi nhiệm vụ thành đến ô mây. Cờ đích chuyển tới đâu?","Ô mây","Ô trăng","Ô xuất phát","Cờ đích đánh dấu nơi cần tới sau thẻ cuối."]
+    ],
+    "13": [
+      ["Quả bóng nằm sát bên phải thỏ. Con chọn mũi tên nào?","→ Phải","↑ Lên","↓ Xuống","Đầu mũi tên chỉ về ô muốn đến."],
+      ["Quả bóng nằm sát phía trên thỏ. Con chọn mũi tên nào?","↑ Lên","→ Phải","↓ Xuống","Đầu mũi tên chỉ về ô muốn đến."]
+    ],
+    "14": [
+      ["Đích ở chéo trên trái. Thỏ đã đi lên một ô. Thẻ còn thiếu là gì?","← Trái","↑ Lên","→ Phải","Trên lưới trống, một bước lên và một bước trái có thể đổi thứ tự."],
+      ["Thỏ cần tới ô chéo trên trái. Thỏ đi trái một ô trước. Còn thiếu thẻ nào?","↑ Lên","← Trái","→ Phải","Trên lưới trống, một bước lên và một bước trái có thể đổi thứ tự."]
+    ],
+    "15": [
+      ["Con đặt các thẻ → → ↑. Có mấy thẻ?","Ba","Hai","Bốn","Chạm mỗi thẻ một lần khi đếm."],
+      ["Con cất một thẻ, còn → ↑. Có mấy thẻ?","Hai","Ba","Bốn","Chạm mỗi thẻ một lần khi đếm."]
+    ],
+    "16": [
+      ["Gấu cần đi lên hai ô. Bạn đặt ↑ rồi →. Thẻ nào làm gấu đi lệch?","→","↑","↓","So hướng cần đi với từng thẻ để tìm thẻ lệch."],
+      ["Gấu cần qua phải hai ô. Bạn đặt → rồi ↑. Thẻ nào làm gấu đi lệch?","↑","→","↓","So hướng cần đi với từng thẻ để tìm thẻ lệch."]
+    ],
+    "17": [
+      ["Mẫu ↑ → ↓. Bạn đặt ↑ ← ↓. Khác lần đầu ở thẻ nào?","Thẻ thứ hai","Thẻ thứ ba","Thẻ đầu","So hai dãy từ trái sang phải. Dừng khi thấy hai mũi tên khác nhau."],
+      ["Mẫu ↑ → ↓. Bạn đặt ↑ → ↑. Khác lần đầu ở thẻ nào?","Thẻ thứ ba","Thẻ thứ hai","Thẻ đầu","So hai dãy từ trái sang phải. Dừng khi thấy hai mũi tên khác nhau."]
+    ],
+    "18": [
+      ["Bóng ở dưới gấu một ô. Con thay thẻ đi sai bằng thẻ nào?","↓ Xuống","← Trái","↑ Lên","Thay một thẻ sao cho mũi tên chỉ từ gấu tới bóng."],
+      ["Bóng chuyển sang trái gấu một ô. Bây giờ phải thay bằng thẻ nào?","← Trái","↓ Xuống","↑ Lên","Thay một thẻ sao cho mũi tên chỉ từ gấu tới bóng."]
+    ],
+    "19": [
+      ["Muốn xem bước đầu của gấu, con lật mấy thẻ trước?","Một thẻ","Cả dãy thẻ","Chỉ thẻ cuối","Lật từng thẻ để nhìn từng bước. Sau đó ghép cả dãy để thử đường đi."],
+      ["Con đã thử xong từng thẻ. Muốn xem cả đường liền mạch, con dùng gì?","Cả dãy thẻ","Một thẻ","Chỉ thẻ cuối","Lật từng thẻ để nhìn từng bước. Sau đó ghép cả dãy để thử đường đi."]
+    ],
+    "20": [
+      ["Sửa đường tới hoa xong, con chạy lại và gấu dừng đúng ô hoa. Con thấy gì?","Gấu tới đúng đích","Gấu còn cách đích","Gấu biến mất","Nhìn ô cuối của gấu rồi so với ô hoa."],
+      ["Đích là bông hoa. Gấu chạy hết thẻ rồi dừng cách hoa một ô. Con thấy gì?","Gấu còn cách đích","Gấu tới đúng đích","Gấu biến mất","Nhìn ô cuối của gấu rồi so với ô hoa."]
+    ],
+    "21": [
+      ["Con muốn bật sáng bằng nút bấm. Con chọn đồ nào?","Đèn bàn có nút","Điều khiển ti vi","Viên sỏi","Nhìn đồ vật và chọn chiếc nút làm đúng việc con muốn."],
+      ["Con muốn đổi kênh ti vi bằng nút bấm. Con chọn gì?","Điều khiển ti vi","Đèn bàn có nút","Viên sỏi","Nhìn đồ vật và chọn chiếc nút làm đúng việc con muốn."]
+    ],
+    "22": [
+      ["Trên máy nghe nhạc, nút ▶ dùng để làm gì?","Phát nhạc","Tạm dừng nhạc","Chụp ảnh","Tam giác là phát. Hai vạch là tạm dừng."],
+      ["Con đang nghe nhạc. Nút ⏸ dùng để làm gì?","Tạm dừng nhạc","Phát nhạc","Chụp ảnh","Tam giác là phát. Hai vạch là tạm dừng."]
+    ],
+    "23": [
+      ["Luật chơi là chỉ đi khi có thẻ bước. Bạn chưa giơ thẻ. Gấu làm gì?","Đứng chờ","Bước một ô","Tự chạy ba ô","Gấu chờ chỉ dẫn rồi mới làm theo thẻ."],
+      ["Bạn giơ thẻ bước một ô. Bây giờ gấu làm gì?","Bước một ô","Đứng chờ","Tự chạy ba ô","Gấu chờ chỉ dẫn rồi mới làm theo thẻ."]
+    ],
+    "24": [
+      ["Ảnh là quả táo, máy bảo “quả lê”. Máy đoán thế nào?","Đoán sai","Đoán đúng","Chưa có ảnh","Con nhìn ảnh thật rồi so với tên máy vừa nói."],
+      ["Ảnh là con vịt, máy cũng bảo “con vịt”. Máy đoán thế nào?","Đoán đúng","Đoán sai","Chưa có ảnh","Con nhìn ảnh thật rồi so với tên máy vừa nói."]
+    ],
+    "25": [
+      ["Máy hiện nút lạ mà con chưa hiểu. Con làm gì?","Nhờ cô xem cùng","Chỉ nút cô vừa hướng dẫn","Bấm tất cả các nút","Khi chưa rõ, con hỏi người lớn tin cậy rồi cùng làm thử."],
+      ["Cô đã giải thích và mời con chỉ nút phát nhạc. Con làm gì tiếp?","Chỉ nút cô vừa hướng dẫn","Nhờ cô xem cùng","Bấm tất cả các nút","Khi chưa rõ, con hỏi người lớn tin cậy rồi cùng làm thử."]
+    ],
+    "27": [
+      ["Bạn nhìn bản đồ thấy đường đi nhưng chưa biết bắt đầu đâu. Cần dấu gì?","Dấu chân đầu","Cờ ở đích","Thêm một ô trống","Bản đồ cần chỉ rõ cả nơi xuất phát và nơi muốn đến."],
+      ["Bạn đã biết ô đầu nhưng chưa biết phải tới đâu. Cần dấu gì?","Cờ ở đích","Dấu chân đầu","Thêm một ô trống","Bản đồ cần chỉ rõ cả nơi xuất phát và nơi muốn đến."]
+    ],
+    "32": [
+      ["Con vừa sửa một thẻ. Muốn so với lần trước, con đặt gấu ở đâu?","Ô đầu như cũ","Ô gấu đang đứng","Một ô bất kỳ","Thử lại từ cùng chỗ rồi kiểm tra chỗ gấu dừng."],
+      ["Đã chạy hết dãy mới. Con nhìn ô nào để biết gấu có tới đích?","Ô gấu đang đứng","Ô đầu như cũ","Một ô bất kỳ","Thử lại từ cùng chỗ rồi kiểm tra chỗ gấu dừng."]
+    ]
+  },
   "examPairs": [
     [
       [2,"Muốn bỏ khối gỗ vào hộp đang đóng, con làm gì trước?","Mở nắp hộp","Đóng nắp hộp","Lắc hộp"],

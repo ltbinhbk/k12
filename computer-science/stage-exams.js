@@ -316,11 +316,11 @@ const StageExams = (() => {
           const result = history[Number(details.dataset.attempt)];
           body.innerHTML = '<section class="exam-ai"></section>' + review(result, g);
           mountFeedback($(".exam-ai", body), g, u, c, result, storageKey);
-          if (QuickPractice.supports(g,u) && result.correct.includes(false)) {
+          if (result.correct.includes(false)) {
             const practice = document.createElement("section");
             practice.className = "quick-practice";
             $(".exam-ai", body).after(practice);
-            QuickPractice.mount(practice,c,result,storageKey);
+            QuickPractice.mount(practice,g,u,c,result,storageKey);
           }
         };
         details.ontoggle = showAttempt;

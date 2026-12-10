@@ -1,4 +1,114 @@
 window.courses[10] = {
+  "practicePairs": {
+    "1": [
+      ["Muốn biết người trực coi hai lịch thế nào là xung đột, nên hỏi gì?","Hai lượt nào không thể cùng chấp nhận?","Ai cần biết khi một lượt bị hủy?","Bạn thích trang màu gì?","Mỗi câu phỏng vấn nên làm rõ một quy tắc hoặc trách nhiệm cụ thể."],
+      ["Muốn biết phải báo cho ai khi hủy phòng, nên hỏi gì?","Ai cần biết khi một lượt bị hủy?","Hai lượt nào không thể cùng chấp nhận?","Bạn thích trang màu gì?","Mỗi câu phỏng vấn nên làm rõ một quy tắc hoặc trách nhiệm cụ thể."]
+    ],
+    "2": [
+      ["Đã có ngày và khung giờ. Thiếu trường nào để phân biệt hai địa điểm đặt?","Mã phòng","Khung giờ","Màu biển phòng","Một lượt theo khung cố định được xác định bằng phòng, ngày và khung."],
+      ["Đã có mã phòng và ngày. Thiếu trường nào để phân biệt hai buổi cùng ngày?","Khung giờ","Mã phòng","Màu biển phòng","Một lượt theo khung cố định được xác định bằng phòng, ngày và khung."]
+    ],
+    "3": [
+      ["Đặt mã cho hai phòng cùng tên Lab. Cặp nào phân biệt được chúng?","LAB-A và LAB-B","Mã phòng đã cấp","Cấp cùng mã cho hai phòng","Định danh cần duy nhất và ổn định khi tên hiển thị thay đổi."],
+      ["Đã đổi biển tên ở cửa. Để lịch cũ vẫn tìm đúng phòng, nên giữ gì?","Mã phòng đã cấp","LAB-A và LAB-B","Cấp cùng mã cho hai phòng","Định danh cần duy nhất và ổn định khi tên hiển thị thay đổi."]
+    ],
+    "4": [
+      ["Mỗi lịch có phong_id. Liên kết này trỏ đến thực thể nào?","Phòng","Người đặt","Khung giờ của hôm qua","Nhìn ý nghĩa của khóa tham chiếu để xác định bảng đích."],
+      ["Mỗi lịch còn có nguoi_dat_id. Liên kết thứ hai trỏ đến thực thể nào?","Người đặt","Phòng","Khung giờ của hôm qua","Nhìn ý nghĩa của khóa tham chiếu để xác định bảng đích."]
+    ],
+    "5": [
+      ["Phiếu chỉ tới phòng chưa có trong danh mục. Quy tắc nào bị vi phạm?","Phòng tham chiếu phải tồn tại","Một chỗ chỉ có một lượt hiệu lực","Tên phòng phải có dấu","Tính hợp lệ của tham chiếu và tính duy nhất của lịch là hai ràng buộc khác nhau."],
+      ["Hai phiếu trùng phòng, ngày, khung. Quy tắc nào bị vi phạm?","Một chỗ chỉ có một lượt hiệu lực","Phòng tham chiếu phải tồn tại","Tên phòng phải có dấu","Tính hợp lệ của tham chiếu và tính duy nhất của lịch là hai ràng buộc khác nhau."]
+    ],
+    "6": [
+      ["Tra tuần tự [R4,R8,R1,R6] tìm R8. Mấy lần so?","2","4","1","Đếm tới vị trí đầu tiên chứa mã."],
+      ["Tra từ đầu cùng danh sách [R4,R8,R1,R6] tìm R6. Mấy lần so?","4","2","1","Đếm tới vị trí đầu tiên chứa mã."]
+    ],
+    "7": [
+      ["Từ điển rooms dùng mã phòng làm khóa. Muốn lấy phòng R5, dùng khóa nào?","R5","L9","Tên người đang trực","Chọn đúng loại định danh mà chỉ mục sử dụng."],
+      ["Từ điển bookings dùng mã lượt đặt làm khóa. Muốn lấy lượt L9 dùng khóa nào?","L9","R5","Tên người đang trực","Chọn đúng loại định danh mà chỉ mục sử dụng."]
+    ],
+    "8": [
+      ["Quét toàn bộ 15 phòng rồi tăng lên 45 phòng. Thêm mấy lượt xét?","30","15","45","Với một lượt xét mỗi phòng, lấy kích thước mới trừ kích thước cũ."],
+      ["Quét 15 phòng rồi tăng lên 30 phòng. Thêm mấy lượt xét?","15","30","45","Với một lượt xét mỗi phòng, lấy kích thước mới trừ kích thước cũ."]
+    ],
+    "9": [
+      ["Hai lần chạy cùng dữ liệu cho 8 ms và 11 ms. Điều đó cho thấy gì?","Thời gian đo có dao động","Tuyến tính theo kích thước","Chắc chắn thời gian luôn là 8 ms","Dùng số bước ở nhiều kích thước để phân tích tăng trưởng, tách khỏi nhiễu đo."],
+      ["Số bước lần lượt là n, 2n, 4n khi kích thước là n, 2n, 4n. Mẫu này phù hợp bậc nào?","Tuyến tính theo kích thước","Thời gian đo có dao động","Chắc chắn thời gian luôn là 8 ms","Dùng số bước ở nhiều kích thước để phân tích tăng trưởng, tách khỏi nhiễu đo."]
+    ],
+    "10": [
+      ["Cần tra lặp lại phòng bằng mã duy nhất. Cấu trúc nào thuận tiện?","Từ điển theo mã","Danh sách theo thứ tự đi","Một biến chỉ giữ phòng cuối","Chọn cấu trúc theo thao tác tra hoặc yêu cầu bảo toàn trình tự và lần lặp."],
+      ["Cần trình bày các phòng theo đúng thứ tự đoàn vừa đi qua, kể cả phòng lặp. Cấu trúc nào tự nhiên?","Danh sách theo thứ tự đi","Từ điển theo mã","Một biến chỉ giữ phòng cuối","Chọn cấu trúc theo thao tác tra hoặc yêu cầu bảo toàn trình tự và lần lặp."]
+    ],
+    "11": [
+      ["Muốn cấm hai phòng có cùng mã khóa chính. Dùng ràng buộc nào?","Khóa chính trên mã phòng","Khóa ngoại tới bảng phòng","Đổi màu dòng trùng","Khóa chính định danh một dòng; khóa ngoại bảo vệ liên kết."],
+      ["Muốn lịch không được trỏ đến phòng chưa tạo. Dùng gì?","Khóa ngoại tới bảng phòng","Khóa chính trên mã phòng","Đổi màu dòng trùng","Khóa chính định danh một dòng; khóa ngoại bảo vệ liên kết."]
+    ],
+    "12": [
+      ["Đã có R1, thứ Hai, K2. Thêm R1, thứ Ba, K2 có trùng cả bộ ba không?","Không trùng","Trùng","Thiếu dữ kiện về tên phòng","So cả phòng, ngày và khung trước khi kết luận."],
+      ["Đã có R2, thứ Ba, K1. Nạp lại đúng R2, thứ Ba, K1. Có trùng không?","Trùng","Không trùng","Thiếu dữ kiện về tên phòng","So cả phòng, ngày và khung trước khi kết luận."]
+    ],
+    "13": [
+      ["Muốn lấy lịch của riêng R8, WHERE lọc theo cột nào?","ma_phong","ngay","ten_nguoi_truc","Điều kiện WHERE phải dùng trường thể hiện tiêu chí cần lọc."],
+      ["Muốn lấy mọi phòng trong riêng ngày 12/10, lọc theo cột nào?","ngay","ma_phong","ten_nguoi_truc","Điều kiện WHERE phải dùng trường thể hiện tiêu chí cần lọc."]
+    ],
+    "14": [
+      ["Khi nối lịch với phòng, cột Dat.phong_id ghép với cột nào?","Phong.id","Nguoi.id","Dat.ngay","Ghép khóa tham chiếu với khóa của thực thể tương ứng."],
+      ["Khi nối lịch với người đặt, cột Dat.nguoi_id ghép với cột nào?","Nguoi.id","Phong.id","Dat.ngay","Ghép khóa tham chiếu với khóa của thực thể tương ứng."]
+    ],
+    "15": [
+      ["Ràng buộc chỉ gồm phòng và ngày vô tình cấm việc hợp lệ nào?","Đặt cùng phòng cùng ngày ở hai khung khác nhau","Đặt hai phòng khác nhau cùng ngày cùng khung","Đặt trùng cả ba trường","Bỏ một thành phần làm ràng buộc coi hai lượt khác nhau là trùng."],
+      ["Ràng buộc chỉ gồm ngày và khung vô tình cấm việc hợp lệ nào?","Đặt hai phòng khác nhau cùng ngày cùng khung","Đặt cùng phòng cùng ngày ở hai khung khác nhau","Đặt trùng cả ba trường","Bỏ một thành phần làm ràng buộc coi hai lượt khác nhau là trùng."]
+    ],
+    "16": [
+      ["Ba người cùng xin một phòng, cùng ngày, cùng khung trống. Tối đa bao nhiêu lượt thành công?","1","2","3","Giới hạn áp dụng riêng cho từng bộ phòng–ngày–khung."],
+      ["Hai người đặt hai phòng trống khác nhau cùng giờ, đủ điều kiện. Tối đa bao nhiêu lượt thành công?","2","1","3","Giới hạn áp dụng riêng cho từng bộ phòng–ngày–khung."]
+    ],
+    "17": [
+      ["Đã ghi đủ các bước hợp lệ của giao dịch. Chọn thao tác nào để xác nhận?","Commit","Rollback","Ghi nhận thành công trước khi kiểm","Giao dịch hoặc hoàn tất đầy đủ, hoặc quay về trạng thái trước giao dịch."],
+      ["Ghi một bước bị lỗi, cần hủy toàn bộ phần đang làm trong giao dịch. Chọn gì?","Rollback","Commit","Ghi nhận thành công trước khi kiểm","Giao dịch hoặc hoàn tất đầy đủ, hoặc quay về trạng thái trước giao dịch."]
+    ],
+    "18": [
+      ["Bảng báo khung K4 đã có người giữ. Nên nhắn gì?","K4 đã kín, hãy chọn khung khác","Đã xác nhận lượt K5","Lịch của mọi phòng đều đầy","Thông báo đúng trạng thái và giúp người dùng biết bước tiếp theo."],
+      ["Đã lưu thành công một lượt K5. Nên hiện gì?","Đã xác nhận lượt K5","K4 đã kín, hãy chọn khung khác","Lịch của mọi phòng đều đầy","Thông báo đúng trạng thái và giúp người dùng biết bước tiếp theo."]
+    ],
+    "19": [
+      ["Hủy thành công lượt duy nhất của R3 tại K1. Hiện còn mấy lượt hiệu lực ở chỗ đó?","0","1","2","Phân biệt bản ghi lịch sử với lượt đặt còn hiệu lực."],
+      ["Sau khi hủy, một người khác đặt đúng chỗ trống và được xác nhận. Còn mấy lượt hiệu lực?","1","0","2","Phân biệt bản ghi lịch sử với lượt đặt còn hiệu lực."]
+    ],
+    "20": [
+      ["Sau sửa lỗi trùng, test hai lượt giống hệt phải khẳng định gì?","Chỉ một lượt hiệu lực","Cả hai lượt đều hiệu lực","Cấm mọi lượt sau lượt đầu","Thử cả trường hợp cần ngăn và trường hợp vẫn phải cho qua."],
+      ["Test bổ sung hai lượt khác phòng và đều hợp lệ phải khẳng định gì?","Cả hai lượt đều hiệu lực","Chỉ một lượt hiệu lực","Cấm mọi lượt sau lượt đầu","Thử cả trường hợp cần ngăn và trường hợp vẫn phải cho qua."]
+    ],
+    "21": [
+      ["Muốn lưu mốc phiên bản có lời nhắn cho thay đổi đã chọn. Thao tác gì?","Commit","Xem log","Tạo phòng mới trong lịch","Commit tạo mốc, log cho đọc lại lịch sử mốc."],
+      ["Muốn xem danh sách các mốc và lời nhắn đã có. Thao tác gì?","Xem log","Commit","Tạo phòng mới trong lịch","Commit tạo mốc, log cho đọc lại lịch sử mốc."]
+    ],
+    "22": [
+      ["Muốn làm tính năng trên dòng phát triển riêng. Tạo gì?","Nhánh","Thẻ phiên bản (tag)","Một hàng lịch đặt","Nhánh theo các lần phát triển, tag đặt tên cho mốc cụ thể."],
+      ["Muốn đánh dấu chính xác phiên bản đã bàn giao bằng tên cố định. Dùng gì?","Thẻ phiên bản (tag)","Nhánh","Một hàng lịch đặt","Nhánh theo các lần phát triển, tag đặt tên cho mốc cụ thể."]
+    ],
+    "23": [
+      ["Trong bản diff, dòng thêm điều kiện kiểm ngày. Cần xác định gì khi duyệt?","Những ca đặt nào sẽ đổi kết quả","Nội dung hiện cho người dùng khi lỗi","Đếm số tác giả","Nối từng thay đổi với hành vi mà nó có thể tác động."],
+      ["Diff chỉ sửa lời thông báo lỗi. Phần nào cần kiểm trước tiên?","Nội dung hiện cho người dùng khi lỗi","Những ca đặt nào sẽ đổi kết quả","Đếm số tác giả","Nối từng thay đổi với hành vi mà nó có thể tác động."]
+    ],
+    "24": [
+      ["AI sửa điều kiện trùng. Bộ thử nào kiểm được cả tính chặt và tính đủ?","Một ca trùng và một ca khác khung hợp lệ","Thứ tự hiển thị với thứ tự mong đợi","Số lượt thích của gợi ý","Kiểm gợi ý bằng ca thử có thể phân biệt hành vi cũ và mới."],
+      ["AI chỉ sửa thứ tự lịch trên màn hình. Cần so gì để kiểm thay đổi đó?","Thứ tự hiển thị với thứ tự mong đợi","Một ca trùng và một ca khác khung hợp lệ","Số lượt thích của gợi ý","Kiểm gợi ý bằng ca thử có thể phân biệt hành vi cũ và mới."]
+    ],
+    "25": [
+      ["Nhánh đã hoàn thành nhưng chưa duyệt. Bước nào giúp đồng đội kiểm trước khi ghép?","Gửi bản thay đổi để duyệt và chạy test","Ghép nhánh đã duyệt","Xóa lịch sử nhánh chung","Quy trình ghép cần chỉ rõ bản thay đổi đã được kiểm."],
+      ["Đã duyệt, test đạt, nhóm đồng ý đưa vào nhánh chung. Thao tác nào tiếp theo?","Ghép nhánh đã duyệt","Gửi bản thay đổi để duyệt và chạy test","Xóa lịch sử nhánh chung","Quy trình ghép cần chỉ rõ bản thay đổi đã được kiểm."]
+    ],
+    "30": [
+      ["Hủy R4 ngày 5 ở K1 nhưng R4 ngày 6 cũng biến mất. Điều kiện hủy có thể thiếu gì?","Ngày","Khung giờ","Tên người trực","So cặp bản ghi bị tác động nhầm để biết trường phân biệt bị bỏ sót."],
+      ["Hủy R4 ngày 5 ở K1 nhưng R4 ngày 5 ở K2 cũng biến mất. Điều kiện có thể thiếu gì?","Khung giờ","Ngày","Tên người trực","So cặp bản ghi bị tác động nhầm để biết trường phân biệt bị bỏ sót."]
+    ],
+    "33": [
+      ["Nghiệm thu ca trùng: hai yêu cầu cho đúng một chỗ. Số lượt hiệu lực mong đợi?","1","2","0","Ca nghiệm thu cần chứng minh hệ thống ngăn trùng mà vẫn nhận các lượt độc lập."],
+      ["Nghiệm thu ca không trùng: cùng ngày và khung nhưng hai phòng đều rảnh. Số lượt hợp lệ mong đợi?","2","1","0","Ca nghiệm thu cần chứng minh hệ thống ngăn trùng mà vẫn nhận các lượt độc lập."]
+    ]
+  },
   "examPairs": [
     [
       [2,"Hai phòng cùng có tên Tin học. Người xếp lịch cần mã phòng, ngày và khung giờ để làm gì?","Xác định đúng một chỗ trong lịch","Tự suy ra tên giáo viên","Thay cho mọi phép đo thời gian"],

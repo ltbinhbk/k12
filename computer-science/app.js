@@ -188,7 +188,7 @@ function dashboard(g, c) {
     (total / 35) * 100 +
     '%"></i></span></div></div></div>' +
     '<div class="hero-art"><img src="art/desktop.png" alt="" width="738" height="444"></div></section>' +
-    QuickPractice.reminder(g) +
+    QuickPractice.reminder(g,c) +
     '<div class="sectionhead"><h2>Chủ đề học tập</h2><label class="filter"><span>Hiển thị</span><select id="filter" aria-label="Lọc chủ đề"><option>Tất cả chủ đề</option><option>Đang học</option><option>Hoàn thành</option></select></label></div><div class="topics" id="topics"></div>';
   const show = () => {
     const f = $("#filter").selectedIndex;
@@ -1288,7 +1288,7 @@ function notebook(g, c) {
     names[g] +
     " · " +
     progress(g).done +
-    ' / 35 tiết hoàn thành</p>' + QuickPractice.reminder(g) + StageExams.notebook(g, c) +
+    ' / 35 tiết hoàn thành</p>' + QuickPractice.reminder(g,c) + StageExams.notebook(g, c) +
     '<div class="lesson-list" style="margin-top:18px">' +
     (works.length
       ? works

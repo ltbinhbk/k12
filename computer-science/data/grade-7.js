@@ -1,4 +1,114 @@
 window.courses[7] = {
+  "practicePairs": {
+    "1": [
+      ["Cần gọi lại thao tác tìm sách nhiều nơi. Tách thành hàm nào?","tim_sach(ma)","luu_so(so, tep)","in_tieu_de()","Một hàm nên có nhiệm vụ và dữ liệu vào rõ ràng."],
+      ["Cần lưu sổ ra tệp sau nhiều thao tác. Tách thành hàm nào?","luu_so(so, tep)","tim_sach(ma)","in_tieu_de()","Một hàm nên có nhiệm vụ và dữ liệu vào rõ ràng."]
+    ],
+    "2": [
+      ["Gọi tim(\"B14\"), tham số ma chứa gì?","B14","C20","B14C20","Mỗi lượt gọi gán đối số của lượt đó cho tham số."],
+      ["Gọi tim(\"C20\") ngay sau đó, ma trong lượt gọi mới là gì?","C20","B14","B14C20","Mỗi lượt gọi gán đối số của lượt đó cho tham số."]
+    ],
+    "3": [
+      ["Hàm tìm được B7, bên gọi cần dùng bản ghi. Chọn thao tác nào?","return ban_ghi","return None","Chỉ in chữ “xong”","Giá trị return truyền kết quả cho bên gọi theo hợp đồng."],
+      ["Không tìm thấy, hợp đồng quy định trả None. Chọn gì?","return None","return ban_ghi","Chỉ in chữ “xong”","Giá trị return truyền kết quả cho bên gọi theo hợp đồng."]
+    ],
+    "4": [
+      ["Kho có A1, A3. Tra A2 trả gì theo quy ước None khi thiếu?","None","Bản ghi A3","Bản ghi đầu tiên","Chỉ trả bản ghi có mã khớp; không tự chọn một cuốn khác."],
+      ["Kho chỉ có A1 và A3. Tra A3 bằng hàm tìm theo mã thì nhận gì?","Bản ghi A3","None","Bản ghi đầu tiên","Chỉ trả bản ghi có mã khớp; không tự chọn một cuốn khác."]
+    ],
+    "5": [
+      ["Test tìm mã đang có B5. Kết quả mong đợi là gì?","Bản ghi B5","None","Bất kỳ bản ghi nào","Chốt kết quả mong đợi trước khi gọi hàm."],
+      ["Test tìm mã thiếu khi quy ước trả None. Mong đợi gì?","None","Bản ghi B5","Bất kỳ bản ghi nào","Chốt kết quả mong đợi trước khi gọi hàm."]
+    ],
+    "6": [
+      ["Dòng B8, Gió, rảnh có thứ tự mã, tên, trạng thái. Đâu là tên?","Gió","B8","Rảnh","Mỗi trường trong bản ghi mô tả một thuộc tính khác nhau."],
+      ["Bản ghi có mã B8, tên Gió, trạng thái rảnh. Dùng giá trị nào để tra chính xác cuốn này?","B8","Gió","Rảnh","Mỗi trường trong bản ghi mô tả một thuộc tính khác nhau."]
+    ],
+    "7": [
+      ["Duyệt đủ danh sách 5 cuốn đúng một lượt. Xem mấy bản ghi?","5","0","1","Mỗi phần tử tạo một lượt duyệt."],
+      ["Duyệt danh sách rỗng. Xem mấy bản ghi?","0","5","1","Mỗi phần tử tạo một lượt duyệt."]
+    ],
+    "8": [
+      ["B1 đang mượn, B2 rảnh. Lọc sách cho mượn ngay được mã nào?","B2","B1","Cả B1 và B2","Lọc theo trạng thái hiện tại của từng bản ghi."],
+      ["Kho chỉ có B2 đang mượn và B1 vừa trả. Lọc các cuốn còn rảnh được mã nào?","B1","B2","Cả B1 và B2","Lọc theo trạng thái hiện tại của từng bản ghi."]
+    ],
+    "9": [
+      ["Hai bản Trăng cùng tên nhưng mã A và B. Có mấy cuốn trong sổ?","2","1","0","Mỗi mã tương ứng một cuốn; trùng tên không gộp cuốn."],
+      ["Bạn mượn mã B. Cần đổi trạng thái mấy bản ghi?","1","2","0","Mỗi mã tương ứng một cuốn; trùng tên không gộp cuốn."]
+    ],
+    "10": [
+      ["Đổi tên hiển thị của sách từ Gió sang Gió Mới. Trường nào nên giữ để tra lịch sử?","Mã sách","Tên sách","Mã của mọi người mượn","Mã ổn định dùng làm định danh, tiêu đề có thể thay đổi."],
+      ["Muốn danh sách hiện tiêu đề mới, sửa trường nào?","Tên sách","Mã sách","Mã của mọi người mượn","Mã ổn định dùng làm định danh, tiêu đề có thể thay đổi."]
+    ],
+    "11": [
+      ["CSV mở đầu bằng “ten,ma”. Cột đầu chứa gì?","Tên","Mã","Trạng thái","Đọc tiêu đề để ghép đúng giá trị với tên cột."],
+      ["Tệp khác mở đầu bằng “ma,ten”. Cột đầu chứa gì?","Mã","Tên","Trạng thái","Đọc tiêu đề để ghép đúng giá trị với tên cột."]
+    ],
+    "12": [
+      ["CSV có đầu “ma,ten” và dòng “M2,Mây”. Giá trị ten là gì?","Mây","M2","ma,ten","Tách dòng theo thứ tự các cột trong tiêu đề."],
+      ["Đầu tệp là “ma,ten”, một dòng là “M2,Mây”. Giá trị của cột ma là gì?","M2","Mây","ma,ten","Tách dòng theo thứ tự các cột trong tiêu đề."]
+    ],
+    "13": [
+      ["M7 rảnh và yêu cầu mượn hợp lệ. Trạng thái sau ghi là gì?","Đang mượn","Rảnh","Xóa bản ghi","Mượn và trả là hai chuyển trạng thái ngược nhau."],
+      ["M7 đang mượn, vừa trả hợp lệ. Trạng thái sau ghi là gì?","Rảnh","Đang mượn","Xóa bản ghi","Mượn và trả là hai chuyển trạng thái ngược nhau."]
+    ],
+    "14": [
+      ["Vừa lưu cuốn mới K4. Làm sao kiểm dữ liệu còn sau khi thoát?","Mở lại tệp và tìm K4","Ghi thay đổi ra tệp","Chỉ nhìn danh sách đang mở","Kiểm lưu bền phải đọc lại dữ liệu đã ghi."],
+      ["Mới sửa trong bộ nhớ. Để lần mở sau có K4, cần bước nào trước khi thoát?","Ghi thay đổi ra tệp","Mở lại tệp và tìm K4","Chỉ nhìn danh sách đang mở","Kiểm lưu bền phải đọc lại dữ liệu đã ghi."]
+    ],
+    "15": [
+      ["Tệp yêu cầu ba cột. Dòng B2,Gió chỉ có hai cột. Xử lý dòng thế nào?","Báo thiếu cột","Thêm bản ghi vào danh sách","Xóa cả tệp","Kiểm từng dòng để giữ dữ liệu tốt và chỉ rõ dòng lỗi."],
+      ["Dòng khác đủ ba cột và giá trị hợp lệ. Xử lý thế nào?","Thêm bản ghi vào danh sách","Báo thiếu cột","Xóa cả tệp","Kiểm từng dòng để giữ dữ liệu tốt và chỉ rõ dòng lỗi."]
+    ],
+    "16": [
+      ["Duyệt từ trái sang phải [M,N,P] tìm N. Mã nào được xét đầu tiên?","M","N","P","Tìm tuần tự xét theo thứ tự và dừng khi gặp mã cần tìm."],
+      ["Tìm N trong [M,N,P] bằng cách duyệt từ trái sang phải. Sau M cần xét mã nào?","N","M","P","Tìm tuần tự xét theo thứ tự và dừng khi gặp mã cần tìm."]
+    ],
+    "17": [
+      ["Tìm D trong [A,B,C,D]. Cần bao nhiêu lần so mã?","4","2","1","Đếm từ phần tử đầu đến phần tử đầu tiên khớp."],
+      ["Tìm B bằng cách duyệt [A,B,C,D] từ đầu. Cần bao nhiêu lần so?","2","4","1","Đếm từ phần tử đầu đến phần tử đầu tiên khớp."]
+    ],
+    "18": [
+      ["Tìm tuần tự trong [K,L,M]. Mã nào tìm ra sau đúng một lần so?","K","M","L","Vị trí của mã quyết định số lượt so khi duyệt từ đầu."],
+      ["Tìm tuần tự từ đầu danh sách [K,L,M]. Mã nào cần ba lần so mới thấy?","M","K","L","Vị trí của mã quyết định số lượt so khi duyệt từ đầu."]
+    ],
+    "19": [
+      ["Gõ “Gio” thấy hai tựa gần giống. Trước khi chọn cuốn nên xem gì?","Danh sách ứng viên và mã từng cuốn","Mã B8 đã xác nhận","Mọi cuốn có chữ Gio","Tìm gần đúng gợi ứng viên, còn giao dịch cần một mã cụ thể."],
+      ["Đã chọn rõ mã B8. Khi ghi giao dịch dùng gì?","Mã B8 đã xác nhận","Danh sách ứng viên và mã từng cuốn","Mọi cuốn có chữ Gio","Tìm gần đúng gợi ứng viên, còn giao dịch cần một mã cụ thể."]
+    ],
+    "20": [
+      ["Hai cuốn có cùng tiêu đề. Dùng tên để cập nhật có nguy cơ gì?","Sửa nhầm cuốn","Sửa để mỗi cuốn có mã riêng","Xóa mọi sách trùng tên","Khóa phải phân biệt được các cuốn ngay cả khi tiêu đề giống nhau."],
+      ["Hai bản ghi lại dùng trùng cả mã. Cần làm gì trước khi giao dịch?","Sửa để mỗi cuốn có mã riêng","Sửa nhầm cuốn","Xóa mọi sách trùng tên","Khóa phải phân biệt được các cuốn ngay cả khi tiêu đề giống nhau."]
+    ],
+    "21": [
+      ["B4 vừa trả xong và đang rảnh. Gửi lại yêu cầu trả, số lượt trả thật tăng thêm mấy?","0","1","2","Chỉ ghi lượt trả khi chuyển được từ đang mượn sang rảnh."],
+      ["B4 đang được mượn và vừa được trả hợp lệ. Số lượt trả thật tăng thêm bao nhiêu?","1","0","2","Chỉ ghi lượt trả khi chuyển được từ đang mượn sang rảnh."]
+    ],
+    "22": [
+      ["Để kiểm riêng lỗi trả hai lần, số cuốn tối thiểu cần chuẩn bị là mấy?","1","2","3","Một cuốn đang mượn và hai thao tác liên tiếp đủ bộc lộ lỗi."],
+      ["Muốn tái hiện lỗi trả lặp trên một cuốn đang mượn. Cần thực hiện thao tác trả mấy lần liên tiếp?","2","1","3","Một cuốn đang mượn và hai thao tác liên tiếp đủ bộc lộ lỗi."]
+    ],
+    "23": [
+      ["Giả thuyết “ghi tệp sai”. Bằng chứng nào kiểm trực tiếp?","Nội dung tệp sau khi lưu","Giá trị hiển thị sau khi đọc lại","Số nút của ứng dụng","Kiểm nơi giả thuyết cho là có lỗi rồi so với trạng thái mong đợi."],
+      ["Giả thuyết “màn hình chưa tải lại”. Kiểm gì khi tệp đã đúng?","Giá trị hiển thị sau khi đọc lại","Nội dung tệp sau khi lưu","Số nút của ứng dụng","Kiểm nơi giả thuyết cho là có lỗi rồi so với trạng thái mong đợi."]
+    ],
+    "24": [
+      ["Sau trả sách, cả tệp vẫn ghi “đang mượn”. Ưu tiên kiểm đâu?","Bước cập nhật và ghi tệp","Bước đọc và làm mới trang","Kiểu chữ tiêu đề","So trạng thái tại từng điểm để khoanh vùng nơi dữ liệu lệch."],
+      ["Tệp ghi “rảnh” nhưng trang vẫn ghi “đang mượn”. Kiểm đâu?","Bước đọc và làm mới trang","Bước cập nhật và ghi tệp","Kiểu chữ tiêu đề","So trạng thái tại từng điểm để khoanh vùng nơi dữ liệu lệch."]
+    ],
+    "25": [
+      ["Lỗi cũ là trả lần hai sinh thêm lịch sử. Test cần đếm gì?","Số bản ghi trả trước và sau lần hai","Mã và trạng thái cả hai cuốn","Số ký tự của tên tệp","Khẳng định phải kiểm đúng hậu quả của lỗi đã sửa."],
+      ["Lỗi cũ khác là đổi nhầm cuốn cùng tên. Test cần so gì?","Mã và trạng thái cả hai cuốn","Số bản ghi trả trước và sau lần hai","Số ký tự của tên tệp","Khẳng định phải kiểm đúng hậu quả của lỗi đã sửa."]
+    ],
+    "29": [
+      ["Linh mượn K2 khi K2 đang rảnh. Tên người giữ cần ghi là ai?","Linh","Nam","Để trống","Lượt mượn hợp lệ phải ghi đúng người vừa nhận cuốn sách."],
+      ["K2 đang do Nam giữ. Linh bấm mượn và bị từ chối. Sổ cần giữ tên ai?","Nam","Linh","Xóa cả hai tên","Một lượt bị từ chối phải giữ nguyên người đang mượn."]
+    ],
+    "32": [
+      ["Sổ có hai mã X1 và X2. Sau khi lưu và mở lại, chỉ còn X2. Lỗi nào tái xuất hiện?","Mất một bản ghi","Sai trạng thái","Trùng tiêu đề","So cả tập mã lẫn trường trạng thái sau lần mở lại."],
+      ["Cả hai mã còn nhưng X1 đổi từ rảnh sang đang mượn ngoài ý muốn. Lỗi nào?","Sai trạng thái","Mất một bản ghi","Trùng tiêu đề","So cả tập mã lẫn trường trạng thái sau lần mở lại."]
+    ]
+  },
   "examPairs": [
     [
       [2,"Hàm tra(ma) dùng cho hai mã S01 và S02. Để tái sử dụng hàm, mã cần nằm ở đâu?","Trong tham số của hàm","Cố định thành S01 trong mọi lần gọi","Chỉ ghi trong tiêu đề bảng"],

@@ -83,12 +83,12 @@ const K12Family = (() => {
       req.onerror = () => reject(req.error);
     });
   }
-  function records(owner) {
+  function records(owner, kinds = ["exam","lesson"]) {
     const result = {};
     const prefs = localStorage.getItem(cs + "prefs." + owner);
     if (prefs) result.prefs = JSON.parse(prefs);
     for (const full of Object.keys(localStorage)) {
-      for (const kind of ["exam", "lesson"]) {
+      for (const kind of kinds) {
         const start = cs + kind + "." + owner + ".";
         if (full.startsWith(start)) result[kind + "." + full.slice(start.length)] = JSON.parse(localStorage.getItem(full));
       }

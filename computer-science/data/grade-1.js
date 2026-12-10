@@ -1,4 +1,114 @@
 window.courses[1] = {
+  "practicePairs": {
+    "1": [
+      ["Em muốn nhìn thấy bức tranh vừa vẽ trên máy. Em nhìn vào đâu?","Màn hình","Bàn phím","Loa","Màn hình cho em thấy nét vẽ và màu sắc."],
+      ["Máy đang chiếu phim. Bộ phận nào cho em thấy các nhân vật?","Màn hình","Nút nguồn","Micro","Hình của các nhân vật hiện trên màn hình."]
+    ],
+    "2": [
+      ["Em bấm nút phát nhạc. Bộ phận nào phát tiếng hát cho cả lớp nghe?","Loa","Chuột","Bàn phím","Loa phát âm thanh sau khi em bấm nút."],
+      ["Em chạm hình mèo và nghe tiếng meo meo. Tiếng kêu phát ra từ đâu?","Loa","Micro","Camera","Loa phát tiếng mèo. Micro thu tiếng từ bên ngoài."]
+    ],
+    "3": [
+      ["Em gõ chữ A rồi thấy chữ A trên màn hình. Việc nào gửi thông tin vào máy?","Gõ phím A","Nhìn chữ A","Nghe máy phát tiếng","Khi gõ phím, em đưa chữ A vào máy."],
+      ["Em nói vào micro. Máy phát lại giọng em. Đâu là đầu ra của máy?","Tiếng máy phát lại","Lời em nói vào micro","Cú bấm nút thu","Đầu ra là tiếng máy phát cho em nghe."]
+    ],
+    "4": [
+      ["Em vừa vẽ một ngôi nhà. Trước khi đóng bài, em chọn gì để mai vẽ tiếp?","Lưu tranh","Mở trang trắng","Giảm âm lượng","Lưu tranh giúp em giữ được ngôi nhà đã vẽ."],
+      ["Em thêm một trang vào truyện đang viết. Em làm gì để lần sau thấy cả trang mới?","Lưu lại truyện","Đóng ngay cửa sổ","Tắt loa","Lưu lại giúp máy giữ thay đổi em vừa làm."]
+    ],
+    "5": [
+      ["Em muốn sửa bức tranh Cá Vàng đã lưu. Em làm gì?","Mở tranh Cá Vàng trong danh sách","Tạo tranh mới","Mở một bài hát","Chọn đúng tên trong danh sách để dùng lại bức tranh cũ."],
+      ["Hôm qua em đã lưu hai truyện Gấu và Mèo. Làm sao kể tiếp truyện Gấu?","Mở danh sách và chọn truyện Gấu","Chọn truyện Mèo","Tạo truyện mới tên Gấu","Mở đúng truyện đã lưu sẽ hiện lại các trang cũ."]
+    ],
+    "6": [
+      ["Muốn cá vẫy đuôi, em chọn nhân vật nào trước khi ghép lệnh?","Cá","Cua","Phông biển","Lệnh được ghép cho nhân vật đang chọn."],
+      ["Muốn cua giơ càng, em chọn nhân vật nào?","Cua","Cá","Phông biển","Lệnh được ghép cho nhân vật đang chọn."]
+    ],
+    "7": [
+      ["Chim có thẻ cờ xanh, cá có thẻ chạm. Bấm cờ thì ai chạy?","Chim","Cá","Cả hai","Nhân vật có thẻ cờ xanh bắt đầu khi cờ được bấm."],
+      ["Đổi thẻ cờ xanh sang cá, chim chỉ còn thẻ chạm. Bấm cờ thì ai chạy?","Cá","Chim","Cả hai","Nhân vật có thẻ cờ xanh bắt đầu khi cờ được bấm."]
+    ],
+    "8": [
+      ["Muốn chỉ chú ong đáp khi em chạm ong, thao tác nào mở cảnh?","Chạm ong","Chạm hoa","Bấm cờ","Kiểm tra đúng sự kiện và đúng nhân vật được chạm."],
+      ["Đổi thẻ đầu thành “khi chạm hoa” ở nhân vật hoa. Thao tác nào mở cảnh hoa?","Chạm hoa","Chạm ong","Bấm cờ","Kiểm tra đúng sự kiện và đúng nhân vật được chạm."]
+    ],
+    "9": [
+      ["Cờ xanh cho tàu đi, chạm tàu cho tàu hú còi. Muốn tàu đi, em làm gì?","Bấm cờ","Chạm tàu","Tắt loa","Mỗi sự kiện chạy dãy lệnh gắn với nó."],
+      ["Tàu đi khi bấm cờ và hú còi khi được chạm. Muốn nghe còi, em làm gì?","Chạm tàu","Bấm cờ","Tắt loa","Mỗi sự kiện chạy dãy lệnh gắn với nó."]
+    ],
+    "10": [
+      ["Bấm cờ mà dê đứng yên. Dê chỉ có thẻ “khi chạm dê”. Em thử gì?","Chạm dê","Bấm cờ","Xóa nhân vật","So việc em vừa làm với thẻ đứng đầu dãy lệnh."],
+      ["Hươu có thẻ “khi bấm cờ”. Em chạm hươu mà nó đứng yên. Em thử gì?","Bấm cờ","Chạm dê","Xóa nhân vật","So việc em vừa làm với thẻ đứng đầu dãy lệnh."]
+    ],
+    "11": [
+      ["Dãy có “bước tới” rồi “vẫy tay”. Việc đầu là gì?","Bước tới","Vẫy tay","Nhảy lên","Nhân vật làm thẻ đầu trước rồi đến thẻ sau."],
+      ["Dãy có “vẫy tay” rồi “bước tới”. Việc đầu là gì?","Vẫy tay","Bước tới","Nhảy lên","Nhân vật làm thẻ đầu trước rồi đến thẻ sau."]
+    ],
+    "12": [
+      ["Dãy “hát, cúi chào” đổi thành “cúi chào, hát”. Khán giả thấy gì cuối cùng?","Hát","Cúi chào","Đi lùi","Sau khi đổi chỗ, đọc lại các thẻ để tìm hành động cuối."],
+      ["Đổi lại thành “hát, cúi chào”. Việc cuối là gì?","Cúi chào","Hát","Đi lùi","Sau khi đổi chỗ, đọc lại các thẻ để tìm hành động cuối."]
+    ],
+    "13": [
+      ["Bạn muốn có khoảng lặng sau tiếng gõ, trước lời “mời vào”. Chèn thẻ nào?","Chờ một nhịp","Nói “mời vào”","Gõ cửa lần nữa","Thẻ chờ tạo khoảng cách thời gian. Thẻ nói tạo lời thoại."],
+      ["Mèo gõ cửa. Thỏ cần đáp “mời vào” sau một nhịp chờ. Sau thẻ chờ là thẻ nào?","Nói “mời vào”","Chờ một nhịp","Gõ cửa lần nữa","Thẻ chờ tạo khoảng cách thời gian. Thẻ nói tạo lời thoại."]
+    ],
+    "14": [
+      ["Ba tranh kể chuyện gieo hạt, tưới nước, cây mọc. Tranh nào mở đầu?","Gieo hạt","Cây mọc","Tưới nước","Đặt việc xảy ra trước ở khung đầu và kết quả ở khung cuối."],
+      ["Sóc gieo hạt, tưới nước rồi thấy cây mọc. Khung tranh cuối vẽ gì?","Cây mọc","Gieo hạt","Tưới nước","Đặt việc xảy ra trước ở khung đầu và kết quả ở khung cuối."]
+    ],
+    "15": [
+      ["Thỏ từ ô giữa đi trái một ô rồi nói “chào”. Cuối cảnh nó ở đâu?","Ô bên trái","Ô giữa","Ô bên phải","Thẻ nói không dời nhân vật. Một bước ngược lại đưa thỏ về chỗ cũ."],
+      ["Thỏ từ ô giữa đi trái một ô rồi quay lại đúng một ô. Nó dừng ở đâu?","Ô giữa","Ô bên trái","Ô bên phải","Thẻ nói không dời nhân vật. Một bước ngược lại đưa thỏ về chỗ cũ."]
+    ],
+    "16": [
+      ["Sân khấu đã có vịt. Truyện cần vịt gặp ếch. Em thêm ai?","Ếch","Rùa","Thêm một phông nền","Đọc tên hai vai trong truyện rồi thêm vai còn thiếu."],
+      ["Sân khấu đã có ếch. Muốn ếch gặp rùa thì thêm ai?","Rùa","Ếch","Thêm một phông nền","Đọc tên hai vai trong truyện rồi thêm vai còn thiếu."]
+    ],
+    "17": [
+      ["Trong truyện, cáo hỏi đường, nhím chỉ đường. Câu “Đi lối nào?” giao cho ai?","Cáo","Nhím","Phông rừng","Ghép từng lời thoại vào nhân vật giữ đúng vai."],
+      ["Cáo hỏi đường còn nhím chỉ lối. Câu “Rẽ sang trái nhé” giao cho ai?","Nhím","Cáo","Phông rừng","Ghép từng lời thoại vào nhân vật giữ đúng vai."]
+    ],
+    "18": [
+      ["Cú mở cửa khi nghe chuông. Em cho cú xuất hiện lúc nào?","Sau tiếng chuông","Trước tiếng chuông","Sau khi hết truyện","Đặt sự xuất hiện trước hành động của nhân vật hoặc sau tín hiệu mà nó chờ."],
+      ["Cú phải bấm chuông trước khi bạn mở cửa. Khi nào cần thấy cú ở cửa?","Trước tiếng chuông","Sau tiếng chuông","Sau khi hết truyện","Đặt sự xuất hiện trước hành động của nhân vật hoặc sau tín hiệu mà nó chờ."]
+    ],
+    "19": [
+      ["Hai câu chào bắt đầu cùng lúc, nghe lẫn nhau. Lời thoại thế nào?","Nói chồng","Nói lần lượt","Cả hai im lặng","So lúc bắt đầu câu sau với lúc kết thúc câu trước."],
+      ["Bạn thứ hai đợi bạn đầu nói hết mới nói. Lần này thế nào?","Nói lần lượt","Nói chồng","Cả hai im lặng","So lúc bắt đầu câu sau với lúc kết thúc câu trước."]
+    ],
+    "20": [
+      ["Muốn chó đáp sau khi mèo hỏi xong, em thêm gì trước lời đáp?","Một thẻ chờ đủ lâu","Diễn lại từ đầu","Xóa lời đáp","Chỉnh khoảng chờ rồi nghe cả đoạn đối thoại để kiểm."],
+      ["Sửa xong, làm gì để nghe xem lời đáp còn chồng lên câu hỏi không?","Diễn lại từ đầu","Một thẻ chờ đủ lâu","Xóa lời đáp","Chỉnh khoảng chờ rồi nghe cả đoạn đối thoại để kiểm."]
+    ],
+    "21": [
+      ["Mai dùng bút sáp phác chiếc lá trên giấy. Hình tạo ra là gì?","Tranh vẽ","Ảnh chụp","Bản thu giọng","Cách tạo hình giúp phân biệt tranh vẽ và ảnh chụp."],
+      ["An dùng camera ghi hình chiếc lá thật. Đó là gì?","Ảnh chụp","Tranh vẽ","Bản thu giọng","Cách tạo hình giúp phân biệt tranh vẽ và ảnh chụp."]
+    ],
+    "22": [
+      ["Hai bạn đọc cùng câu. Một bạn nói rất nhanh, một bạn nói chậm. Em đang so gì?","Tốc độ nói","Độ to của giọng","Màu áo","Nghe cùng một câu để so từng đặc điểm của giọng."],
+      ["Hai bạn đọc cùng tốc độ nhưng một giọng to hơn. Em đang so gì?","Độ to của giọng","Tốc độ nói","Màu áo","Nghe cùng một câu để so từng đặc điểm của giọng."]
+    ],
+    "23": [
+      ["Cô nói câu rồi thu bằng micro. Giọng trong tệp này do ai nói?","Cô nói thật","Máy đọc chữ","Chiếc bút chì","Hỏi cách tạo tệp để biết đó là giọng thu hay giọng máy."],
+      ["Cô gõ chữ và dùng chức năng máy đọc. Ai tạo tiếng nói lần này?","Máy đọc chữ","Cô nói thật","Chiếc bút chì","Hỏi cách tạo tệp để biết đó là giọng thu hay giọng máy."]
+    ],
+    "24": [
+      ["Cần hình nền, em có tranh sân trường tự vẽ. Em chọn gì để tránh lộ mặt bạn?","Dùng tranh tự vẽ","Hỏi ý kiến em và người lớn","Đăng ảnh ngay","Ưu tiên hình phù hợp và hỏi trước khi dùng ảnh nhận diện người khác."],
+      ["Bạn muốn dùng ảnh có rõ mặt em. Bạn nên làm gì trước?","Hỏi ý kiến em và người lớn","Dùng tranh tự vẽ","Đăng ảnh ngay","Ưu tiên hình phù hợp và hỏi trước khi dùng ảnh nhận diện người khác."]
+    ],
+    "25": [
+      ["Lan tự đọc câu thoại, Bình vẽ hình. Mục “giọng đọc” ghi ai?","Lan","Bình","Cả hai đều là máy","Ghi tên người làm đúng phần việc của mình."],
+      ["Lan đọc lời kể còn Bình vẽ con tàu. Mục “hình vẽ” ghi tên ai?","Bình","Lan","Cả hai đều là máy","Ghi tên người làm đúng phần việc của mình."]
+    ],
+    "28": [
+      ["Truyện chỉ chạy khi bấm cờ. Em dùng thao tác nào để thử từ màn đầu?","Bấm cờ","Chạm sóc","Chuyển thẳng đến cảnh cuối","Thử thao tác khởi đầu mà truyện yêu cầu khi nhân vật còn ở cảnh đầu."],
+      ["Đổi thiết kế để chính con sóc bắt đầu truyện khi được chạm. Em thử thế nào?","Chạm sóc","Bấm cờ","Chuyển thẳng đến cảnh cuối","Thử thao tác khởi đầu mà truyện yêu cầu khi nhân vật còn ở cảnh đầu."]
+    ],
+    "31": [
+      ["Bạn không biết phải chạm bông hoa để nghe thơ. Em thêm gì ở bông hoa?","Lời nhắc “chạm hoa”","Âm lượng lời thơ","Màu của bầu trời","Quan sát chỗ bạn gặp khó rồi sửa đúng phần gây khó."],
+      ["Bạn đã biết chạm nhưng lời thơ nhỏ quá. Em chỉnh gì?","Âm lượng lời thơ","Lời nhắc “chạm hoa”","Màu của bầu trời","Quan sát chỗ bạn gặp khó rồi sửa đúng phần gây khó."]
+    ]
+  },
   "examPairs": [
     [
       [3,"Chạm biểu tượng trống, em nghe một tiếng tùng. Đâu là tín hiệu em đưa vào máy?","Cú chạm","Tiếng tùng","Hình chiếc loa"],

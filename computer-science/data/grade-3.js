@@ -1,4 +1,114 @@
 window.courses[3] = {
+  "practicePairs": {
+    "1": [
+      ["Một cốc làm bằng thủy tinh. Cột vật liệu ghi gì?","Thủy tinh","Cốc","Trong suốt","Tên cho biết đồ vật là gì; vật liệu cho biết nó làm bằng gì."],
+      ["Danh sách có dòng “cốc / thủy tinh”. Cột tên đồ vật ghi gì?","Cốc","Thủy tinh","Trong suốt","Tên cho biết đồ vật là gì; vật liệu cho biết nó làm bằng gì."]
+    ],
+    "2": [
+      ["Theo màu, viên bi xanh cùng nhóm với vật nào?","Bút chì xanh","Cốc thủy tinh không màu","Thước gỗ đỏ","Chỉ dùng thuộc tính mà quy tắc đang hỏi."],
+      ["Theo chất liệu thủy tinh, viên bi xanh cùng nhóm với vật nào?","Cốc thủy tinh không màu","Bút chì xanh","Thước gỗ đỏ","Chỉ dùng thuộc tính mà quy tắc đang hỏi."]
+    ],
+    "3": [
+      ["Ba thìa nhôm và một lon nhôm. Nhóm nhôm có mấy vật?","4","2","3","Mỗi đồ vật góp một đơn vị vào bảng đếm."],
+      ["Rổ có 4 vật bằng nhôm. Lấy ra hai chiếc thìa nhôm. Còn mấy vật bằng nhôm?","2","4","3","Mỗi đồ vật góp một đơn vị vào bảng đếm."]
+    ],
+    "4": [
+      ["Bốn nắp nhựa, hai đỏ hai xanh. Chia theo màu được mấy nhóm?","2","1","4","Số nhóm phụ thuộc số giá trị khác nhau của thuộc tính đang xét."],
+      ["Có 4 nắp đều bằng nhựa, nhưng màu khác nhau. Chỉ chia theo vật liệu thì được mấy nhóm?","1","2","4","Số nhóm phụ thuộc số giá trị khác nhau của thuộc tính đang xét."]
+    ],
+    "5": [
+      ["Dòng “hộp / giấy / 3” theo cột tên, vật liệu, số lượng. Số 3 cho biết gì?","Số hộp","Vật liệu của hộp","Tên người đếm","Đọc tiêu đề cột trước khi giải thích một ô."],
+      ["Dòng “hộp / giấy / 3” nằm dưới các cột tên, vật liệu, số lượng. Chữ “giấy” cho biết gì?","Vật liệu của hộp","Số hộp","Tên người đếm","Đọc tiêu đề cột trước khi giải thích một ô."]
+    ],
+    "6": [
+      ["Luật “nếu màu vàng thì vỗ tay”. Gặp thẻ vàng, em làm gì?","Vỗ tay","Gõ bàn","Cất thẻ đỏ","Khi điều kiện đúng thì thực hiện hành động đi kèm."],
+      ["Đổi luật thành “nếu màu vàng thì gõ bàn”. Gặp thẻ vàng làm gì?","Gõ bàn","Vỗ tay","Cất thẻ đỏ","Khi điều kiện đúng thì thực hiện hành động đi kèm."]
+    ],
+    "7": [
+      ["Nếu bằng gỗ thì vào rổ 1, còn lại vào rổ 2. Khối gỗ vào đâu?","Rổ 1","Rổ 2","Cả hai rổ","Nhánh “còn lại” nhận vật không thỏa điều kiện đầu."],
+      ["Nếu vật bằng gỗ thì vào rổ 1, còn lại vào rổ 2. Viên sỏi vào đâu?","Rổ 2","Rổ 1","Cả hai rổ","Nhánh “còn lại” nhận vật không thỏa điều kiện đầu."]
+    ],
+    "8": [
+      ["Nút “có nắp?” gặp chai có nắp. Đi theo nhánh nào?","Có","Không","Quay về mọi nút","Mỗi câu hỏi có hai đường, đi theo kết quả quan sát."],
+      ["Nút hỏi “có nắp không?”. Chiếc cốc hở không nắp đi theo nhánh nào?","Không","Có","Quay về mọi nút","Mỗi câu hỏi có hai đường, đi theo kết quả quan sát."]
+    ],
+    "9": [
+      ["Muốn chọn mọi vật bằng nhựa, dùng điều kiện nào?","Vật liệu bằng nhựa","Màu bằng cam","Số thứ tự bằng 1","Tên trường trong điều kiện phải khớp thuộc tính muốn kiểm."],
+      ["Muốn chọn mọi vật màu cam, dùng điều kiện nào?","Màu bằng cam","Vật liệu bằng nhựa","Số thứ tự bằng 1","Tên trường trong điều kiện phải khớp thuộc tính muốn kiểm."]
+    ],
+    "10": [
+      ["Nhánh “có tay cầm” đã thử với chiếc ca có quai. Vật nào thử nhánh còn thiếu?","Cốc không quai","Ca có quai","Một cốc giống hệt vật vừa thử","Bộ thử cần cả trường hợp đúng và sai của điều kiện."],
+      ["Kiểm nút hỏi “có tay cầm không?”. Đã thử cốc không quai. Vật nào kiểm nhánh còn lại?","Ca có quai","Cốc không quai","Một cốc giống hệt vật vừa thử","Bộ thử cần cả trường hợp đúng và sai của điều kiện."]
+    ],
+    "11": [
+      ["Đâu là vật bằng giấy?","Phong bì giấy","Chìa khóa thép","Que tre","Dựa vào chất liệu thật thay vì nhìn riêng màu sắc."],
+      ["Đâu là vật bằng kim loại?","Chìa khóa thép","Phong bì giấy","Que tre","Dựa vào chất liệu thật thay vì nhìn riêng màu sắc."]
+    ],
+    "12": [
+      ["Quy ước vật có hai chất liệu vào hộp “hỗn hợp”. Bút gỗ có vòng sắt vào đâu?","Hỗn hợp","Gỗ","Sắt","Kiểm xem vật có nhiều chất liệu trước khi gắn một nhãn đơn."],
+      ["Theo cùng quy ước, que chỉ bằng gỗ vào nhóm nào?","Gỗ","Hỗn hợp","Sắt","Kiểm xem vật có nhiều chất liệu trước khi gắn một nhãn đơn."]
+    ],
+    "13": [
+      ["Luật đầu tiên khớp thì dừng: “có gỗ → A”, sau đó “gỗ và sắt → B”. Búa có cả hai vào đâu?","A","B","Không nhóm nào","Vật khớp hai điều kiện sẽ vào nhánh khớp đầu tiên."],
+      ["Xét từ trên xuống, gặp luật khớp thì dừng: “gỗ và sắt → B”, rồi “có gỗ → A”. Búa làm từ cả hai vào đâu?","B","A","Không nhóm nào","Vật khớp hai điều kiện sẽ vào nhánh khớp đầu tiên."]
+    ],
+    "14": [
+      ["Nhãn gồm nhựa, gỗ, chưa rõ. Túi kín che mất vật liệu. Chọn gì?","Chưa rõ","Gỗ","Nhựa","Chỉ chọn nhãn cụ thể khi có đủ dấu hiệu quan sát."],
+      ["Mở túi thấy khối gỗ với vân gỗ thật. Chọn gì?","Gỗ","Chưa rõ","Nhựa","Chỉ chọn nhãn cụ thể khi có đủ dấu hiệu quan sát."]
+    ],
+    "15": [
+      ["Hai vật đều màu vàng. Chỉ nhìn màu có thể kết luận chúng giống vật liệu chưa?","Chưa đủ căn cứ","Cùng vật liệu đồng","Cùng khối lượng","Màu có thể giống nhau ở các vật khác chất; nhãn vật liệu cho thêm bằng chứng."],
+      ["Đọc nhãn trên cả hai đều ghi đồng nguyên chất. Bây giờ kết luận gì?","Cùng vật liệu đồng","Chưa đủ căn cứ","Cùng khối lượng","Màu có thể giống nhau ở các vật khác chất; nhãn vật liệu cho thêm bằng chứng."]
+    ],
+    "16": [
+      ["Muốn chia đồ theo khối lượng, cần hỏi gì?","Vật nặng bao nhiêu?","Vật có màu gì?","Ai cất vật hôm qua?","Câu hỏi phải thu được thuộc tính mà cách chia sử dụng."],
+      ["Muốn chia theo màu thì hỏi gì?","Vật có màu gì?","Vật nặng bao nhiêu?","Ai cất vật hôm qua?","Câu hỏi phải thu được thuộc tính mà cách chia sử dụng."]
+    ],
+    "17": [
+      ["Bạn chọn hộp gỗ cho que gỗ. Lời giải thích đúng là gì?","Que làm từ gỗ","Bìa làm từ giấy","Vì bạn bấm nhanh","Phản hồi đúng nên chỉ ra dấu hiệu hợp với quy tắc."],
+      ["Bạn chọn hộp giấy cho tấm bìa giấy. Giải thích thế nào?","Bìa làm từ giấy","Que làm từ gỗ","Vì bạn bấm nhanh","Phản hồi đúng nên chỉ ra dấu hiệu hợp với quy tắc."]
+    ],
+    "18": [
+      ["Bạn nhầm nhóm vì chỉ nhìn màu. Nên gợi ý quan sát gì khi phân theo chất liệu?","Vật liệu","Chọn lại nhóm","Khóa bài ngay","Một gợi ý và cơ hội chọn lại giúp bạn tự sửa."],
+      ["Sau khi bạn nhận ra chất liệu, nên cho làm gì trước khi hiện đáp án?","Chọn lại nhóm","Vật liệu","Khóa bài ngay","Một gợi ý và cơ hội chọn lại giúp bạn tự sửa."]
+    ],
+    "19": [
+      ["Mỗi lần chạm một nhóm tính một lượt. Em chạm A, B rồi C. Đếm bao nhiêu lượt?","3","1","0","Đếm các lần chọn thực tế, kể cả lần chọn sai."],
+      ["Một bạn chọn đúng ngay khi chạm A. Có bao nhiêu lượt?","1","3","0","Đếm các lần chọn thực tế, kể cả lần chọn sai."]
+    ],
+    "20": [
+      ["Bảng ghi 8 lượt, 5 đúng. Có mấy lượt sai?","3","5","8","Số đúng và số sai cộng lại bằng tổng số lượt."],
+      ["Bảng khác có 8 lượt, 3 sai. Có mấy lượt đúng?","5","3","8","Số đúng và số sai cộng lại bằng tổng số lượt."]
+    ],
+    "21": [
+      ["Muốn kiểm trên ảnh chưa từng dạy máy, chọn ảnh nào?","Ảnh mới chụp sáng nay","Ảnh trong bộ đã dạy","Ảnh trắng không có đồ vật","Hai phép thử dùng hai nguồn ảnh khác nhau."],
+      ["Muốn xem máy còn nhớ ví dụ đã học, chọn ảnh nào?","Ảnh trong bộ đã dạy","Ảnh mới chụp sáng nay","Ảnh trắng không có đồ vật","Hai phép thử dùng hai nguồn ảnh khác nhau."]
+    ],
+    "22": [
+      ["Luật máy là “màu nâu → gỗ, còn lại → khác”. Ly nhựa màu nâu được máy đoán gì?","Gỗ","Khác","Nhựa","Dự đoán theo luật máy dùng, rồi mới đối chiếu chất liệu thật."],
+      ["Luật máy là “màu nâu → gỗ, còn lại → khác”. Thanh gỗ sơn trắng được máy đoán gì?","Khác","Gỗ","Nhựa","Dự đoán theo luật máy dùng, rồi mới đối chiếu chất liệu thật."]
+    ],
+    "23": [
+      ["Máy chỉ nhìn dáng tròn. Cặp nào dễ bị lẫn?","Nắp chai tròn và đồng xu tròn","Bút đỏ dài và hộp đỏ vuông","Thìa bạc và que gỗ nâu","Tìm hai vật khác loại nhưng giống nhau đúng ở dấu hiệu máy nhìn."],
+      ["Máy khác chỉ nhìn màu đỏ. Cặp nào dễ bị lẫn?","Bút đỏ dài và hộp đỏ vuông","Nắp chai tròn và đồng xu tròn","Thìa bạc và que gỗ nâu","Tìm hai vật khác loại nhưng giống nhau đúng ở dấu hiệu máy nhìn."]
+    ],
+    "24": [
+      ["Hai tấm bìa cùng màu, một tròn một vuông. Thêm thuộc tính gì để phân biệt?","Hình dạng","Độ dày","Màu của bàn","Chọn dấu hiệu có giá trị khác nhau ở hai vật."],
+      ["Hai tấm cùng hình nhưng một dày một mỏng. Thêm thuộc tính gì?","Độ dày","Hình dạng","Màu của bàn","Chọn dấu hiệu có giá trị khác nhau ở hai vật."]
+    ],
+    "25": [
+      ["Muốn so hai luật phân nhóm, thử chúng trên bộ hình nào?","Cùng bộ hình mới có nhãn","Các hình bị xếp nhầm","Chỉ hình dễ nhất","Dùng chung bộ kiểm để so kết quả rồi xem từng trường hợp bị nhầm."],
+      ["Sau so sánh, muốn tập trung tìm nguyên nhân sai, xem phần nào?","Các hình bị xếp nhầm","Cùng bộ hình mới có nhãn","Chỉ hình dễ nhất","Dùng chung bộ kiểm để so kết quả rồi xem từng trường hợp bị nhầm."]
+    ],
+    "27": [
+      ["Nút đã ghi “bằng gỗ?” nhưng hai mũi tên đều trống. Cần ghi gì lên mũi tên?","Có và không","Câu hỏi về vật liệu","Tên đầy đủ của bạn","Mỗi nút đặt câu hỏi, mỗi đường ra ghi một câu trả lời."],
+      ["Mũi tên đã ghi có/không nhưng nút trống. Cần thêm gì vào nút?","Câu hỏi về vật liệu","Có và không","Tên đầy đủ của bạn","Mỗi nút đặt câu hỏi, mỗi đường ra ghi một câu trả lời."]
+    ],
+    "31": [
+      ["Bạn xếp vật nhầm hộp. Muốn tìm bước rẽ sai, em xin bạn ghi gì?","Đường đi qua từng nhánh","Đường đi khi thử lại cùng vật","Màu tờ giấy","Dấu vết trước và sau cho biết quyết định nào đã thay đổi."],
+      ["Đã tìm được nút sai. Muốn biết bản sửa có ích, em xem gì?","Đường đi khi thử lại cùng vật","Đường đi qua từng nhánh","Màu tờ giấy","Dấu vết trước và sau cho biết quyết định nào đã thay đổi."]
+    ]
+  },
   "examPairs": [
     [
       [2,"Một cốc giấy và một tờ báo có thể khác màu. Chia theo vật liệu thì chúng có điểm gì chung?","Đều bằng giấy","Đều dùng để uống","Đều có cùng hình"],

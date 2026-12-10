@@ -1,4 +1,114 @@
 window.courses[5] = {
+  "practicePairs": {
+    "1": [
+      ["Màn nhiệt kế ghi 31 °C. Số đo nhiệt độ là bao nhiêu?","31 °C","29 °C","2 °C","Đọc số đang hiện kèm đơn vị; chênh lệch hai lần đọc là đại lượng khác."],
+      ["Màn chuyển sang 29 °C. Em ghi giá trị nào?","29 °C","31 °C","2 °C","Đọc số đang hiện kèm đơn vị; chênh lệch hai lần đọc là đại lượng khác."]
+    ],
+    "2": [
+      ["Đã ghi “14 giờ, 27”. Còn thiếu gì để biết đo theo thang nào?","Đơn vị °C","Giờ đo","Tên màu của bút","Mỗi số đo cần cả thời điểm và đơn vị."],
+      ["Đã ghi “27 °C” nhưng chưa biết đo lúc nào. Cần thêm gì?","Giờ đo","Đơn vị °C","Tên màu của bút","Mỗi số đo cần cả thời điểm và đơn vị."]
+    ],
+    "3": [
+      ["Muốn so cách đọc của hai bạn, nên cho họ đọc dụng cụ thế nào?","Cùng nhiệt kế tại cùng chỗ và lúc","Vị trí đo","Đơn vị ghi ở mỗi bạn","Giữ các yếu tố khác giống nhau để so đúng yếu tố đang xét."],
+      ["Muốn so hai vị trí trong phòng cùng lúc, yếu tố cần thay đổi là gì?","Vị trí đo","Cùng nhiệt kế tại cùng chỗ và lúc","Đơn vị ghi ở mỗi bạn","Giữ các yếu tố khác giống nhau để so đúng yếu tố đang xét."]
+    ],
+    "4": [
+      ["Cảm biến ngắt lúc 9 giờ. Ô dữ liệu lúc ấy nên ghi gì?","Thiếu số đo","0 °C","Lấy số giờ trước điền vào","Mất dữ liệu khác với đo được số không."],
+      ["Nhiệt kế thực sự chỉ đúng 0 °C lúc 7 giờ. Ô ấy ghi gì?","0 °C","Thiếu số đo","Lấy số giờ trước điền vào","Mất dữ liệu khác với đo được số không."]
+    ],
+    "5": [
+      ["Hai bảng cùng dùng °C nhưng một bảng không ghi giờ. Cần bổ sung gì để ghép dòng?","Mốc giờ đo","Quy đổi về cùng thang đo","Sắp màu chữ giống nhau","Ghép cùng thời điểm rồi so các số cùng đơn vị."],
+      ["Hai bảng đã đủ giờ, một dùng °F. Trước khi so giá trị cần làm gì?","Quy đổi về cùng thang đo","Mốc giờ đo","Sắp màu chữ giống nhau","Ghép cùng thời điểm rồi so các số cùng đơn vị."]
+    ],
+    "6": [
+      ["Máy A đo nhiệt rồi gửi cho B để hiển thị. Bên gửi số đo là ai?","Máy A","Máy B","Cả hai đều chỉ nhận","Đi theo chiều của gói để xác định vai trò gửi và nhận."],
+      ["Trạm A gửi gói số đo cho bảng B. Bên nhận gói là ai?","Máy B","Máy A","Cả hai đều chỉ nhận","Đi theo chiều của gói để xác định vai trò gửi và nhận."]
+    ],
+    "7": [
+      ["Gói từ trạm X cần tới bảng Y. Ô đích ghi gì?","Y","X","Giá trị nhiệt độ","Địa chỉ đích chỉ nơi nhận của từng lần chuyển."],
+      ["Bảng Y gửi xác nhận ngược về X. Ô đích của gói mới ghi gì?","X","Y","Giá trị nhiệt độ","Địa chỉ đích chỉ nơi nhận của từng lần chuyển."]
+    ],
+    "8": [
+      ["Bản tin đến theo thứ tự mảnh 3, 1, 2. Khi ghép phải đặt mảnh nào đầu?","Mảnh 1","Mảnh 3","Mảnh 2","Dùng số thứ tự trên mảnh, không dùng thứ tự đến."],
+      ["Trong cùng bản tin ba mảnh, mảnh nào đứng cuối sau khi ghép?","Mảnh 3","Mảnh 1","Mảnh 2","Dùng số thứ tự trên mảnh, không dùng thứ tự đến."]
+    ],
+    "9": [
+      ["Đợi bốn gói nhưng chỉ thấy 1, 2, 4. Xin lại gói nào?","Gói 3","Gói 1","Gói 4","So các số đã nhận với dãy đủ từ 1 đến 4."],
+      ["Một bản tin được chia thành bốn gói số 1 đến 4. Đã nhận 2, 3, 4. Cần xin gói nào?","Gói 1","Gói 3","Gói 4","So các số đã nhận với dãy đủ từ 1 đến 4."]
+    ],
+    "10": [
+      ["Chuỗi trạm đo → bộ nhận → biểu đồ. Giá trị mới sinh ra ở đâu?","Trạm đo","Biểu đồ","Nhãn địa chỉ gói tin","Lần theo số đo từ nguồn đến nơi biểu diễn."],
+      ["Hàng trong bảng đã đúng. Nơi thể hiện đường nối các điểm là đâu?","Biểu đồ","Trạm đo","Nhãn địa chỉ gói tin","Lần theo số đo từ nguồn đến nơi biểu diễn."]
+    ],
+    "11": [
+      ["Nam nhìn nhiệt kế và nói “24 độ”. Đây là bước nào?","Đọc số đo","Ghi số đo","Xóa bản tin","Đọc lấy giá trị từ dụng cụ; ghi đưa giá trị vào bảng."],
+      ["Mai thêm dòng “8 giờ, 24 °C”. Đây là bước nào?","Ghi số đo","Đọc số đo","Xóa bản tin","Đọc lấy giá trị từ dụng cụ; ghi đưa giá trị vào bảng."]
+    ],
+    "12": [
+      ["Khối chỉ đọc và trả lại nhiệt độ. Tên nào rõ việc?","doc_nhiet_do","ve_diem","lam_gi_do","Tên khối nên diễn tả thao tác chính."],
+      ["Khối khác vẽ điểm từ giờ và nhiệt độ. Đặt tên gì?","ve_diem","doc_nhiet_do","lam_gi_do","Tên khối nên diễn tả thao tác chính."]
+    ],
+    "13": [
+      ["Gọi ghi(gio, nhiet) bằng ghi(8, 25). Tham số nhiet bằng mấy?","25","8","33","Ghép từng đối số với vị trí tham số tương ứng."],
+      ["Khối ghi(gio, nhiet) được gọi bằng ghi(8, 25). Tham số gio nhận số nào?","8","25","33","Ghép từng đối số với vị trí tham số tương ứng."]
+    ],
+    "14": [
+      ["Bảng đã có một hàng. Gọi khối thêm hàng bốn lần. Tổng bao nhiêu hàng?","5","4","1","Cộng số lần gọi vào số hàng ban đầu."],
+      ["Bảng đang rỗng. Gọi khối thêm một hàng bốn lần. Bảng có mấy hàng?","4","5","1","Cộng số lần gọi vào số hàng ban đầu."]
+    ],
+    "15": [
+      ["Cột °C chứa số 68 đo bằng °F. Cần sửa gì?","Đổi giá trị từ °F sang °C","Sửa đơn vị ở tiêu đề","Xóa mọi số 0","Xác định lỗi nằm ở giá trị hay ở nhãn trước khi sửa."],
+      ["Tất cả số đều đo bằng °C nhưng tiêu đề gõ nhầm °F. Cần sửa gì?","Sửa đơn vị ở tiêu đề","Đổi giá trị từ °F sang °C","Xóa mọi số 0","Xác định lỗi nằm ở giá trị hay ở nhãn trước khi sửa."]
+    ],
+    "16": [
+      ["Biểu đồ nhiệt độ theo giờ. Nhãn 7h, 8h, 9h đặt ở trục nào?","Trục ngang","Trục dọc","Chú giải màu","Trục thời gian xác định vị trí ngang, số đo xác định độ cao."],
+      ["Biểu đồ nhiệt độ theo giờ đặt giờ trên trục ngang. Các mốc 20, 25, 30 °C nằm ở đâu?","Trục dọc","Trục ngang","Chú giải màu","Trục thời gian xác định vị trí ngang, số đo xác định độ cao."]
+    ],
+    "17": [
+      ["Từ 8h đến 9h số đo giảm từ 28 xuống 25 °C. Đường nối đi thế nào?","Đi xuống","Nằm ngang","Đi lên","Đọc chênh lệch nhiệt độ giữa hai thời điểm liên tiếp."],
+      ["Từ 9h đến 10h số đo giữ nguyên 25 °C. Đường nối thế nào?","Nằm ngang","Đi xuống","Đi lên","Đọc chênh lệch nhiệt độ giữa hai thời điểm liên tiếp."]
+    ],
+    "18": [
+      ["Cùng 9h, A=24, B=30 °C. B cao hơn mấy độ?","6","3","9","Lấy số lớn trừ số nhỏ ở cùng một giờ."],
+      ["Cùng 11h, A=31, B=28 °C. A cao hơn mấy độ?","3","6","9","Lấy số lớn trừ số nhỏ ở cùng một giờ."]
+    ],
+    "19": [
+      ["Dãy số trong lớp là 24, 25, 92, 25 °C. Kiểm lại số nào trước?","92 °C","−40 °C","26 °C","Số rất khác lân cận cần đối chiếu nguồn đo trước khi sửa."],
+      ["Dãy khác là 26, −40, 27 °C. Kiểm lại số nào trước?","−40 °C","92 °C","26 °C","Số rất khác lân cận cần đối chiếu nguồn đo trước khi sửa."]
+    ],
+    "20": [
+      ["Trên biểu đồ, máy mất kết nối lúc 8h. Biểu diễn thế nào?","Để khoảng thiếu tại 8h","Đặt điểm tại mức 0 ở 9h","Nối cả hai ô về mức 0","Khoảng thiếu nói chưa biết nhiệt độ; điểm 0 nói đã đo được."],
+      ["Đo thật 0 °C lúc 9h. Biểu diễn thế nào?","Đặt điểm tại mức 0 ở 9h","Để khoảng thiếu tại 8h","Nối cả hai ô về mức 0","Khoảng thiếu nói chưa biết nhiệt độ; điểm 0 nói đã đo được."]
+    ],
+    "21": [
+      ["Bảng chỉ ghi nhiệt độ một phòng lúc 8h và 9h. Phát biểu nào đọc trực tiếp được?","Nhiệt độ phòng lúc 9h","Số đo ngoài sân lúc 9h","Tên của phần mềm đo","Dữ liệu phải đúng nơi và thời điểm của phát biểu."],
+      ["Muốn kiểm nhiệt độ ngoài sân lúc 9h, cần gì?","Số đo ngoài sân lúc 9h","Nhiệt độ phòng lúc 9h","Tên của phần mềm đo","Dữ liệu phải đúng nơi và thời điểm của phát biểu."]
+    ],
+    "22": [
+      ["Để kiểm “trưa nóng hơn sáng cùng ngày”, cần hai số nào?","Sáng và trưa của ngày đó","Hai số trưa của hai ngày","Một số trưa lặp hai lần","Chọn cặp có đúng các mốc nêu trong nhận xét."],
+      ["Để kiểm “trưa hôm sau nóng hơn trưa hôm trước”, cần cặp nào?","Hai số trưa của hai ngày","Sáng và trưa của ngày đó","Một số trưa lặp hai lần","Chọn cặp có đúng các mốc nêu trong nhận xét."]
+    ],
+    "23": [
+      ["AI nói “mọi số đều trên 25”. Số nào đủ bác bỏ?","24","27","Chưa có số đo","Chỉ một số đo trái với từ “mọi” đã là phản ví dụ."],
+      ["AI nói “mọi số đều dưới 25”. Số nào bác bỏ?","27","24","Chưa có số đo","Chỉ một số đo trái với từ “mọi” đã là phản ví dụ."]
+    ],
+    "24": [
+      ["Mới đo A và B lúc 8h, A cao hơn. Viết kết luận nào?","A cao hơn B lúc 8h đã đo","B cao hơn A lúc 15h đã đo","A luôn cao hơn B","Nêu rõ mốc giờ mà bằng chứng hỗ trợ."],
+      ["Sang 15h, B cao hơn A. Riêng mốc 15h nên ghi gì?","B cao hơn A lúc 15h đã đo","A cao hơn B lúc 8h đã đo","A luôn cao hơn B","Nêu rõ mốc giờ mà bằng chứng hỗ trợ."]
+    ],
+    "25": [
+      ["Chỉ có số buổi sáng. Muốn kiểm lúc tối có lạnh hơn, cần gì?","Đo thêm buổi tối","Đo ngoài vườn cùng giờ","Nhân đôi số trong nhà","Bổ sung phép đo ở đúng điều kiện còn thiếu."],
+      ["Đã đủ sáng và tối ở trong nhà. Muốn so với ngoài vườn, cần gì?","Đo ngoài vườn cùng giờ","Đo thêm buổi tối","Nhân đôi số trong nhà","Bổ sung phép đo ở đúng điều kiện còn thiếu."]
+    ],
+    "28": [
+      ["Trạm báo 14h 26 °C, bảng lại ghi 14h 62 °C. Sai khác ở trường nào?","Giá trị nhiệt độ","Mốc giờ","Đơn vị °C","Đối chiếu riêng từng trường của cùng bản ghi."],
+      ["Trạm và bảng đều ghi 26 °C nhưng bảng ghi 15h thay vì 14h. Sai khác ở đâu?","Mốc giờ","Giá trị nhiệt độ","Đơn vị °C","Đối chiếu riêng từng trường của cùng bản ghi."]
+    ],
+    "32": [
+      ["Bảng 7h đúng 21 °C nhưng biểu đồ vẽ điểm ở 9h. Kiểm ánh xạ nào?","Giờ sang trục ngang","Nhiệt độ sang trục dọc","Tên cảm biến sang màu nền","So từng tọa độ của điểm với hai giá trị gốc."],
+      ["Giờ đúng nhưng 21 °C bị vẽ ở mức 12 °C. Kiểm ánh xạ nào?","Nhiệt độ sang trục dọc","Giờ sang trục ngang","Tên cảm biến sang màu nền","So từng tọa độ của điểm với hai giá trị gốc."]
+    ]
+  },
   "examPairs": [
     [
       [2,"Ghi “27” vào sổ đo nhiệt độ. Bổ sung gì để bạn so với buổi sau?","Giờ đo và đơn vị °C","Chỉ màu bút ghi","Tên ứng dụng ghi sổ"],

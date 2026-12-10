@@ -1,4 +1,114 @@
 window.courses[11] = {
+  "practicePairs": {
+    "1": [
+      ["Trường câu hỏi là một chuỗi chỉ có dấu cách. Sau khi bỏ khoảng trắng còn gì?","Chuỗi rỗng","Câu hỏi có nội dung","Một câu trả lời từ nguồn","Kiểm phần nội dung sau khi chuẩn hóa khoảng trắng."],
+      ["Trường là “  Mở cửa lúc mấy giờ?  ”. Sau khi bỏ khoảng trắng hai đầu còn gì?","Câu hỏi có nội dung","Chuỗi rỗng","Một câu trả lời từ nguồn","Kiểm phần nội dung sau khi chuẩn hóa khoảng trắng."]
+    ],
+    "2": [
+      ["Cần cho người đọc biết câu trả lời dựa vào bản nội quy nào. Trường nào hữu ích?","Mã phiên bản","Đoạn trích liên quan","Độ dài lời chào","Phiên bản định vị tài liệu, đoạn trích đưa ra bằng chứng."],
+      ["Cần cho người đọc thấy chính câu văn hỗ trợ đáp án. Trường nào hữu ích?","Đoạn trích liên quan","Mã phiên bản","Độ dài lời chào","Phiên bản định vị tài liệu, đoạn trích đưa ra bằng chứng."]
+    ],
+    "3": [
+      ["Kho nguồn trả lỗi kết nối trước khi tìm. Nên báo trạng thái nào?","Chưa truy cập được kho","Chưa có căn cứ trong nguồn đã tra","Nội quy chắc chắn cấm","Phân biệt không thể tra với đã tra và chưa tìm thấy bằng chứng."],
+      ["Đã tra kho thành công nhưng không có điều khoản liên quan. Nên báo gì?","Chưa có căn cứ trong nguồn đã tra","Chưa truy cập được kho","Nội quy chắc chắn cấm","Phân biệt không thể tra với đã tra và chưa tìm thấy bằng chứng."]
+    ],
+    "4": [
+      ["Giới hạn chờ 4 giây, phản hồi hợp lệ đã xong sau 2 giây. Xử lý gì?","Dùng phản hồi đã nhận","Hết thời gian chờ","Hiện đáp án tự suy đoán","Đối chiếu thời điểm nhận kết quả với hạn chờ."],
+      ["Giới hạn chờ 4 giây, sau 5 giây vẫn chưa có kết quả. Trạng thái nào phù hợp?","Hết thời gian chờ","Dùng phản hồi đã nhận","Hiện đáp án tự suy đoán","Đối chiếu thời điểm nhận kết quả với hạn chờ."]
+    ],
+    "5": [
+      ["Muốn test màn hình báo lỗi mạng, cho dịch vụ giả trả gì?","Lỗi kết nối đã định trước","Đáp án mẫu kèm đoạn nguồn mẫu","Phản hồi ngẫu nhiên mỗi lần","Mỗi phản hồi giả tái tạo có chủ đích một nhánh giao diện."],
+      ["Muốn test màn hình trích nguồn, cho dịch vụ giả trả gì?","Đáp án mẫu kèm đoạn nguồn mẫu","Lỗi kết nối đã định trước","Phản hồi ngẫu nhiên mỗi lần","Mỗi phản hồi giả tái tạo có chủ đích một nhánh giao diện."]
+    ],
+    "6": [
+      ["Hai đoạn đều mang số Điều 3 nhưng thuộc hai bản. Khi tách cần giữ thêm gì?","Phiên bản tài liệu","Mã điều khoản","Tên người hỏi","Giữ thông tin định vị cùng mỗi đoạn đã tách."],
+      ["Trong cùng bản có Điều 3 và Điều 4. Trường nào phân biệt hai đoạn?","Mã điều khoản","Phiên bản tài liệu","Tên người hỏi","Giữ thông tin định vị cùng mỗi đoạn đã tách."]
+    ],
+    "7": [
+      ["Tra từ khóa “thẻ thư viện”, chỉ mục nên trả về gì?","Các mã đoạn có liên quan đến thẻ","Lấy văn bản theo mã đoạn","Đoán nội dung từ số 4","Chỉ mục dẫn tới đoạn; nội dung thật nằm trong kho đoạn."],
+      ["Có mã đoạn v3-D4. Để đọc nội dung đầy đủ, bước tiếp là gì?","Lấy văn bản theo mã đoạn","Các mã đoạn có liên quan đến thẻ","Đoán nội dung từ số 4","Chỉ mục dẫn tới đoạn; nội dung thật nằm trong kho đoạn."]
+    ],
+    "8": [
+      ["Hỏi “ở đâu nhận thẻ?”. Ưu tiên đoạn nào?","Nêu phòng tiếp nhận thẻ","Nêu thời gian xử lý thẻ","Chỉ nhắc màu thẻ","Đoạn được xếp cao phải trả lời đúng loại thông tin đang hỏi."],
+      ["Hỏi “mất bao lâu để nhận thẻ?”. Ưu tiên đoạn nào?","Nêu thời gian xử lý thẻ","Nêu phòng tiếp nhận thẻ","Chỉ nhắc màu thẻ","Đoạn được xếp cao phải trả lời đúng loại thông tin đang hỏi."]
+    ],
+    "9": [
+      ["Nội quy 2024 hết hiệu lực, bản 2025 đang áp dụng. Câu hỏi về hiện tại cần bản nào?","2025","2024","Trộn hai bản","Lọc theo thời điểm và phiên bản mà câu hỏi yêu cầu."],
+      ["Bạn hỏi rõ quy định trong năm 2024 khi bản đó còn hiệu lực. Chọn bản nào?","2024","2025","Trộn hai bản","Lọc theo thời điểm và phiên bản mà câu hỏi yêu cầu."]
+    ],
+    "10": [
+      ["Tìm đúng đoạn ở 9 trong 12 câu có đáp án. Tỉ lệ bao nhiêu?","75%","25%","9%","Chia số câu có đoạn đúng được tìm thấy cho tổng số câu được xét."],
+      ["Tìm đúng ở 3 trong 12 câu có đáp án. Tỉ lệ bao nhiêu?","25%","75%","9%","Chia số câu có đoạn đúng được tìm thấy cho tổng số câu được xét."]
+    ],
+    "11": [
+      ["Đoạn cấp cho trợ lý đủ trả lời địa điểm trả sách. Yêu cầu sinh nào thích hợp?","Trả lời địa điểm kèm căn cứ từ đoạn","Nêu thiếu căn cứ cho câu hỏi lệ phí","Tự điền thông tin cho tròn câu","Phạm vi câu trả lời phải nằm trong thông tin được cấp."],
+      ["Nguồn không có thông tin về lệ phí. Yêu cầu sinh nào phù hợp?","Nêu thiếu căn cứ cho câu hỏi lệ phí","Trả lời địa điểm kèm căn cứ từ đoạn","Tự điền thông tin cho tròn câu","Phạm vi câu trả lời phải nằm trong thông tin được cấp."]
+    ],
+    "12": [
+      ["Mã trích dẫn không tồn tại trong danh mục. Cần đánh dấu gì?","Nguồn không tồn tại","Nguồn không hỗ trợ nội dung","Đáp án đúng vì có mã","Kiểm sự tồn tại của mã trước rồi đọc đoạn để kiểm sự phù hợp."],
+      ["Mã trích dẫn tồn tại nhưng nói việc khác. Đánh dấu gì?","Nguồn không hỗ trợ nội dung","Nguồn không tồn tại","Đáp án đúng vì có mã","Kiểm sự tồn tại của mã trước rồi đọc đoạn để kiểm sự phù hợp."]
+    ],
+    "13": [
+      ["Câu “trả trong 5 ngày” hỗ trợ loại câu hỏi nào?","Thời hạn","Địa điểm","Mức phạt","Đối chiếu đúng thuộc tính được hỏi với thông tin mà đoạn thật sự cung cấp."],
+      ["Câu “trả ở quầy số 2” hỗ trợ loại câu hỏi nào?","Địa điểm","Thời hạn","Mức phạt","Đối chiếu đúng thuộc tính được hỏi với thông tin mà đoạn thật sự cung cấp."]
+    ],
+    "14": [
+      ["Kho chỉ có giờ mở cửa, người dùng hỏi phí cấp thẻ. Trả lời gì?","Chưa đủ căn cứ về phí","Miễn phí theo Điều 4","Tự ước tính mức thu","Chỉ kết luận về phí nếu nguồn có phát biểu liên quan."],
+      ["Điều 4 hiện hành ghi rõ “cấp thẻ miễn phí”. Người dùng hỏi phí cấp thẻ. Trả lời gì?","Miễn phí theo Điều 4","Chưa đủ căn cứ về phí","Tự ước tính mức thu","Chỉ kết luận về phí nếu nguồn có phát biểu liên quan."]
+    ],
+    "15": [
+      ["v1 ghi 3 cuốn, v2 hiện hành ghi 4 cuốn. Hỏi theo v1 được mượn bao nhiêu?","3 cuốn","4 cuốn","7 cuốn","Chọn phiên bản phù hợp trước khi lấy con số."],
+      ["v1 ghi 3, v2 hiện hành ghi 4. Hỏi quy định hiện tại được mượn mấy cuốn?","4 cuốn","3 cuốn","7 cuốn","Chọn phiên bản phù hợp trước khi lấy con số."]
+    ],
+    "16": [
+      ["Nguồn chỉ ghi giờ đóng cửa. Câu “đóng cửa lúc nào?” thuộc nhóm nào?","Có đáp án trong nguồn","Thiếu đáp án trong nguồn","Không thể phân loại cả hai","Dùng hai loại câu để kiểm cả trả lời lẫn nhận diện thiếu căn cứ."],
+      ["Nguồn chỉ ghi giờ đóng cửa. Câu “làm mất thẻ nộp bao nhiêu?” thuộc nhóm nào?","Thiếu đáp án trong nguồn","Có đáp án trong nguồn","Không thể phân loại cả hai","Dùng hai loại câu để kiểm cả trả lời lẫn nhận diện thiếu căn cứ."]
+    ],
+    "17": [
+      ["Chốt đáp án sau khi thấy máy trả lời gây nguy cơ gì?","Chuẩn chấm bị lệch theo máy","Sửa có ghi lý do và chấm lại mọi phương án","Sửa điểm riêng cho phương án ưa thích","Chuẩn phải độc lập và mọi thay đổi phải áp dụng nhất quán."],
+      ["Phát hiện đáp án chuẩn có lỗi thật trong lúc chấm. Nên làm gì?","Sửa có ghi lý do và chấm lại mọi phương án","Chuẩn chấm bị lệch theo máy","Sửa điểm riêng cho phương án ưa thích","Chuẩn phải độc lập và mọi thay đổi phải áp dụng nhất quán."]
+    ],
+    "18": [
+      ["Đáp án đúng địa điểm nhưng trích điều khoản về lệ phí. Chấm thế nào?","Nội dung đúng, nguồn sai","Chọn đúng nguồn, nội dung sai","Cả hai đều đúng","Đánh giá riêng việc chọn đoạn và độ chính xác của câu trả lời."],
+      ["Đáp án chuẩn là 8 giờ theo Điều 5. Máy chọn đúng Điều 5 nhưng viết 9 giờ. Chấm hai phần thế nào?","Chọn đúng nguồn, nội dung sai","Nội dung đúng, nguồn sai","Cả hai đều đúng","Đánh giá riêng việc chọn đoạn và độ chính xác của câu trả lời."]
+    ],
+    "19": [
+      ["Sáu câu thiếu căn cứ, trợ lý từ chối 4. Có bao nhiêu câu nó vẫn đoán?","2","5","6","Trong nhóm thiếu nguồn, lấy tổng trừ số đã từ chối đúng."],
+      ["Sáu câu thiếu căn cứ, trợ lý chỉ từ chối 1. Đếm mấy lỗi đoán?","5","2","6","Trong nhóm thiếu nguồn, lấy tổng trừ số đã từ chối đúng."]
+    ],
+    "20": [
+      ["Muốn đo phần sinh câu trả lời có thêm ích lợi so với chỉ tra cứu. Cần giữ gì chung?","Bộ câu hỏi và kho nguồn","Chi phí cho mỗi lượt hoàn thành","Tên của nhóm thực hiện","Giữ đầu vào so sánh giống nhau rồi đo đại lượng cần quyết định."],
+      ["Đã giữ chung nguồn và câu hỏi, muốn so chi phí vận hành. Cần ghi thêm gì?","Chi phí cho mỗi lượt hoàn thành","Bộ câu hỏi và kho nguồn","Tên của nhóm thực hiện","Giữ đầu vào so sánh giống nhau rồi đo đại lượng cần quyết định."]
+    ],
+    "21": [
+      ["Để tính độ trễ mà không lưu lời hỏi riêng tư, cần cặp dữ liệu nào?","Thời điểm bắt đầu và kết thúc lượt","Mã lượt giả","Họ tên người hỏi","Ghi đủ dữ liệu cho mục tiêu vận hành và hạn chế nhận diện cá nhân."],
+      ["Để ghép hai mốc của cùng lượt mà không lưu tên, trường nào phù hợp?","Mã lượt giả","Thời điểm bắt đầu và kết thúc lượt","Họ tên người hỏi","Ghi đủ dữ liệu cho mục tiêu vận hành và hạn chế nhận diện cá nhân."]
+    ],
+    "22": [
+      ["Bắt đầu ở 250 ms, xong ở 700 ms. Độ trễ bao nhiêu?","450 ms","150 ms","700 ms","Độ trễ bằng mốc kết thúc trừ mốc bắt đầu trong cùng đơn vị."],
+      ["Bắt đầu ở 900 ms, xong ở 1050 ms. Độ trễ bao nhiêu?","150 ms","450 ms","700 ms","Độ trễ bằng mốc kết thúc trừ mốc bắt đầu trong cùng đơn vị."]
+    ],
+    "23": [
+      ["Chi phí trung bình 4 đồng/câu. Ước tính 100 câu hết bao nhiêu?","400 đồng","300 đồng","100 đồng","Nhân chi phí trung bình đo được với số câu dự kiến."],
+      ["Chi phí trung bình 6 đồng/câu. Ước tính 50 câu hết bao nhiêu?","300 đồng","400 đồng","100 đồng","Nhân chi phí trung bình đo được với số câu dự kiến."]
+    ],
+    "24": [
+      ["Hạn mức còn 0 và cần một lượt để gửi. Giao diện báo gì?","Đã hết lượt theo hạn mức","1 lượt","Vẫn còn 2 lượt","Kiểm và cập nhật hạn mức theo cách hệ thống tính lượt."],
+      ["Hạn mức còn 2, một yêu cầu hợp lệ vừa dùng 1 lượt. Còn bao nhiêu?","1 lượt","Đã hết lượt theo hạn mức","Vẫn còn 2 lượt","Kiểm và cập nhật hạn mức theo cách hệ thống tính lượt."]
+    ],
+    "25": [
+      ["Hai phương án đều đạt chuẩn nguồn. Ngân sách là yếu tố quyết định. So gì tiếp?","Chi phí ở cùng số lượt","Tỉ lệ dẫn nguồn đúng","Số chữ trong tên mô hình","Chọn theo tiêu chí thật sự khác nhau giữa các phương án."],
+      ["Hai phương án cùng chi phí nhưng một phương án dẫn sai nhiều. So chỉ số nào?","Tỉ lệ dẫn nguồn đúng","Chi phí ở cùng số lượt","Số chữ trong tên mô hình","Chọn theo tiêu chí thật sự khác nhau giữa các phương án."]
+    ],
+    "29": [
+      ["Một điều có hai bản, cần chỉ đúng bản đã dùng. Bổ sung trường gì?","Phiên bản","Trích dẫn nguyên đoạn liên quan","Mã màu giao diện","Một trích dẫn có thể kiểm tra được cần có vị trí và nội dung."],
+      ["Trong đúng phiên bản, muốn biết câu nào chứng minh đáp án. Hiển thị gì?","Trích dẫn nguyên đoạn liên quan","Phiên bản","Mã màu giao diện","Một trích dẫn có thể kiểm tra được cần có vị trí và nội dung."]
+    ],
+    "31": [
+      ["Bạn thử hỏi phí gửi xe, kho chỉ nói chuyện mượn sách. Kết quả mong đợi là gì?","Báo chưa đủ căn cứ","Hai cuốn kèm nguồn","Từ chối mọi câu hỏi","Giữ cả ca ngoài phạm vi và ca có căn cứ để thử lại bản sửa."],
+      ["Người thử hỏi số sách được mượn và nguồn ghi rõ tối đa hai. Kết quả mong đợi là gì?","Hai cuốn kèm nguồn","Báo chưa đủ căn cứ","Từ chối mọi câu hỏi","Giữ cả ca ngoài phạm vi và ca có căn cứ để thử lại bản sửa."]
+    ]
+  },
   "examPairs": [
     [
       [2,"Một phản hồi có nội dung và mã nguồn. Lợi ích trực tiếp của mã nguồn tài liệu là gì?","Người đọc tìm lại đoạn dùng làm căn cứ","Tự bảo đảm luôn đúng","Thay cho nội dung trả lời"],

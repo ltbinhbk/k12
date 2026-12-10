@@ -1,4 +1,114 @@
 window.courses[9] = {
+  "practicePairs": {
+    "1": [
+      ["Quy ước HT là học tập, SH là sinh hoạt. Câu “cần thêm bài ôn toán” thuộc nhãn nào?","HT","SH","CS","Gắn nhãn theo việc cần giải quyết trong câu."],
+      ["Với quy ước HT là học tập, SH là sinh hoạt, “xin đổi giờ tập văn nghệ” thuộc đâu?","SH","HT","CS","Gắn nhãn theo việc cần giải quyết trong câu."]
+    ],
+    "2": [
+      ["Hai người hiểu nhãn CS khác nhau. Cần thống nhất gì trước khi gắn tiếp?","Định nghĩa và ví dụ cho CS","Cho gắn độc lập cùng bộ câu","Để một người chép nhãn của người kia","Quy ước rõ rồi mới đo độ nhất quán khi áp dụng."],
+      ["Đã có định nghĩa thống nhất. Muốn đo hai người áp dụng giống nhau tới đâu thì làm gì?","Cho gắn độc lập cùng bộ câu","Định nghĩa và ví dụ cho CS","Để một người chép nhãn của người kia","Quy ước rõ rồi mới đo độ nhất quán khi áp dụng."]
+    ],
+    "3": [
+      ["Câu có hai vấn đề và quy ước yêu cầu đánh dấu chờ duyệt. Nên làm gì?","Chuyển người duyệt","CS","Luôn chọn HT","Xử lý câu mơ hồ theo quy ước đã thống nhất."],
+      ["Quy ước khác ghi rõ nếu có sự cố điện thì ưu tiên CS. Câu vừa báo chập điện vừa xin sách được nhãn gì?","CS","Chuyển người duyệt","Luôn chọn HT","Xử lý câu mơ hồ theo quy ước đã thống nhất."]
+    ],
+    "4": [
+      ["Muốn có hai kết quả độc lập, nhóm B có nên xem nhãn nhóm A trước khi gắn không?","Giữ kín nhãn của A","Đối chiếu những câu bất đồng","Xóa toàn bộ câu bất đồng","Tách giai đoạn gắn nhãn độc lập khỏi giai đoạn thảo luận."],
+      ["Hai nhóm đã khóa nhãn. Bước nào giúp cải thiện quy ước?","Đối chiếu những câu bất đồng","Giữ kín nhãn của A","Xóa toàn bộ câu bất đồng","Tách giai đoạn gắn nhãn độc lập khỏi giai đoạn thảo luận."]
+    ],
+    "5": [
+      ["Nhất trí 6 trên 8 câu. Tỉ lệ bao nhiêu?","75%","25%","50%","Chia số câu cùng nhãn cho tổng số câu rồi nhân 100."],
+      ["Nhất trí 2 trên 8 câu. Tỉ lệ bao nhiêu?","25%","75%","50%","Chia số câu cùng nhãn cho tổng số câu rồi nhân 100."]
+    ],
+    "6": [
+      ["Hai dòng có cùng mã góp ý và nội dung giống hệt. Trước khi chia tập cần gì?","Nhóm chúng như một góp ý trùng","Giữ hai góp ý riêng","Gộp tất cả dòng cùng nhãn","Trùng bản ghi khác với chỉ trùng lớp nhãn."],
+      ["Hai góp ý thực sự khác nhau nhưng cùng nhãn HT. Nên làm gì?","Giữ hai góp ý riêng","Nhóm chúng như một góp ý trùng","Gộp tất cả dòng cùng nhãn","Trùng bản ghi khác với chỉ trùng lớp nhãn."]
+    ],
+    "7": [
+      ["Câu mẫu chứa số điện thoại thật không cần cho phân loại. Xử lý phần ấy thế nào?","Bỏ hoặc thay bằng ký hiệu ẩn danh","Giữ nội dung mô tả sự cố","Bổ sung tên người gửi","Bỏ chi tiết nhận diện nhưng giữ tín hiệu phục vụ bài học."],
+      ["Câu đã ẩn danh còn cụm “vòi nước bị rò”. Với mục tiêu phân loại sự cố, nên làm gì với cụm này?","Giữ nội dung mô tả sự cố","Bỏ hoặc thay bằng ký hiệu ẩn danh","Bổ sung tên người gửi","Bỏ chi tiết nhận diện nhưng giữ tín hiệu phục vụ bài học."]
+    ],
+    "8": [
+      ["Dãy HT, SH, SH, CS, HT, SH có mấy nhãn SH?","3","2","6","Đếm riêng các phần tử khớp nhãn được hỏi."],
+      ["Dãy HT, SH, SH, CS, HT, SH có mấy nhãn HT?","2","3","6","Đếm riêng các phần tử khớp nhãn được hỏi."]
+    ],
+    "9": [
+      ["Tập nào cung cấp ví dụ để điều chỉnh tham số mô hình?","Tập học","Tập kiểm tra giữ riêng","Bản sao trùng tập học","Giữ phép đánh giá độc lập với dữ liệu dùng điều chỉnh mô hình."],
+      ["Khi đã khóa mô hình, tập nào dành cho phép đo cuối trên câu mới?","Tập kiểm tra giữ riêng","Tập học","Bản sao trùng tập học","Giữ phép đánh giá độc lập với dữ liệu dùng điều chỉnh mô hình."]
+    ],
+    "10": [
+      ["Một góp ý giống hệt có ở cả tập học và tập thử. Phép đo có nguy cơ gì?","Điểm cao do gặp lại ví dụ cũ","Đưa cả nhóm trùng về cùng phía","Rải bản sao vào cả hai tập","Đánh giá trên dữ liệu chưa thấy đòi hỏi tách cả các bản trùng."],
+      ["Để tránh tách đôi các bản sao của một góp ý, nên chia tập thế nào?","Đưa cả nhóm trùng về cùng phía","Điểm cao do gặp lại ví dụ cũ","Rải bản sao vào cả hai tập","Đánh giá trên dữ liệu chưa thấy đòi hỏi tách cả các bản trùng."]
+    ],
+    "11": [
+      ["Luật “bài tập → HT, sân bóng → SH”. Câu “bài tập còn thiếu” ra nhãn gì?","HT","Sân bóng","Bài hát","Bộ lọc tìm dấu hiệu được định nghĩa, rồi áp quy tắc tương ứng."],
+      ["Luật “bài tập → HT, sân bóng → SH”. Câu “sân bóng thiếu đèn” khớp từ khóa nào trong hai luật?","Sân bóng","HT","Bài hát","Bộ lọc tìm dấu hiệu được định nghĩa, rồi áp quy tắc tương ứng."]
+    ],
+    "12": [
+      ["Câu “phòng học thiếu quạt” chứa chữ “học”, nhưng việc chính là gì?","Thiếu thiết bị phòng","Thiếu tài liệu học","Đổi tên phòng","Nhìn đối tượng cần giải quyết trong cả câu trước khi tin một từ khóa."],
+      ["Câu “phòng đã đủ quạt nhưng thiếu bài luyện” yêu cầu xử lý việc gì?","Thiếu tài liệu học","Thiếu thiết bị phòng","Đổi tên phòng","Nhìn đối tượng cần giải quyết trong cả câu trước khi tin một từ khóa."]
+    ],
+    "13": [
+      ["Có 7 câu SH, máy nhận đúng 4. Bỏ sót mấy câu SH?","3","5","7","Trong một nhãn, số đúng cộng số bỏ sót bằng tổng câu thật."],
+      ["Có 7 câu HT, bỏ sót 2. Nhận đúng bao nhiêu câu HT?","5","3","7","Trong một nhãn, số đúng cộng số bỏ sót bằng tổng câu thật."]
+    ],
+    "14": [
+      ["Để so mô hình với đường cơ sở, khi nào chốt quy tắc đường cơ sở?","Trước khi xem kết quả thử","Tập phát triển","Bộ kiểm cuối đang dùng để báo điểm","Khóa phiên bản đem đo và tách dữ liệu phát triển khỏi phép đo cuối."],
+      ["Muốn phát triển phiên bản mới sau lần đo, nên sửa luật trên tập nào?","Tập phát triển","Trước khi xem kết quả thử","Bộ kiểm cuối đang dùng để báo điểm","Khóa phiên bản đem đo và tách dữ liệu phát triển khỏi phép đo cuối."]
+    ],
+    "15": [
+      ["Đã nhận câu thử nhưng chưa xem nhãn thật. Việc cần ghi trước là gì?","Nhãn dự đoán","Đúng hoặc sai so với nhãn thật","Một dự đoán mới thay thế dòng cũ","Khóa dự đoán trước để việc đối chiếu có ý nghĩa."],
+      ["Đã khóa dự đoán rồi mở đáp án. Bây giờ ghi gì để chấm?","Đúng hoặc sai so với nhãn thật","Nhãn dự đoán","Một dự đoán mới thay thế dòng cũ","Khóa dự đoán trước để việc đối chiếu có ý nghĩa."]
+    ],
+    "16": [
+      ["Muốn học phân loại có giám sát. Một ví dụ học cần cặp nào?","Câu và nhãn thật","Nội dung câu mới chưa gắn nhãn","Điểm bài kiểm tra của học sinh","Nhãn hướng dẫn lúc học; ở bước dự đoán nhãn là kết quả cần tìm."],
+      ["Khi dự đoán cho một góp ý mới, mô hình nhận gì lúc chạy?","Nội dung câu mới chưa gắn nhãn","Câu và nhãn thật","Điểm bài kiểm tra của học sinh","Nhãn hướng dẫn lúc học; ở bước dự đoán nhãn là kết quả cần tìm."]
+    ],
+    "17": [
+      ["Hai bộ phân loại được đo trên hai bộ câu khó dễ khác nhau. Nên đổi cách đo thế nào?","Dùng cùng tập câu mới","Quy tắc chấm","Tên tệp chương trình","So sánh cần cùng dữ liệu và cùng chuẩn đánh giá."],
+      ["Hai bộ đã dùng chung câu nhưng tiêu chí chấm khác nhau. Cần thống nhất thêm gì?","Quy tắc chấm","Dùng cùng tập câu mới","Tên tệp chương trình","So sánh cần cùng dữ liệu và cùng chuẩn đánh giá."]
+    ],
+    "18": [
+      ["Câu thật HT bị máy xếp SH. Ô nhầm theo thứ tự thật → đoán là gì?","HT → SH","SH → HT","HT → HT","Giữ cố định chiều thật và chiều dự đoán khi ghi ma trận nhầm."],
+      ["Câu thật SH bị xếp HT. Ô nhầm tương ứng là gì?","SH → HT","HT → SH","HT → HT","Giữ cố định chiều thật và chiều dự đoán khi ghi ma trận nhầm."]
+    ],
+    "19": [
+      ["Đúng 95/100 nhưng sai cả 2 câu hiếm. Kết luận nào đúng cho nhãn hiếm trong mẫu?","Không nhận đúng câu hiếm nào","Nhận đúng cả hai câu hiếm đã thử","Luôn nhận đúng mọi câu hiếm tương lai","Cần đọc số đúng theo từng nhãn cùng với số lượng mẫu."],
+      ["Trong mẫu khác có 2 câu hiếm và nhận đúng cả hai. Kết luận cho mẫu đó?","Nhận đúng cả hai câu hiếm đã thử","Không nhận đúng câu hiếm nào","Luôn nhận đúng mọi câu hiếm tương lai","Cần đọc số đúng theo từng nhãn cùng với số lượng mẫu."]
+    ],
+    "20": [
+      ["Chuyển người đọc nếu độ tin cậy dưới 0,8. Mức 0,79 xử lý thế nào?","Chuyển người đọc","Giữ dự đoán tự động","Bỏ hẳn câu hỏi","So đúng chiều bất đẳng thức và chú ý trường hợp bằng ngưỡng."],
+      ["Nếu độ tin cậy dưới 0,80 thì chuyển người đọc, còn lại giữ dự đoán. Đúng 0,80 xử lý thế nào?","Giữ dự đoán tự động","Chuyển người đọc","Bỏ hẳn câu hỏi","So đúng chiều bất đẳng thức và chú ý trường hợp bằng ngưỡng."]
+    ],
+    "21": [
+      ["Hai lỗi cùng tần suất: chậm sửa dây điện hở và nhầm lịch đọc sách. Ưu tiên xử lý lỗi nào?","Chậm sửa sự cố điện","Tần suất và tổng ảnh hưởng","Độ dài tên nhãn","Cân nhắc đồng thời hậu quả của một lỗi và số lần lỗi xảy ra."],
+      ["Muốn biết một lỗi ít nghiêm trọng nhưng lặp quá thường có đáng ưu tiên, đo thêm gì?","Tần suất và tổng ảnh hưởng","Chậm sửa sự cố điện","Độ dài tên nhãn","Cân nhắc đồng thời hậu quả của một lỗi và số lần lỗi xảy ra."]
+    ],
+    "22": [
+      ["“Đèn không hỏng”. Từ nào làm đổi nghĩa của “hỏng”?","Không","Hỏng","Quạt","Phủ định khiến hai câu chia sẻ từ khóa có thể mang ý khác nhau."],
+      ["“Quạt đã hỏng”. Từ nào trong câu này nêu sự cố?","Hỏng","Không","Quạt","Phủ định khiến hai câu chia sẻ từ khóa có thể mang ý khác nhau."]
+    ],
+    "23": [
+      ["Chuyển 8 câu, mỗi câu cần 3 phút. Tổng thời gian đọc là bao nhiêu?","24 phút","16 phút","8 phút","Nhân số câu chuyển với thời gian đọc trung bình."],
+      ["Chuyển 8 câu nhưng chỉ cần 2 phút mỗi câu. Tổng bao nhiêu?","16 phút","24 phút","8 phút","Nhân số câu chuyển với thời gian đọc trung bình."]
+    ],
+    "24": [
+      ["Đã dùng một bộ câu để sửa lỗi mô hình. Bộ đó nay thuộc vai trò nào?","Dữ liệu phát triển","Bộ câu mới chưa tham gia sửa","Chỉ các câu đã sửa đúng","Khi dùng phản hồi để chỉnh mô hình, cần bằng chứng mới cho lần đánh giá độc lập."],
+      ["Sau khi khóa bản sửa, muốn đo độc lập thì dùng gì?","Bộ câu mới chưa tham gia sửa","Dữ liệu phát triển","Chỉ các câu đã sửa đúng","Khi dùng phản hồi để chỉnh mô hình, cần bằng chứng mới cho lần đánh giá độc lập."]
+    ],
+    "25": [
+      ["Mô hình hay nhầm câu có phủ định. Phiếu giới hạn cần ghi loại câu nào?","Câu có từ phủ định","Chuyển người đọc khi ý kép mơ hồ","Xóa mọi câu có hai từ trở lên","Mô tả điều kiện dễ lỗi và hành động phù hợp khi gặp nó."],
+      ["Mô hình thường sai trên câu hai yêu cầu. Phiếu nên chỉ cách xử lý gì cho loại đó?","Chuyển người đọc khi ý kép mơ hồ","Câu có từ phủ định","Xóa mọi câu có hai từ trở lên","Mô tả điều kiện dễ lỗi và hành động phù hợp khi gặp nó."]
+    ],
+    "30": [
+      ["Hai mô hình cùng 90% đúng. Muốn biết bộ nào ít bỏ sót tin khẩn, so gì?","Số tin khẩn bị bỏ sót","Số lượt chuyển và thời gian đọc","Màu biểu đồ điểm","Chọn số đo theo tác động thực tế cần đánh giá."],
+      ["Muốn biết chi phí đọc thủ công ở cùng chất lượng, so thêm gì?","Số lượt chuyển và thời gian đọc","Số tin khẩn bị bỏ sót","Màu biểu đồ điểm","Chọn số đo theo tác động thực tế cần đánh giá."]
+    ],
+    "33": [
+      ["Nhóm đã dùng bộ A để sửa quy tắc. Để nghiệm thu, chọn bộ nào?","Bộ B độc lập có nhãn chuẩn","Khóa đáp án và quy ước chấm","Đổi nhãn theo kết quả máy","Nghiệm thu cần cả dữ liệu độc lập và chuẩn chấm đã định."],
+      ["Đã chọn bộ B nhưng chưa chốt tiêu chí đúng. Cần làm gì trước khi xem dự đoán?","Khóa đáp án và quy ước chấm","Bộ B độc lập có nhãn chuẩn","Đổi nhãn theo kết quả máy","Nghiệm thu cần cả dữ liệu độc lập và chuẩn chấm đã định."]
+    ]
+  },
   "examPairs": [
     [
       [3,"Một góp ý vừa nói thiếu sách vừa nói bóng đèn hỏng. Chưa có quy ước ưu tiên. Nên xử lý thế nào?","Ghi là ca cần người đọc phân xử","Chọn nhãn ngẫu nhiên rồi giấu đi","Chọn nhãn có tên dài"],
