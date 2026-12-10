@@ -74,6 +74,12 @@ h1 span { white-space: nowrap; background: linear-gradient(177deg,transparent 76
 .course { position: relative; isolation: isolate; border: 1.5px solid var(--dark-line); border-radius: 15px; overflow: hidden; box-shadow: 0 3px 0 #514e40; }
 .english { --card: #f6d8bb; --art-bg: #fce9d8; --art-dot: #dcb79a; }
 .computing { --card: #d9e5c6; --art-bg: #eaf1dc; --art-dot: #b9cba9; }
+.course.ai { --card: #dddff6; --art-bg: #ececf9; --art-dot: #b9b7d6; }
+@media (min-width:1000px) { .courses { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (min-width:651px) and (max-width:999px) {
+  .course.ai { grid-column:1/-1; }
+  .course.ai img { max-height:135px; }
+}
 .course { background: var(--card); }
 .course::before { content:""; position:absolute; z-index:-1; right:0; top:0; bottom:0; width:39%; background-color:var(--art-bg); background-image: radial-gradient(var(--art-dot) .9px, transparent 1px); background-size:10px 10px; clip-path:polygon(16% 0,100% 0,100% 100%,0 100%); }
 .course-copy { width: 66%; padding: 20px 0 19px clamp(16px,2vw,25px); }

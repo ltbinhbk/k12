@@ -43,6 +43,18 @@ test("a recording-free export and a partly answered order question can be restor
   assert.doesNotThrow(()=>backup.parse(JSON.stringify(input)));
 });
 
+test("AI lessons and project drafts round-trip without accepting other profiles or invalid completion",() => {
+  const input = saved();
+  input.ai = {"0.1":{opened:123,passed:true,done:124},"12.5":{opened:130,checks:3}};
+  const {data} = backup.parse(JSON.stringify(input));
+  assert.deepEqual(JSON.parse(JSON.stringify(data.ai)),input.ai);
+  assert.match(backup.counts(data),/1 bài AI đã hoàn thành/);
+  for (const [key,record] of [["other.0.1",{opened:0}],["13.1",{opened:1}],["0.1",{opened:2,done:3}],
+      ["12.5",{opened:4,checks:1,done:5}],["0.5",{opened:1,checks:8}]]) {
+    assert.throws(()=>backup.parse(JSON.stringify({...input,ai:{[key]:record}})),/định dạng/);
+  }
+});
+
 test("final exams can restore practice on a missed project lesson and an earlier stage", () => {
   const input = saved(), exam = input.science["exam.1.1"];
   delete input.science["exam.1.1"];

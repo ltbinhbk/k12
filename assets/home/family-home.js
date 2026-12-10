@@ -4,6 +4,7 @@
   const el = id => document.getElementById(id);
   const enLink = document.querySelector("a.course.english"), csLink = document.querySelector("a.course.computing");
   const defaultEn = enLink.href, defaultCs = csLink.href;
+  const aiLink = document.querySelector("a.course.ai"), defaultAi = aiLink.href;
   const message = el("family-message"), report = el("family-summary"), dialog = el("family-dialog");
   const gradeName = g => g ? "Lớp " + g : "Mẫu giáo";
   const clipUrls = [];
@@ -62,7 +63,9 @@
     const recalls = practice.filter(p => inWeek(p.recall?.at));
     const drilled = practice.filter(p => inWeek(p.finished));
     const lessonName = key => { const [g,i] = key.split("-"); return lessons[g][i][0]; };
-    if (!unique.size && !lessonsSeen.length && !exams.length && !recalls.length && !drilled.length) {
+    const ai = Object.values(K12Family.aiRecords(child.id));
+    const aiSeen = ai.filter(r => inWeek(r.opened) || inWeek(r.done));
+    if (!unique.size && !lessonsSeen.length && !exams.length && !recalls.length && !drilled.length && !aiSeen.length) {
       text(report,"p","Trong 7 ngày này bé chưa có hoạt động được ghi nhận.");
     } else {
       text(report,"h4","Bé đã học gì?");
@@ -71,6 +74,7 @@
         (runs.length ? ". Lần hoàn thành gần nhất là “" + lessonName(runs[0].key) + "”." : "."));
       text(report,"p","Khoa học máy tính · " + lessonsSeen.length + " tiết đã mở, " + exams.length + " lượt thi, " +
         drilled.length + " lượt luyện lại và " + recalls.length + " lượt ôn buổi sau.");
+      text(report,"p","Sử dụng AI · " + aiSeen.length + " bài đã học, " + ai.filter(r => inWeek(r.done)).length + " bài hoàn thành trong tuần.");
       text(report,"h4","Bé đã làm được gì?");
       const evidence = [];
       const first = runs.find(row => row.run.mode !== "adult" && row.run.attempts === 1);
@@ -130,16 +134,22 @@
     select.value = child?.id || "";
     el("family-bar").hidden = false;
     el("family-export").hidden = el("audio-option").hidden = !child;
-    enLink.href = defaultEn; csLink.href = defaultCs;
+    enLink.href = defaultEn; csLink.href = defaultCs; aiLink.href = defaultAi;
+    el("ai-enter").textContent = "Vào học →";
     el("en-enter").textContent = el("cs-enter").textContent = "Vào học →";
     if (!child) {
-      text(report,"p","Chọn hoặc liên kết hồ sơ của bé để xem tuần học và sao lưu hai môn.");
+      text(report,"p","Chọn hoặc liên kết hồ sơ của bé để xem tuần học và sao lưu tiến trình.");
       return;
     }
     const en = await K12Family.get(db,"profiles",child.english);
     if (view !== token) return;
     if (!en) throw Error("Chưa tìm thấy dữ liệu Tiếng Anh của hồ sơ này.");
     const records = K12Family.records(child.science), g = records.prefs?.grade ?? 1;
+    const lastAi = Object.entries(K12Family.aiRecords(child.id)).sort((a,b) => b[1].opened-a[1].opened)[0];
+    const [aiGrade, unit] = lastAi ? lastAi[0].split(".").map(Number) : [g,1];
+    aiLink.search = "?ho-so=" + encodeURIComponent(child.id);
+    aiLink.hash = "#lop/" + aiGrade + (lastAi && !lastAi[1].done ? "/bai/" + unit : "");
+    el("ai-enter").textContent = (lastAi ? "Học tiếp · " : "Bắt đầu · ") + gradeName(aiGrade) + " →";
     const recent = records.prefs?.recent?.[g];
     const draft = Object.entries(records).find(([k,r]) => k.startsWith("exam." + g + ".") && r.draft);
     const [level,i] = en.cursor;
@@ -242,7 +252,8 @@
     await refresh();
   }
   window.addEventListener("pageshow",e=>{ if (db && e.persisted) refresh().catch(notice); });
-  window.addEventListener("storage",e=>{ if (db && [K12Family.directoryKey,K12Family.selectionKey].includes(e.key)) refresh().catch(notice); });
+  window.addEventListener("storage",e=>{ if (db && ([K12Family.directoryKey,K12Family.selectionKey].includes(e.key) ||
+    e.key?.startsWith(K12Family.aiPrefix(K12Family.selected()?.id)))) refresh().catch(notice); });
   el("family-tools").addEventListener("toggle",()=>{ if (db && el("family-tools").open) refresh().catch(notice); });
   boot().catch(() => notice("Chưa mở được kho hồ sơ. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt."));
 })();

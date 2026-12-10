@@ -5,6 +5,12 @@ const K12Family = (() => {
   const directoryKey = "k12.family.v1";
   const selectionKey = "k12.family.selected";
   const cs = "k12.pixel-lab.v1.";
+  const aiPrefix = id => "k12.ai.v1." + id + ".";
+  function aiRecords(id) {
+    const start = aiPrefix(id);
+    return Object.fromEntries(Object.keys(localStorage).filter(key => key.startsWith(start))
+      .map(key => [key.slice(start.length), JSON.parse(localStorage.getItem(key))]));
+  }
   const avatars = ["🐻", "🦊", "🐰", "🐼", "🐯", "🐳"];
   const directory = () => JSON.parse(localStorage.getItem(directoryKey) || "[]");
   const people = () => JSON.parse(localStorage.getItem(cs + "people") || '[{"id":"first","name":"Bạn học"}]');
@@ -113,6 +119,11 @@ const K12Family = (() => {
       const staged = [];
       let previousSelection, previousRoster, publishedRoster;
       try {
+        for (const [unit, record] of Object.entries(backup?.ai || {})) {
+          const key = aiPrefix(id) + unit;
+          localStorage.setItem(key, JSON.stringify(record));
+          staged.push(key);
+        }
         if (!scienceId) {
           for (const [suffix, value] of Object.entries(data)) {
             const [kind,...parts] = suffix.split(".");
@@ -160,5 +171,5 @@ const K12Family = (() => {
     return navigator.locks ? navigator.locks.request(directoryKey, write) : write();
   }
   return {avatars, directory, people, selected, choose, display, subjectId, enterSubject, switchSubject, connect, get,
-    legacyProfile, migrateLegacy, records, add, selectionKey, directoryKey};
+    legacyProfile, migrateLegacy, records, aiPrefix, aiRecords, add, selectionKey, directoryKey};
 })();

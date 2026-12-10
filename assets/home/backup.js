@@ -127,7 +127,7 @@ const FamilyBackup = (() => {
     const audio = [];
     for (const [key,blob] of blobs) audio.push({key, data: await dataUrl(blob)});
     return {format:"vnest-k12",version:1,created:Date.now(),name:child.name,avatar:child.avatar,
-      english:{grade,cursor,history,drafts},science,audio};
+      english:{grade,cursor,history,drafts},science,ai:K12Family.aiRecords(child.id),audio};
   }
   function parse(source) {
     let data;
@@ -142,6 +142,18 @@ const FamilyBackup = (() => {
         !object(data.science) || !Array.isArray(data.audio)) fail();
     checkScience(data.science);
     checkEnglish(data.english);
+    if (data.ai !== undefined) {
+      if (!object(data.ai)) fail();
+      for (const [key,r] of Object.entries(data.ai)) {
+        if (!/^(?:[0-9]|1[0-2])\.[1-5]$/.test(key) || !object(r) || !time(r.opened) ||
+            (r.done !== undefined && !time(r.done))) fail();
+        if (key.endsWith(".5")) {
+          if (r.passed !== undefined || (r.checks !== undefined && !integer(r.checks,0,7)) ||
+              (r.done !== undefined && r.checks !== 7)) fail();
+        } else if (r.checks !== undefined || (r.passed !== undefined && r.passed !== true) ||
+            (r.done !== undefined && !r.passed)) fail();
+      }
+    }
     const clips = new Set(Object.entries(data.english.history).flatMap(([k,runs]) =>
       runs.filter(r => r.saved).map(r => k + "/" + r.id)));
     const audio = data.audio.map(clip => {
@@ -160,7 +172,8 @@ const FamilyBackup = (() => {
     const entries = Object.entries(data.science);
     const enKeys = new Set([...Object.keys(data.english.drafts),...Object.keys(data.english.history)]);
     const exams = entries.filter(([k]) => k.startsWith("exam."));
-    return `${enKeys.size} bài Tiếng Anh · ${entries.filter(([k]) => k.startsWith("lesson.")).length} tiết máy tính · ${exams.reduce((n,[,r])=>n+r.history.length,0)} lượt thi · ${data.audio.length} bản thu`;
+    const ai = Object.values(data.ai || {}).filter(r => r.done).length;
+    return `${enKeys.size} bài Tiếng Anh · ${entries.filter(([k]) => k.startsWith("lesson.")).length} tiết máy tính · ${exams.reduce((n,[,r])=>n+r.history.length,0)} lượt thi · ${data.audio.length} bản thu · ${ai} bài AI đã hoàn thành`;
   }
   return {create,parse,counts};
 })();
