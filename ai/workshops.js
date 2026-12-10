@@ -2,6 +2,85 @@
 
 // These IDs are also used in bookmarks and family backups.
 const aiWorkshops = {
+  "thiet-ke-giao-dien": {
+    tool: "Figma Make", title: "Thiết kế giao diện app đổi sách",
+    idea: "Làm một bản mẫu bấm được để bạn tìm sách, xem chi tiết rồi hẹn đổi. Quan sát lần bấm đầu tiên của bạn để biết nút nào cần sửa.",
+    material: "Ngày hội đổi sách giả định diễn ra tại Thư viện Mây, thứ Bảy từ 8 đến 10 giờ. Trên kệ có hai cuốn: “Cá voi xanh” và “Khu vườn nhỏ”. Người tham dự muốn xem sách trước rồi mới hẹn đổi. Hẹn trên app chỉ là bước chuẩn bị; đến ngày hội, bạn vẫn mang sách tới bàn Nhận sách để lấy phiếu.",
+    steps: [
+      "Vẽ ba khung điện thoại trên giấy, đặt tên Tìm sách, Chi tiết và Hẹn đổi. Cho người lớn dùng lời nhờ mẫu trong một tệp Figma Make mới để dựng ba màn hình.",
+      "Mở phần xem thử. Chọn “Cá voi xanh”, kiểm tra trang chi tiết và xem tên sách có được giữ đúng đến màn hẹn hay không. Quay lại và thử với “Khu vườn nhỏ”.",
+      "Đưa bản mẫu cho bạn với nhiệm vụ “Hẹn đổi cuốn Khu vườn nhỏ”. Để bạn tự bấm. Ghi nơi bạn chần chừ, đổi nhãn ở đó rồi cho bạn thử lại. Có thể thực hiện lượt thử này ngay trong khung K12 bên dưới."
+    ],
+    prompt: "Tạo bản mẫu app tiếng Việt cho Ngày hội đổi sách tại Thư viện Mây. Có ba màn hình điện thoại: danh sách hai cuốn “Cá voi xanh” và “Khu vườn nhỏ”, chi tiết cuốn vừa chọn, và phiếu hẹn ghi đúng tên cuốn cùng thời gian thứ Bảy 8–10 giờ. Cho phép quay lại chọn cuốn khác. Dùng dữ liệu giả định, không yêu cầu đăng nhập hay số điện thoại. Mỗi nút ghi rõ hành động.",
+    sample: "Trong bản mẫu đầu tiên, cả nút mở trang chi tiết lẫn nút hẹn đổi đều ghi “Chọn”. Khi được nhờ xem sách, một bạn dừng lại vì sợ bấm vào sẽ đặt hẹn luôn.",
+    question: "Cặp nhãn nào giúp bạn biết chính xác mỗi lần bấm sẽ làm gì?",
+    options: ["“Xem chi tiết” ở danh sách, “Hẹn đổi cuốn này” ở trang chi tiết.", "“Chọn” ở cả hai nơi, đổi màu nút thứ hai.", "“Xong” ở danh sách, “Tiếp” ở trang chi tiết."],
+    reason: "Nhãn thứ nhất báo rằng em sắp đọc thêm thông tin. Nhãn thứ hai cho biết em sắp tạo một phiếu hẹn cho cuốn đang xem.",
+    task: "Đổi hai nhãn nút trong bản mẫu. Nhờ bạn đi từ danh sách tới phiếu hẹn với cuốn bạn chọn, rồi đọc lại tên cuốn và giờ hẹn. Nếu bạn bấm nhầm, sửa một nhãn và thử lại.",
+    worksheet: {kind:"prototype", fields:[
+      {id:"details",label:"Nhãn nút trên danh sách",hint:"Ví dụ: Xem chi tiết",limit:48},
+      {id:"booking",label:"Nhãn nút trên trang chi tiết",hint:"Ví dụ: Hẹn đổi cuốn này",limit:48}
+    ]},
+    access: "Theo điều khoản Figma, người dùng Figma AI phải từ 18 tuổi. Khi dạy trẻ, người lớn đủ điều kiện trực tiếp dùng Make, học sinh vẽ, đặt nhãn và thử bản mẫu trên K12. Người lớn dùng Uizard Autodesigner cũng có thể dựng ba màn hình từ cùng đề bài.",
+    site:"https://www.figma.com/make/", sources:[
+      ["Tạo tệp Figma Make","https://help.figma.com/hc/en-us/articles/31304485164695-Create-a-Figma-Make-file"],
+      ["Điều khoản Figma, mục 2.1","https://www.figma.com/legal/tos/"],
+      ["Cách dựng nhiều màn hình bằng Uizard","https://uizard.io/autodesigner/"]
+    ]
+  },
+  "viet-bao-truong": {
+    tool: "Google Docs với Gemini", title: "Viết bài cho báo trường",
+    idea: "Từ sổ tay phóng viên, viết một bản tin khoảng 200 chữ. Em chọn góc kể, kiểm lại con số và giữ đúng lời người được phỏng vấn.",
+    material: "Sổ tay phóng viên · Tình huống hư cấu\nLịch và địa điểm: thứ Bảy, 8–10 giờ, Thư viện Mây.\nQuan sát: ở bàn Nhận sách, người trực kiểm tra sách sạch và đủ trang rồi phát phiếu. Nhãn trên kệ giúp bạn đọc tìm sách trước khi tới bàn Đổi sách.\nSổ cuối buổi: ban tổ chức tiếp nhận 32 cuốn sách, ghi nhận 26 lượt đổi. Sổ không đếm số người tham dự.\nPhỏng vấn: bạn An (nhân vật hư cấu) nói: “Mình tìm được cuốn Cá voi xanh nhờ tấm nhãn trên kệ.”",
+    steps: [
+      "Tạo tài liệu mới, dán sổ tay ở phần Chuẩn bị rồi mở Gemini trong Docs bằng tài khoản có tính năng này. Dùng lời nhờ dưới đây để lấy ba tiêu đề và một gợi ý mở bài.",
+      "Chọn góc kể: đường đi của một cuốn sách hoặc trải nghiệm tìm sách của bạn An. Tự viết đoạn dẫn trả lời việc gì, ở đâu, khi nào. Trong thân bài, dùng một chi tiết quan sát, hai con số có đơn vị và lời phỏng vấn.",
+      "Đọc bản thảo với vai trò biên tập viên. So 32 với dòng ghi số cuốn, 26 với dòng ghi lượt đổi; dò từng chữ trong ngoặc kép với sổ tay. Gạch bỏ nhận xét hoặc con số chưa có nguồn rồi đọc cho một bạn nghe."
+    ],
+    prompt: "Chỉ dùng sổ tay phóng viên đã dán trong tài liệu. Gợi ý ba tiêu đề cho báo trường và một cách mở bài. Phân biệt số cuốn tiếp nhận với số lượt đổi. Giữ nguyên lời phỏng vấn nếu trích, đánh dấu điều chưa biết và để em tự viết phần thân bài.",
+    sample: "Bản nháp do trợ lý gợi ý có tiêu đề “32 học sinh đổi sách ở Thư viện Mây”. Em quay lại sổ cuối buổi để duyệt tiêu đề.",
+    question: "Tiêu đề nào được sổ tay xác nhận?",
+    options: ["Thư viện Mây ghi nhận 26 lượt đổi sách sáng thứ Bảy", "32 học sinh mang 26 cuốn đến đổi", "Cả 32 cuốn sách đều tìm được chủ mới"],
+    reason: "Sổ ghi 26 lượt đổi và 32 cuốn được tiếp nhận. Một người có thể đổi nhiều lượt nên chưa thể suy ra số người tham dự.",
+    task: "Viết tiêu đề, đoạn dẫn và thân bài khoảng 200 chữ cho cả bản tin. Nhờ bạn chỉ ra căn cứ của hai con số và đọc lại nguyên văn câu của An trước khi duyệt.",
+    worksheet: {kind:"article", fields:[
+      {id:"headline",label:"Tiêu đề",hint:"Chi tiết nào đáng đưa lên đầu trang?",limit:120},
+      {id:"lead",label:"Đoạn dẫn",hint:"Tóm tắt sự kiện trong một hoặc hai câu.",limit:600},
+      {id:"body",label:"Thân bài",hint:"Kể điều phóng viên quan sát, đối chiếu số liệu và dẫn lời An.",limit:4000}
+    ]},
+    access: "Gemini trong Docs cần gói Google Workspace hoặc Google AI đủ điều kiện và quyền do trường hoặc gia đình cấp. Nếu tài khoản không có tính năng này, em có thể viết và duyệt bản tin ngay trên K12 từ cùng sổ tay hư cấu.",
+    site:"https://docs.google.com/document/", sources:[
+      ["Viết và biên tập với Gemini trong Docs","https://support.google.com/docs/answer/13447609?hl=vi"],
+      ["Gemini trong Google Tài liệu","https://workspace.google.com/products/docs/ai/"]
+    ]
+  },
+  "lam-infographic": {
+    tool: "Napkin AI", title: "Làm infographic hướng dẫn đổi sách",
+    idea: "Biến nội quy thành một sơ đồ một trang để người đến lần đầu biết mang gì, tới bàn nào và dùng phiếu ra sao.",
+    material: "Nội quy giả định của Thư viện Mây · Thứ Bảy, 8–10 giờ\nChuẩn bị một cuốn sách sạch, đủ trang.\nTại bàn Nhận sách, đưa sách để người trực kiểm tra. Mỗi cuốn đạt yêu cầu được một phiếu.\nChọn sách trên kệ rồi nộp một phiếu ở bàn Đổi sách để nhận một cuốn.",
+    steps: [
+      "Tạo một Napkin mới, dán đoạn văn mẫu bên dưới. Chọn đoạn vừa dán và dùng biểu tượng tạo hình (AutoSpark) để xem các cách biểu diễn.",
+      "Chọn sơ đồ quy trình ba bước. Rút mỗi bước còn một câu có động từ; dùng số hoặc mũi tên để thể hiện thứ tự. Giữ nguyên tên hai bàn và quy tắc một phiếu đổi một cuốn.",
+      "Xem sơ đồ ở kích thước điện thoại hoặc in một trang. Đưa cho một bạn chưa đọc nội quy, hỏi bạn mang gì và đưa phiếu ở đâu. Sửa đúng nhãn làm bạn hiểu nhầm rồi thử lại."
+    ],
+    promptTitle:"Văn bản để tạo sơ đồ", copyLabel:"Sao chép nội quy",
+    prompt: "Ngày hội đổi sách tại Thư viện Mây, thứ Bảy từ 8 đến 10 giờ. Bước 1: Mang một cuốn sạch, đủ trang. Bước 2: Đưa sách ở bàn Nhận sách để được kiểm tra; mỗi cuốn đạt yêu cầu nhận một phiếu. Bước 3: Chọn sách trên kệ và nộp một phiếu ở bàn Đổi sách để nhận một cuốn.",
+    sample: "Trong một infographic mẫu, bước đầu yêu cầu nộp phiếu ở bàn Đổi sách. Người mới đến nhìn hình và hỏi: “Mình lấy phiếu ở đâu?”",
+    question: "Sửa đường đi trên infographic thế nào để người mới làm theo được?",
+    options: ["Mang sách đạt yêu cầu → tới bàn Nhận sách lấy phiếu → chọn sách và nộp phiếu ở bàn Đổi sách.", "Tới bàn Đổi sách nhận sách → về nhà lấy sách cũ → nhận phiếu.", "Đặt hai bàn cạnh nhau rồi bỏ nhãn và số thứ tự."],
+    reason: "Phiếu được phát sau khi sách mang đến đã qua kiểm tra. Ghi rõ hai bàn và thứ tự giúp người đọc biết mình đang ở bước nào.",
+    task: "Viết ba nhãn ngắn vào sơ đồ một trang. Che nội quy rồi nhờ một bạn chỉ nơi nhận phiếu và nơi nộp phiếu. Sau lượt thử, rút gọn một nhãn mà vẫn giữ đủ thông tin.",
+    worksheet: {kind:"flow", fields:[
+      {id:"bring",label:"Bước 1 · Chuẩn bị",hint:"Mang sách như thế nào?",limit:140},
+      {id:"ticket",label:"Bước 2 · Nhận phiếu",hint:"Đưa sách ở đâu, nhận được gì?",limit:140},
+      {id:"exchange",label:"Bước 3 · Đổi sách",hint:"Chọn sách và dùng phiếu ở đâu?",limit:140}
+    ]},
+    access: "Napkin quy định điều kiện độ tuổi và khả năng giao kết hợp đồng khi đăng ký. Với trẻ nhỏ, người lớn đủ điều kiện thao tác trên Napkin, em sắp xếp và kiểm tra thông tin bằng sơ đồ trên K12.",
+    site:"https://www.napkin.ai/", sources:[
+      ["Tạo hình từ văn bản trong Napkin","https://help.napkin.ai/en/articles/15923699-visuals-generation"],
+      ["Điều kiện sử dụng Napkin","https://www.napkin.ai/terms-conditions/"]
+    ]
+  },
   chatgpt: {
     tool: "ChatGPT", title: "Xin một gợi ý để tự giải toán",
     idea: "Tập điều khiển cuộc trò chuyện để trợ lý gợi mở vừa đủ và em vẫn tự tìm ra đáp án.",

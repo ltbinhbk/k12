@@ -148,6 +148,14 @@ const FamilyBackup = (() => {
         const workshop = key.startsWith("workshop.") && Object.hasOwn(aiWorkshops,key.slice("workshop.".length));
         if ((!workshop && !/^(?:[0-9]|1[0-2])\.[1-5]$/.test(key)) || !object(r) || !time(r.opened) ||
             (r.done !== undefined && !time(r.done))) fail();
+        if (r.draft !== undefined) {
+          const fields = workshop && aiWorkshops[key.slice("workshop.".length)].worksheet?.fields;
+          if (!fields || !object(r.draft)) fail();
+          for (const [id,text] of Object.entries(r.draft)) {
+            const field = fields.find(f => f.id === id);
+            if (!field || typeof text !== "string" || text.length > field.limit) fail();
+          }
+        }
         if (key.endsWith(".5")) {
           if (r.passed !== undefined || (r.checks !== undefined && !integer(r.checks,0,7)) ||
               (r.done !== undefined && r.checks !== 7)) fail();

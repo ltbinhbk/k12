@@ -65,6 +65,20 @@ test("workshop progress round-trips beside grade lessons and rejects unknown or 
   }
 });
 
+test("book exchange workshops restore partial drafts and reject unexpected fields", () => {
+  const input = saved();
+  input.ai = {
+    "workshop.thiet-ke-giao-dien":{opened:1,draft:{details:"Xem sách"}},
+    "workshop.viet-bao-truong":{opened:2,passed:true,done:3,draft:{headline:"Tin thư viện",body:"Bài của em"}},
+    "workshop.lam-infographic":{opened:4,draft:{ticket:"Đổi sách lấy phiếu"}}
+  };
+  assert.deepEqual(JSON.parse(JSON.stringify(backup.parse(JSON.stringify(input)).data.ai)),input.ai);
+  for (const [key,draft] of [["workshop.chatgpt",{}],["workshop.lam-infographic",{body:"Tin"}],
+      ["workshop.viet-bao-truong",{headline:"a".repeat(121)}],["workshop.thiet-ke-giao-dien",{details:7}]]) {
+    assert.throws(()=>backup.parse(JSON.stringify({...input,ai:{[key]:{opened:1,draft}}})),/định dạng/);
+  }
+});
+
 test("final exams can restore practice on a missed project lesson and an earlier stage", () => {
   const input = saved(), exam = input.science["exam.1.1"];
   delete input.science["exam.1.1"];

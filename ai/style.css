@@ -28,6 +28,23 @@
 .workshop-guide summary { cursor:pointer; font-weight:650; padding:.65rem 0; }
 .workshop-guide .references { display:flex; gap:.3rem 1.1rem; flex-wrap:wrap; margin:.5rem 0; }
 .workshop-guide .references a { text-decoration:underline; text-underline-offset:3px; padding:.4rem 0; }
+.worksheet { border-top:1px solid var(--line); margin-top:1rem; }
+.worksheet-fields { display:grid; gap:.6rem; max-width:72ch; }
+.worksheet-fields label { display:grid; gap:.2rem; font-weight:650; }
+.worksheet-fields input,.worksheet-fields textarea { font:inherit; color:inherit; width:100%; min-height:44px; padding:.6rem; border:1px solid var(--dark-line); border-radius:6px; background:#fff; }
+.worksheet-fields textarea { resize:vertical; }
+.worksheet-status { color:var(--muted); font-size:.9rem; }
+.worksheet-preview { display:grid; gap:.65rem; max-width:72ch; margin-top:1rem; padding:1rem; border:1px solid var(--line); border-radius:10px; background:#f8f6ff; overflow-wrap:anywhere; }
+.worksheet-preview h4 { font-size:1.2rem; margin:0; }
+.worksheet > button { margin-top:.75rem; }
+.worksheet-preview .article-lead { font-weight:650; }
+.worksheet-preview .article-body,.worksheet-preview .article-lead { white-space:pre-line; }
+.book-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; padding:.6rem 0; border-top:1px solid var(--line); }
+.worksheet-preview .ai-button { max-width:100%; }
+.exchange-flow { display:grid; gap:1rem; padding-left:1.8rem; }
+.exchange-flow li { position:relative; padding:.65rem; border:1px solid #b4aaC8; border-radius:.4rem; background:var(--surface); }
+.exchange-flow li+li::before { content:""; position:absolute; left:1rem; bottom:100%; height:1rem; border-left:2px solid #71628f; }
+.exchange-flow li::marker { font-weight:750; color:#53436d; }
 #storage-note:not(:empty) { margin-top:.7rem; }
 #workspace { margin-top:1.4rem; scroll-margin-top:12px; }
 .unit,.lesson-card { border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:clamp(15px,3vw,30px); }
@@ -84,4 +101,12 @@
   .guide h2 { font-size:18pt; }
   .guide h3 { margin-top:12pt; }
   .guide li { margin:.1rem 0; }
+  .print-worksheet > :not(main),.print-worksheet main > :not(#workspace),
+  .print-worksheet #workspace > :not(article),.print-worksheet article > :not(.worksheet),
+  .print-worksheet .worksheet > :not(.worksheet-preview),.print-worksheet .worksheet-preview small { display:none; }
+  .print-worksheet .ai-main,.print-worksheet #workspace,.print-worksheet .unit,.print-worksheet .worksheet,
+  .print-worksheet .worksheet-preview { display:block; width:100%; max-width:none; margin:0; padding:0; background:white; border:0; }
+  .print-worksheet .worksheet-preview h4 { font-size:20pt; margin:.5em 0; }
+  .print-worksheet .worksheet-preview p { margin:.6em 0; }
+  .print-worksheet .exchange-flow li { break-inside:avoid; }
 }

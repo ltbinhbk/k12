@@ -2,3 +2,4 @@
 /assets/assessment-config.json
 /.assessment-config-*.tmp
 /nginx/assessment-upstream.inc
+/review

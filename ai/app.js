@@ -130,7 +130,7 @@
     if (item.prompt) {
       const prompt = node("blockquote",item.prompt), status = node("span");
       status.setAttribute("role","status");
-      const copy = button("Sao chép lời nhờ",async () => {
+      const copy = button(item.copyLabel || "Sao chép lời nhờ",async () => {
         try {
           await navigator.clipboard.writeText(item.prompt);
           status.textContent = "Đã sao chép.";
@@ -138,11 +138,11 @@
           const range = document.createRange(), selection = window.getSelection();
           range.selectNodeContents(prompt);
           selection.removeAllRanges(); selection.addRange(range);
-          status.textContent = "Đã chọn lời nhờ. Em dùng lệnh Sao chép trên thiết bị.";
+          status.textContent = "Đã chọn văn bản. Em dùng lệnh Sao chép trên thiết bị.";
         }
       });
       const controls = node("div","","card-actions"); controls.append(copy,status);
-      guide.append(node("h3","Lời nhờ mẫu"),prompt,controls);
+      guide.append(node("h3",item.promptTitle || "Lời nhờ mẫu"),prompt,controls);
     }
     const access = node("details"), sources = node("div","","references");
     access.append(node("summary","Mở công cụ và xem hướng dẫn chính thức"),node("p",item.access));
@@ -152,6 +152,95 @@
     }
     access.append(sources); guide.append(access,node("h3","Thử ngay trên K12"),node("p",item.sample));
     return guide;
+  }
+
+  function workshopWorksheet(spec, key) {
+    const section = node("section","","worksheet");
+    const editor = node("div","","worksheet-fields"), preview = node("div","","worksheet-preview");
+    const inputs = new Map(), pending = new Map();
+    const books = [
+      {title:"Cá voi xanh",summary:"Sách tranh khám phá cuộc sống của cá voi trong đại dương."},
+      {title:"Khu vườn nhỏ",summary:"Câu chuyện về một hạt giống nảy mầm trong vườn."}
+    ];
+    let screen = 0, book = books[0];
+    const value = id => inputs.get(id).value.trim();
+    const status = node("p","","worksheet-status");
+    status.setAttribute("role","status");
+    section.append(node("h3","Bàn thực hành trên K12"),editor,status,preview);
+
+    function showScreen(index) {
+      screen = index;
+      draw();
+      preview.querySelector("h4").focus();
+    }
+    function draw() {
+      preview.replaceChildren();
+      if (spec.kind === "article") {
+        const body = value("body"), lead = value("lead");
+        const count = [lead,body].join(" ").split(/\s+/u).filter(Boolean).length;
+        preview.append(node("p","Báo trường · Ngày hội đổi sách","kicker"),node("h4",value("headline") || "Tiêu đề của em"),
+          node("p",lead || "Đoạn dẫn sẽ hiện ở đây.","article-lead"),node("p",body,"article-body"),
+          node("small","Đoạn dẫn và thân bài: " + count + " chữ (đếm theo khoảng trắng)."));
+      } else if (spec.kind === "flow") {
+        preview.append(node("h4","Ngày hội đổi sách"),node("p","Thư viện Mây · Thứ Bảy, 8–10 giờ"));
+        const flow = node("ol","","exchange-flow");
+        spec.fields.forEach(field => flow.append(node("li",value(field.id) || field.hint)));
+        preview.append(flow);
+      } else {
+        const title = node("h4",["Tìm sách","Chi tiết sách","Hẹn đổi"][screen]);
+        title.tabIndex = -1;
+        preview.append(node("p","App đổi sách · Bản mẫu","kicker"),title);
+        if (screen === 0) {
+          for (const entry of books) {
+            const row = node("div","","book-row"), label = value("details") || "Chọn";
+            const open = button(label,() => { book = entry; showScreen(1); });
+            open.setAttribute("aria-label",label + " · " + entry.title);
+            row.append(node("strong",entry.title),open); preview.append(row);
+          }
+        } else {
+          preview.append(node("strong",book.title));
+          if (screen === 1) preview.append(node("p",book.summary),button(value("booking") || "Chọn",() => showScreen(2)));
+          else preview.append(node("p","Phiếu hẹn mẫu · Thư viện Mây, thứ Bảy từ 8 đến 10 giờ. Mang sách sạch, đủ trang tới bàn Nhận sách để lấy phiếu đổi."));
+          preview.append(button("Quay lại chọn sách",() => showScreen(0)));
+        }
+      }
+    }
+    function sync() {
+      const draft = records[key]?.draft || {};
+      let changed = false;
+      for (const [id,input] of inputs) {
+        const saved = draft[id] || "";
+        if (!pending.has(id) && input.value !== saved) { input.value = saved; changed = true; }
+      }
+      if (changed) draw();
+    }
+    for (const field of spec.fields) {
+      const label = node("label",field.label);
+      const input = node(field.limit > 140 ? "textarea" : "input");
+      input.maxLength = field.limit;
+      input.placeholder = field.hint;
+      if (input.tagName === "TEXTAREA") input.rows = field.id === "body" ? 6 : 3;
+      input.value = records[key]?.draft?.[field.id] || "";
+      inputs.set(field.id,input); label.append(input); editor.append(label);
+      input.oninput = async () => {
+        const text = input.value;
+        const write = update(key,r => ({...r,draft:{...r.draft,[field.id]:text}}));
+        pending.set(field.id,write);
+        draw();
+        await write;
+        if (pending.get(field.id) === write) pending.delete(field.id);
+        if (!pending.size) status.textContent = persist ? "Đã lưu bản nháp trong hồ sơ trên máy này." : "Bản nháp được giữ trong lượt học này.";
+      };
+    }
+    draw();
+    if (spec.kind !== "prototype") {
+      section.append(button("In hoặc lưu PDF sản phẩm",() => {
+        document.body.classList.add("print-worksheet");
+        window.addEventListener("afterprint",() => document.body.classList.remove("print-worksheet"),{once:true});
+        window.print();
+      }));
+    }
+    return {section,sync};
   }
 
   function lessonView({key,item,section,backTitle,backHref,nextTitle,nextHref,shift,young,isProject}) {
@@ -172,12 +261,14 @@
     },"ai-button next");
     const next = link(nextTitle,nextHref,"ai-button");
     const boxes = [];
+    const worksheet = item.worksheet && workshopWorksheet(item.worksheet,key);
     function refresh() {
       const r = record();
       finish.hidden = !!r.done;
       finish.disabled = !ready(r);
       next.hidden = !r.done;
       boxes.forEach((box,i) => { box.checked = !!(r.checks & (1 << i)); box.disabled = !!r.done; });
+      worksheet?.sync();
     }
     if (isProject) {
       const checks = node("fieldset","","checks"); checks.append(node("legend","Tự kiểm sản phẩm · đánh dấu từng việc em đã làm"));
@@ -210,6 +301,7 @@
       const task = node("div","","task");
       task.append(node("h3","Đến lượt em"),node("p",item.task));
       panel.append(question, choices, info, task);
+      if (worksheet) panel.append(worksheet.section);
     }
     if (record().done) info.textContent = "Em đã hoàn thành " + (isProject ? "dự án." : "bài học.");
     else if (record().passed) info.textContent = "Em đã trả lời đúng. Hãy làm tiếp phần thực hành.";
