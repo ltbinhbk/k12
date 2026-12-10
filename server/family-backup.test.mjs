@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const context = vm.createContext({ Blob, atob });
+for (const file of ["english/curriculum.js", "assets/family.js", "assets/home/backup.js"]) {
+  vm.runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), context);
+}
+const backup = vm.runInContext("FamilyBackup",context);
+const saved = () => ({
+  format:"vnest-k12", version:1, name:"An", avatar:"🐻",
+  english:{
+    grade:1,cursor:[1,0],
+    history:{"1-0":[{id:"take",time:123,attempts:1,saved:true}],"0-2":[{legacy:true}]},
+    drafts:{"1-0":{id:"open",phase:"pick",order:[2,1,0],answers:[1]}}
+  },
+  audio:[{key:"1-0/take",data:"data:audio/webm;codecs=opus;base64,AQID"}],
+  science:{
+    "prefs":{grade:1,recent:{"1":2}},
+    "lesson.1.2":{done:true,note:"Bài làm",studyDays:[123]},
+    "exam.1.1":{draft:null,history:[{
+      id:"exam-a",started:100,finished:120,score:0,answers:[1,1,1,1,1],correct:Array(5).fill(false),
+      items:Array.from({length:5},(_,i)=>({lesson:i+1,skill:"Kỹ năng",kind:"choice",prompt:"Câu hỏi",solution:"A",choices:["A","B"]})),
+      practice:{seen:125,started:130,finished:140,lessons:[1],answers:[{choice:0,correct:true,at:140}],recall:{choice:2,correct:false,at:100000000}}
+    }]}
+  }
+});
+
+test("backup preserves completed, in-progress and legacy work, pilot evidence and recording bytes",async () => {
+  const input = saved(), {data,audio} = backup.parse(JSON.stringify(input));
+  assert.deepEqual(JSON.parse(JSON.stringify(data)),input);
+  assert.deepEqual([...new Uint8Array(await audio[0][1].arrayBuffer())],[1,2,3]);
+  assert.match(backup.counts(data),/2 bài Tiếng Anh · 1 tiết máy tính · 1 lượt thi · 1 bản thu/);
+});
+
+test("a recording-free export and a partly answered order question can be restored",() => {
+  const input = saved(), exam = input.science["exam.1.1"];
+  input.english.history["1-0"][0].saved=false;
+  input.audio=[];
+  const item = {lesson:5,skill:"Mở lại",prompt:"Xếp thẻ",kind:"order",solution:["Mở","Chọn"],choices:["Chọn","Mở"]};
+  exam.draft = {id:"draft",started:150,items:Array(5).fill(item),answers:[[1],null,null,null,null]};
+  assert.doesNotThrow(()=>backup.parse(JSON.stringify(input)));
+});
+
+test("invalid data cannot target another profile, omit a claimed recording or corrupt a lesson",() => {
+  for (const change of [
+    p=>{p.version=2;},
+    p=>{p.science["lesson.another.1.2"]={};},
+    p=>{p.science["lesson.1.2"].experiment={rows:[["ok",{}]]};},
+    p=>{p.english.cursor=[5,99];},
+    p=>{p.english.drafts["1-0"].order=[0,1,1];},
+    p=>{p.audio=[];},
+    p=>{p.audio[0].key="1-0/other";},
+    p=>{p.audio[0].data="data:text/html;base64,AQID";},
+    p=>{p.science["exam.1.1"].history[0].aiFeedback={feedback:"ok",nextStep:"try",lesson:98};},
+    p=>{p.science["exam.1.1"].history[0].practice.lessons=[1,9];}
+  ]) {
+    const input=saved();change(input);
+    assert.throws(()=>backup.parse(JSON.stringify(input)),/định dạng/);
+  }
+});
+

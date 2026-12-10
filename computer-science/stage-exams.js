@@ -279,7 +279,7 @@ const StageExams = (() => {
     const owner = active, storageKey = key(g,u);
     const { draft, history } = state(g,u);
     main.innerHTML = back(topicUrl(g,u), c.modules[u-1]) +
-      `<div class="detail-head"><div class="kicker">${names[g]} · Giai đoạn ${u} · ${esc(people().find(p => p.id === owner)?.name)}</div>
+      `<div class="detail-head"><div class="kicker">${names[g]} · Giai đoạn ${u} · ${esc(learner(owner)?.name)}</div>
       <h1>Kiểm tra cuối giai đoạn</h1><p class="sub">${esc(c.modules[u-1])} · 5 câu · 2 điểm mỗi câu</p></div>`;
     // Re-read the latest draft inside the lock: duplicate submissions and stale tabs
     // must never append a second result or bring back a reset attempt.
@@ -316,6 +316,12 @@ const StageExams = (() => {
           const result = history[Number(details.dataset.attempt)];
           body.innerHTML = '<section class="exam-ai"></section>' + review(result, g);
           mountFeedback($(".exam-ai", body), g, u, c, result, storageKey);
+          if (QuickPractice.supports(g,u) && result.correct.includes(false)) {
+            const practice = document.createElement("section");
+            practice.className = "quick-practice";
+            $(".exam-ai", body).after(practice);
+            QuickPractice.mount(practice,c,result,storageKey);
+          }
         };
         details.ontoggle = showAttempt;
         showAttempt();

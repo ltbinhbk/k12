@@ -59,7 +59,8 @@ function save(key, value) {
 function people() {
   return read("people", [{ id: "first", name: "Bạn học" }]);
 }
-let active = read("active", "first");
+const learner = id => K12Family.display("science",people().find(p => p.id === id));
+let active = K12Family.enterSubject("science") || read("active", "first");
 if (!people().some((p) => p.id === active)) active = people()[0].id;
 const prefsKey = () => "prefs." + active;
 const prefs = () => read(prefsKey(), { grade: 1, recent: {} });
@@ -69,7 +70,11 @@ const lessonKey = (g, n) => "lesson." + active + "." + g + "." + n;
 const record = (g, n) => read(lessonKey(g, n), {});
 function patch(g, n, changes) {
   const key = lessonKey(g, n);
-  save(key, { ...record(g, n), ...changes, updated: Date.now() });
+  const previous = record(g, n), now = Date.now();
+  const days = (previous.studyDays || []).filter(day => day >= now - 8 * 86400000);
+  if (new Date(days.at(-1)).toDateString() !== new Date(now).toDateString()) days.push(now);
+  save(key, { ...previous, ...changes, studyDays: days, updated: now,
+    ...((changes.checkedCorrect === true || (changes.done === true && changes.checkedCorrect === undefined)) && {achieved: now}) });
 }
 function remember(g, n) {
   const p = prefs(),
@@ -183,6 +188,7 @@ function dashboard(g, c) {
     (total / 35) * 100 +
     '%"></i></span></div></div></div>' +
     '<div class="hero-art"><img src="art/desktop.png" alt="" width="738" height="444"></div></section>' +
+    QuickPractice.reminder(g) +
     '<div class="sectionhead"><h2>Chủ đề học tập</h2><label class="filter"><span>Hiển thị</span><select id="filter" aria-label="Lọc chủ đề"><option>Tất cả chủ đề</option><option>Đang học</option><option>Hoàn thành</option></select></label></div><div class="topics" id="topics"></div>';
   const show = () => {
     const f = $("#filter").selectedIndex;
@@ -232,6 +238,7 @@ function dashboard(g, c) {
       };
   };
   gradeEvents();
+  QuickPractice.bindReminder(g,c);
   $("#filter").onchange = show;
   show();
 }
@@ -1281,7 +1288,7 @@ function notebook(g, c) {
     names[g] +
     " · " +
     progress(g).done +
-    ' / 35 tiết hoàn thành</p>' + StageExams.notebook(g, c) +
+    ' / 35 tiết hoàn thành</p>' + QuickPractice.reminder(g) + StageExams.notebook(g, c) +
     '<div class="lesson-list" style="margin-top:18px">' +
     (works.length
       ? works
@@ -1323,9 +1330,11 @@ function notebook(g, c) {
         "</div></section>") +
     "</div>";
   gradeEvents(true);
+  QuickPractice.bindReminder(g,c);
 }
 function changeProfile(id) {
   active = id;
+  K12Family.switchSubject("science", id);
   save("active", id);
   dialog.close();
   if (location.hash !== url(gradeDefault()))
@@ -1337,13 +1346,13 @@ function profileDialog() {
     '<div class="row"><h2 id="profile-title">Bạn nào đang học?</h2><button class="secondary" id="close" aria-label="Đóng">×</button></div><p class="notice">Mỗi bạn có một sổ tay riêng trên trình duyệt này. Có thể dùng biệt danh.</p><div class="profile-list"></div>' +
     '<form class="profile-form"><label class="field">Tạo hồ sơ mới<input maxlength="32" required name="nickname" placeholder="Biệt danh của em" autocomplete="off"></label><p class="feedback wrong" id="name-msg" role="status"></p><div class="actions"><button class="primary">Tạo và vào học</button></div></form>' +
     '<button class="quiet danger" id="reset">Đặt lại tiến trình của ' +
-    esc(people().find((p) => p.id === active)?.name) +
+    esc(learner(active)?.name) +
     '</button><div id="confirm-reset"></div>';
   $("#close").onclick = () => dialog.close();
   people().forEach((p) => {
     const b = document.createElement("button");
     b.className = "secondary";
-    b.textContent = p.name + (p.id === active ? " · Đang học" : "");
+    b.textContent = K12Family.display("science",p).name + (p.id === active ? " · Đang học" : "");
     b.onclick = () => changeProfile(p.id);
     $(".profile-list", dialog).append(b);
   });
@@ -1405,8 +1414,9 @@ async function render() {
   let g = m ? +m[1] : book?.[1] !== undefined ? +book[1] : gradeDefault();
   if (!names[g]) g = gradeDefault();
   const n = m?.[3] ? +m[3] : 0;
-  $("#who").textContent =
-    people().find((p) => p.id === active)?.name || "Bạn học";
+  const child = learner(active);
+  $("#who").textContent = child?.name || "Bạn học";
+  $("#profile-open .avatar").textContent = child?.avatar || "☺";
   $("#home-link").href = url(g);
   $("#book-link").href = "#so-tay/" + g;
   $(".brand").href = url(g);
@@ -1450,6 +1460,10 @@ $(".skip").onclick = (e) => {
   main.focus();
 };
 window.addEventListener("hashchange", render);
+window.addEventListener("pageshow", e => {
+  const family = K12Family.subjectId("science");
+  if (e.persisted && family && family !== active) location.reload();
+});
 window.addEventListener("storage", (e) => {
   if (dialog.open || !e.key) return;
   if ((e.key === prefix + prefsKey() && e.newValue === null) ||

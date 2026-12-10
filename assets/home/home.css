@@ -46,6 +46,30 @@ main { padding-bottom: 40px; }
 h1 { font-size: clamp(2.3rem,4.3vw,3.55rem); font-weight: 800; }
 h1 span { white-space: nowrap; background: linear-gradient(177deg,transparent 76%,#c8d99c 76%,#c8d99c 93%,transparent 93%); }
 .intro p { margin-top: 7px; color: var(--muted); font-size: 1.06rem; }
+.family-bar,.family-actions,.family-fields { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.family-bar { margin-bottom:16px; }
+.family-bar label { font-weight:700; }
+.family-bar select,.family-bar button,.family-panel button,#family-dialog button,#family-dialog select,#family-dialog input,.file-action {
+  font:inherit; color:var(--ink); min-height:44px; max-width:100%; border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:7px 12px;
+}
+.family-bar select { max-width:min(100%,19rem); }
+.family-panel { margin-top:18px; padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.family-panel summary { font-weight:700; cursor:pointer; min-height:44px; align-content:center; }
+.family-panel h3,.family-panel p,#family-preview { margin:10px 0; }
+.family-panel audio { display:block; max-width:100%; margin:5px 0; }
+.family-panel .family-actions { border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+.file-action { display:inline-flex; position:relative; align-items:center; cursor:pointer; overflow:hidden; }
+.file-action input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
+.file-action:focus-within { outline:3px solid #5950a6; }
+.family-message { color:var(--muted); margin-top:8px; }
+#family-dialog { width:min(480px,94vw); max-height:90dvh; padding:20px; color:var(--ink); background:var(--surface); border:1px solid var(--dark-line); border-radius:12px; }
+#family-dialog::backdrop { background:#2e2d2680; }
+#family-dialog form,#family-dialog label,#family-dialog fieldset { display:grid; gap:5px; }
+#family-dialog form { gap:13px; margin-top:14px; }
+#family-dialog fieldset { margin:0; border:1px solid var(--line); min-width:0; border-radius:8px; }
+#family-dialog p { color:var(--muted); }
+#family-dialog .primary { background:var(--lime); }
+.family-actions button,.file-action { font-weight:600; }
 .courses { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .course { position: relative; isolation: isolate; border: 1.5px solid var(--dark-line); border-radius: 15px; overflow: hidden; box-shadow: 0 3px 0 #514e40; }
 .english { --card: #f6d8bb; --art-bg: #fce9d8; --art-dot: #dcb79a; }

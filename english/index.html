@@ -918,6 +918,7 @@
       <div id="modalBody"></div>
     </dialog>
     <script src="curriculum.js"></script>
+    <script src="../assets/family.js"></script>
     <script src="../assets/assessment.js"></script>
     <script>
       const artwork = {
@@ -1080,21 +1081,6 @@
         audio: new Map(),
         prefs: new Map(),
       };
-      function connect() {
-        return new Promise((resolve, reject) => {
-          const req = indexedDB.open("english-studio-local", 1);
-          req.onupgradeneeded = () => {
-            for (const name of ["profiles", "audio", "prefs"])
-              req.result.createObjectStore(name);
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-          req.onblocked = () => {
-            $("storageNote").textContent =
-              "Hãy đóng thẻ English Studio cũ để mở kho kết quả.";
-          };
-        });
-      }
       function readStore(store, key) {
         if (!db)
           return Promise.resolve(
@@ -1163,12 +1149,14 @@
           tx.put("profiles", p.id, p);
           return p;
         });
-        profile = next;
+        profile = K12Family.display("english", next);
         return next;
       }
       async function startup() {
         try {
-          db = await connect();
+          db = await K12Family.connect(() => {
+            $("storageNote").textContent = "Hãy đóng thẻ English Studio cũ để mở kho kết quả.";
+          });
         } catch {
           $("storageNote").textContent =
             "Trình duyệt đang chặn bộ nhớ cục bộ. Tiến trình và kết quả chỉ giữ được trong lần mở này.";
@@ -1179,31 +1167,19 @@
             $("storageNote").textContent =
               "Hãy tải lại trang để tiếp tục lưu vào kho mới.";
           };
-        let legacy;
-        try {
-          legacy = JSON.parse(
-            localStorage.getItem("english-studio-marks") || "{}",
-          );
-        } catch {}
-        const old = Object.entries(legacy || {}).filter(([key, value]) => {
-          const [g, i] = key.split("-");
-          return value && /^\d-\d{1,2}$/.test(key) && lessons[g]?.[i];
-        });
-        if (old.length)
-          await transaction("legacy-v1", (existing, tx) => {
-            if (existing) return;
-            const p = newProfile(
-              "Hồ sơ cũ",
-              "🐻",
-              Number(old[0][0].split("-")[0]),
-              "legacy-v1",
-            );
-            for (const [key] of old) p.history[key] = [{ legacy: true }];
-            tx.put("profiles", p.id, p);
-          });
-        const active = await readStore("prefs", "active");
+        if (db) await K12Family.migrateLegacy(db, lessons);
+        else {
+          const legacy = K12Family.legacyProfile(lessons);
+          if (legacy) memory.profiles.set(legacy.id, legacy);
+        }
+        const active = K12Family.enterSubject("english") || await readStore("prefs", "active");
         const all = await readStore("profiles");
-        profile = all.find((p) => p.id === active) || all[0];
+        profile = K12Family.display("english", all.find((p) => p.id === active) || all[0]);
+        if (profile && profile.id === K12Family.subjectId("english") && location.hash === "#hoc-tiep") {
+          history.replaceState(null, "", location.pathname + location.search);
+          updateHeader();
+          return enter(...profile.cursor);
+        }
         showHome();
       }
       async function selectProfile(id) {
@@ -1213,7 +1189,8 @@
           return p;
         });
         clearMedia();
-        profile = next;
+        profile = K12Family.display("english", next);
+        K12Family.switchSubject("english", id);
         closeDialog();
         showHome();
       }
@@ -1227,7 +1204,9 @@
         return { id: token, phase: "listen", answers: [], order, rating: "" };
       }
       function ensureDraft(p, g, i) {
-        return (p.drafts[lessonKey(g, i)] ||= freshDraft(g, i));
+        const draft = (p.drafts[lessonKey(g, i)] ||= freshDraft(g, i));
+        draft.updated = Date.now();
+        return draft;
       }
       function currentDraft() {
         return profile.drafts[lessonKey(...profile.cursor)];
@@ -1252,7 +1231,7 @@
             $("storageNote").textContent = "";
         } catch (e) {
           if (e instanceof ChangedElsewhere) {
-            profile = await readStore("profiles", profile.id);
+            profile = K12Family.display("english", await readStore("profiles", profile.id));
             clearMedia();
             closeDialog();
             showHome();
@@ -1644,7 +1623,7 @@
         );
       }
       async function profileList() {
-        const all = await readStore("profiles");
+        const all = (await readStore("profiles")).map(p => K12Family.display("english",p));
         openDialog(
           "Hồ sơ trên thiết bị",
           all
@@ -2281,7 +2260,7 @@
           }
         }
         async function editLine(changes) {
-          await change(p => Object.assign(p.drafts[lessonKey(...p.cursor)], changes));
+          await change(p => Object.assign(ensureDraft(p,...p.cursor), changes));
           if (pane.isConnected) update();
         }
         pane.ontoggle = () => {
@@ -2414,7 +2393,7 @@
           saved: draft.aiReview,
           save:review => perform(async () => {
             if (profile.id !== owner || currentDraft()?.id !== draft.id || input.value.trim() !== review.answer) return;
-            await change(p => { p.drafts[lessonKey(g,i)].aiReview = review; });
+            await change(p => { ensureDraft(p,g,i).aiReview = review; });
           },panel)
         });
       }
@@ -2438,7 +2417,7 @@
         if (currentDraft().phase === "listen") {
           const wasOpen = $("transcript").open;
           await change((p) => {
-            p.drafts[lessonKey(...p.cursor)].phase = "pick";
+            ensureDraft(p,...p.cursor).phase = "pick";
           });
           // Keep the browser's active speech and focus while updating only these controls.
           $("hear").innerHTML = icon("hear") + "Nghe lại";
@@ -2454,7 +2433,7 @@
         const selected = a.options[n].label;
         stopSpeech();
         await change((p) => {
-          const d = p.drafts[lessonKey(g, i)];
+          const d = ensureDraft(p,g,i);
           d.answers.push(n);
           d.phase = correct ? "speak" : "pick";
         });
@@ -2793,6 +2772,7 @@
               tx.put("prefs", "active", p.id);
             });
             profile = p;
+            K12Family.switchSubject("english", p.id);
             closeDialog();
             showHome();
             $("resume").focus();
@@ -2811,7 +2791,7 @@
           const selected = e.target.value;
           void perform(() =>
             change((p) => {
-              p.drafts[lessonKey(...p.cursor)].rating = selected;
+              ensureDraft(p,...p.cursor).rating = selected;
             }),
           );
         }

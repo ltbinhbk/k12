@@ -1,0 +1,242 @@
+"use strict";
+
+(() => {
+  const el = id => document.getElementById(id);
+  const enLink = document.querySelector("a.course.english"), csLink = document.querySelector("a.course.computing");
+  const defaultEn = enLink.href, defaultCs = csLink.href;
+  const message = el("family-message"), report = el("family-summary"), dialog = el("family-dialog");
+  const gradeName = g => g ? "Lớp " + g : "Mẫu giáo";
+  const clipUrls = [];
+  let db, pending, view = 0;
+  function text(parent, tag, value) {
+    const node = document.createElement(tag);
+    node.textContent = value; parent.append(node); return node;
+  }
+  function notice(error) {
+    message.textContent = error instanceof Error ? error.message : String(error);
+  }
+  function options(select, entries) {
+    select.replaceChildren(...entries.map(([value,name]) => new Option(name,value)));
+  }
+  function clearAudio() {
+    for (const url of clipUrls.splice(0)) URL.revokeObjectURL(url);
+  }
+  function clearPreview() {
+    pending = null; el("family-import").value = "";
+    el("family-preview").hidden = true;
+  }
+  function pilotMetrics() {
+    const total = {viewed:0,started:0,answered:0,correct:0};
+    for (const person of K12Family.people()) {
+      const exam = JSON.parse(localStorage.getItem("k12.pixel-lab.v1.exam." + person.id + ".1.1") || "{}");
+      const practices = (exam.history || []).map(a => a.practice).filter(Boolean);
+      if (practices.some(p => p.seen)) total.viewed++;
+      if (practices.some(p => p.started)) total.started++;
+      // Count each pupil's first follow-up, even after retaking the exam.
+      const first = practices.map(p => p.recall).filter(Boolean).sort((a,b) => a.at-b.at)[0];
+      if (first) { total.answered++; if (first.correct) total.correct++; }
+    }
+    if (!total.viewed) return;
+    const details = document.createElement("details");
+    text(details,"summary","Kết quả thử nghiệm lớp 1 trên thiết bị này");
+    text(details,"p",total.started + "/" + total.viewed + " hồ sơ bắt đầu luyện sau khi xem kết quả. " +
+      (total.answered ? total.correct + "/" + total.answered + " hồ sơ làm đúng câu ôn buổi sau ở lượt đầu." : "Chưa có lượt trả lời câu ôn buổi sau."));
+    report.append(details);
+  }
+  function showWeek(child, en, records) {
+    const end = Date.now(), start = new Date(end);
+    start.setHours(0,0,0,0); start.setDate(start.getDate()-6);
+    const inWeek = t => Number.isFinite(t) && t >= start.getTime() && t <= end;
+    const label = t => new Date(t).toLocaleDateString("vi-VN",{day:"numeric",month:"numeric"});
+    text(report,"h3","Tuần học của " + child.name + " · " + label(start) + " – " + label(end));
+    const runs = Object.entries(en.history).flatMap(([key,list]) => list.filter(r => inWeek(r.time)).map(run => ({key,run})))
+      .sort((a,b) => b.run.time-a.run.time);
+    const drafts = Object.entries(en.drafts).filter(([,d]) => inWeek(d.updated));
+    const unique = new Set([...runs.map(row => row.key),...drafts.map(([key]) => key)]);
+    const entries = Object.entries(records);
+    const lessonsSeen = entries.filter(([k,r]) => k.startsWith("lesson.") && (inWeek(r.updated) || r.studyDays?.some(inWeek)));
+    const achieved = lessonsSeen.filter(([,r]) => inWeek(r.achieved));
+    const allExams = entries.filter(([k]) => k.startsWith("exam.")).flatMap(([key,r]) => r.history.map(a => ({key,a})));
+    const exams = allExams.filter(row => inWeek(row.a.finished)).sort((a,b) => b.a.finished-a.a.finished);
+    const practice = allExams.map(row=>row.a.practice).filter(Boolean);
+    const recalls = practice.filter(p => inWeek(p.recall?.at));
+    const drilled = practice.filter(p => inWeek(p.finished));
+    const lessonName = key => { const [g,i] = key.split("-"); return lessons[g][i][0]; };
+    if (!unique.size && !lessonsSeen.length && !exams.length && !recalls.length && !drilled.length) {
+      text(report,"p","Trong 7 ngày này bé chưa có hoạt động được ghi nhận.");
+    } else {
+      text(report,"h4","Bé đã học gì?");
+      text(report,"p","Tiếng Anh · " + unique.size + " bài, " + runs.length + " lượt hoàn thành" +
+        (drafts.length ? ", " + drafts.length + " bài đang luyện" : "") +
+        (runs.length ? ". Lần hoàn thành gần nhất là “" + lessonName(runs[0].key) + "”." : "."));
+      text(report,"p","Khoa học máy tính · " + lessonsSeen.length + " tiết đã mở, " + exams.length + " lượt thi, " +
+        drilled.length + " lượt luyện lại và " + recalls.length + " lượt ôn buổi sau.");
+      text(report,"h4","Bé đã làm được gì?");
+      const evidence = [];
+      const first = runs.find(row => row.run.mode !== "adult" && row.run.attempts === 1);
+      if (first) evidence.push("Bé chọn đúng ngay lần đầu ở bài “" + lessonName(first.key) + "”.");
+      if (achieved.length) evidence.push("Bé đã hoàn thành yêu cầu ở " + achieved.length + " tiết máy tính.");
+      if (exams.length) {
+        const {a,key} = exams[0];
+        const skill = a.items.find((q,i) => a.correct[i])?.skill;
+        evidence.push("Lần thi gần nhất (" + gradeName(+key.split(".")[1]) + ", giai đoạn " + key.split(".")[2] +
+          ") đạt " + a.score + "/10." + (skill ? " Bé làm đúng câu về “" + skill + "”." : ""));
+      }
+      if (recalls.some(p => p.recall.correct)) evidence.push("Bé làm đúng câu mới khi ôn lại chủ đề Thiết bị vào buổi sau.");
+      text(report,"p",evidence.join(" ") || "Gia đình có thể mở bài làm đã lưu và cùng bé thử lại một câu.");
+      text(report,"h4","Buổi tới nên luyện gì?");
+      const lastExam = exams[0]?.a;
+      const missed = lastExam?.items.find((q,i) => !lastExam.correct[i]);
+      const again = runs.find(row => row.run.rating === "again" || row.run.attempts > 1);
+      text(report,"p",missed ? "Thử một câu khác về “" + missed.skill + "” trong Pixel Lab." :
+        again ? "Nghe lại “" + lessonName(again.key) + "” rồi để bé tự chọn và nói lại một lần." :
+        "Mời bé chọn một bài vừa học và giải thích cho người lớn cách làm.");
+      const recorded = runs.filter(row => row.run.saved);
+      const pairKey = recorded.find(row => recorded.filter(x => x.key === row.key).length >= 2)?.key;
+      const clips = pairKey ? recorded.filter(row => row.key === pairKey).slice(0,2).reverse() : recorded.slice(0,1);
+      if (clips.length) {
+        const button = text(report,"button",clips.length === 2 ? "Nghe hai bản thu cùng bài" : "Nghe bản thu trong tuần");
+        button.type = "button";
+        button.onclick = async () => {
+          button.disabled = true;
+          try {
+            const blobs = await Promise.all(clips.map(({key,run}) => K12Family.get(db,"audio",child.english + "/" + key + "/" + run.id)));
+            if (!button.isConnected) return;
+            clips.forEach(({key,run},i) => {
+              if (!blobs[i]) return;
+              const desc = lessonName(key) + " · " + new Date(run.time).toLocaleString("vi-VN");
+              text(report,"p",desc);
+              const audio = document.createElement("audio"); audio.controls = true;
+              audio.setAttribute("aria-label",desc); audio.src = URL.createObjectURL(blobs[i]); clipUrls.push(audio.src); report.append(audio);
+            });
+          } catch (e) { notice(e); button.disabled = false; }
+        };
+      }
+    }
+    pilotMetrics();
+  }
+  async function refresh() {
+    const token = ++view, child = K12Family.selected(), directory = K12Family.directory();
+    clearAudio(); report.replaceChildren();
+    const select = el("family-select");
+    options(select,[["","Chọn hồ sơ"],...directory.map(p => [p.id,p.avatar + " " + p.name])]);
+    select.value = child?.id || "";
+    el("family-bar").hidden = false;
+    el("family-export").hidden = el("audio-option").hidden = !child;
+    enLink.href = defaultEn; csLink.href = defaultCs;
+    el("en-enter").textContent = el("cs-enter").textContent = "Vào học →";
+    if (!child) {
+      text(report,"p","Chọn hoặc liên kết hồ sơ của bé để xem tuần học và sao lưu hai môn.");
+      return;
+    }
+    const en = await K12Family.get(db,"profiles",child.english);
+    if (view !== token) return;
+    if (!en) throw Error("Chưa tìm thấy dữ liệu Tiếng Anh của hồ sơ này.");
+    const records = K12Family.records(child.science), g = records.prefs?.grade ?? 1;
+    const recent = records.prefs?.recent?.[g];
+    const draft = Object.entries(records).find(([k,r]) => k.startsWith("exam." + g + ".") && r.draft);
+    const [level,i] = en.cursor;
+    const started = Object.keys(en.history).length || Object.keys(en.drafts).length;
+    enLink.search = csLink.search = "?ho-so=" + encodeURIComponent(child.id);
+    enLink.hash = "#hoc-tiep";
+    el("en-enter").textContent = (started ? "Học tiếp · " : "Bắt đầu · ") + lessons[level][i][0] + " →";
+    const review = Object.entries(records).some(([key,r]) => key === "exam.1.1" && r.history.some(a => {
+      const p = a.practice; return p?.started && (!p.finished || (!p.recall && p.finished < new Date().setHours(0,0,0,0)));
+    }));
+    if (draft) {
+      csLink.hash = "#lop/" + g + "/kiem-tra/" + draft[0].split(".")[2];
+      el("cs-enter").textContent = "Làm tiếp bài kiểm tra →";
+    } else if (review) {
+      csLink.hash = "#lop/1"; el("cs-enter").textContent = "Tiếp tục luyện lại →";
+    } else {
+      let next = recent || 1;
+      if (recent && records["lesson." + g + "." + recent]?.done) {
+        for (let offset=1;offset<35;offset++) {
+          const n = (recent+offset-1)%35+1;
+          if (!records["lesson."+g+"."+n]?.done) { next=n; break; }
+        }
+      }
+      csLink.hash = "#lop/" + g + "/tiet/" + next;
+      el("cs-enter").textContent = (recent ? "Học tiếp tiết " : "Bắt đầu tiết ") + next + " →";
+    }
+    if (el("family-tools").open) showWeek(child,en,records);
+  }
+  async function openForm() {
+    const linked = K12Family.directory(), english = await K12Family.get(db,"profiles");
+    el("family-form").reset(); el("family-grade").value="1"; el("family-form-error").textContent = "";
+    el("english-grade-note").hidden=true;
+    const available = (rows,subject) => rows.filter(p => !linked.some(child => child[subject] === p.id));
+    const fill = (node, rows, subject) => options(el(node),[["","Bắt đầu hồ sơ mới"],...available(rows,subject).map((p,i) =>
+      [p.id,p.name + " · " + (subject === "english" ? gradeName(p.cursor[0]) : gradeName(K12Family.records(p.id).prefs?.grade ?? 1)) + " · #" + (i+1)])]);
+    fill("existing-english",english,"english"); fill("existing-science",K12Family.people(),"science");
+    dialog.showModal(); el("family-name").focus();
+  }
+  async function boot() {
+    db = await K12Family.connect(() => notice("Hãy đóng thẻ English Studio cũ rồi mở lại trang chủ."));
+    db.onversionchange = () => db.close();
+    await K12Family.migrateLegacy(db,lessons);
+    options(el("family-avatar"),K12Family.avatars.map((s,i)=>[s,s+" "+["Gấu","Cáo","Thỏ","Gấu trúc","Hổ","Cá voi"][i]]));
+    options(el("family-grade"),Array.from({length:13},(_,g)=>[g,gradeName(g)]));
+    el("family-grade").value="1";
+    el("family-grade").onchange = () => {
+      el("english-grade-note").hidden = +el("family-grade").value < lessons.length;
+    };
+    el("family-new").onclick = () => openForm().catch(notice);
+    el("family-close").onclick = () => dialog.close();
+    el("family-select").onchange = e => { K12Family.choose(e.target.value); clearPreview(); message.textContent=""; refresh().catch(notice); };
+    el("family-form").onsubmit = async e => {
+      e.preventDefault();
+      const save = e.submitter || el("family-form").querySelector("button[type=submit]");
+      if (save.disabled) return;
+      const name = el("family-name").value.trim();
+      if (!name) { el("family-form-error").textContent = "Nhập tên hoặc biệt danh của bé."; return; }
+      save.disabled=true;
+      try {
+        await K12Family.add(db,{name,avatar:el("family-avatar").value,grade:+el("family-grade").value,
+          englishId:el("existing-english").value,scienceId:el("existing-science").value});
+        dialog.close(); clearPreview(); await refresh(); notice("Đã chọn hồ sơ của " + name + ".");
+      } catch (err) { el("family-form-error").textContent=err.message; }
+      finally { save.disabled=false; }
+    };
+    el("family-export").onclick = async e => {
+      const child = K12Family.selected(), button=e.currentTarget;
+      if (!child || button.disabled) return; button.disabled=true;
+      try {
+        const data = await FamilyBackup.create(db,child,el("include-recordings").checked);
+        const href = URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+        const a = document.createElement("a"); a.href=href; a.download="VNEST-"+child.name+"-"+new Date().toISOString().slice(0,10)+".json";
+        document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(href),30000);
+        notice("Đã tạo bản sao của " + child.name + " · " + FamilyBackup.counts(data));
+      } catch (err) { notice(err); } finally { button.disabled=false; }
+    };
+    el("family-import").onchange = async e => {
+      const file = e.target.files[0]; pending=null; el("family-preview").hidden=true;
+      if (!file) return;
+      try {
+        const parsed = FamilyBackup.parse(await file.text());
+        if (el("family-import").files[0] !== file) return;
+        pending = parsed;
+        el("preview-text").textContent = "Hồ sơ " + parsed.data.name + " · " + FamilyBackup.counts(parsed.data);
+        el("family-preview").hidden=false; message.textContent="";
+      } catch (err) { notice(err); }
+    };
+    el("restore-cancel").onclick = clearPreview;
+    el("family-restore").onclick = async e => {
+      const prepared = pending, button=e.currentTarget;
+      if (!prepared || button.disabled) return; button.disabled=true;
+      try {
+        const {data,audio}=prepared;
+        let name = data.name, i=1;
+        const used = new Set(K12Family.directory().map(p => p.name));
+        while (used.has(name)) name = data.name.slice(0,24) + " (bản " + (++i) + ")";
+        await K12Family.add(db,{name,avatar:data.avatar,grade:data.english.grade,backup:data,audio});
+        clearPreview(); await refresh(); notice("Đã khôi phục vào hồ sơ " + name + ".");
+      } catch (err) { notice(err); } finally { button.disabled=false; }
+    };
+    await refresh();
+  }
+  window.addEventListener("pageshow",e=>{ if (db && e.persisted) refresh().catch(notice); });
+  window.addEventListener("storage",e=>{ if (db && [K12Family.directoryKey,K12Family.selectionKey].includes(e.key)) refresh().catch(notice); });
+  el("family-tools").addEventListener("toggle",()=>{ if (db && el("family-tools").open) refresh().catch(notice); });
+  boot().catch(() => notice("Chưa mở được kho hồ sơ. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt."));
+})();

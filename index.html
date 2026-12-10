@@ -9,6 +9,10 @@
     <link rel="icon" href="assets/home/book.png">
     <link rel="stylesheet" href="assets/home/home.css">
     <script defer src="assets/home/home.js"></script>
+    <script defer src="english/curriculum.js"></script>
+    <script defer src="assets/family.js"></script>
+    <script defer src="assets/home/backup.js"></script>
+    <script defer src="assets/home/family-home.js"></script>
   </head>
   <body>
     <a class="skip" href="#mon-hoc">Đến các môn học</a>
@@ -24,7 +28,7 @@
         </nav>
         <details class="help">
           <summary>Cách học tiếp</summary>
-          <p>Mở môn em đang học trên cùng trình duyệt và chọn hồ sơ của em. Bài làm và tiến trình được lưu trên thiết bị đó.</p>
+          <p>Chọn hồ sơ của em để học tiếp ở cả hai môn. Gia đình có thể sao lưu tiến trình ở mục Dành cho phụ huynh.</p>
         </details>
       </div>
     </header>
@@ -33,6 +37,10 @@
         <div class="intro">
           <h1 id="page-title">Bàn học <span>của em</span></h1>
           <p>Chọn môn em muốn khám phá hôm nay.</p>
+        </div>
+        <div class="family-bar" id="family-bar" hidden>
+          <label>Ai đang học? <select id="family-select"></select></label>
+          <button id="family-new" type="button">Thêm hoặc liên kết hồ sơ</button>
         </div>
         <div class="courses">
           <a class="course english" href="english/index.html" aria-labelledby="en-name en-enter">
@@ -55,6 +63,37 @@
           </a>
         </div>
       </section>
+      <details class="family-panel" id="family-tools">
+        <summary>Dành cho phụ huynh</summary>
+        <div id="family-summary"></div>
+        <div class="family-actions">
+          <label id="audio-option" hidden><input type="checkbox" id="include-recordings"> Kèm bản thu tiếng Anh</label>
+          <button type="button" id="family-export" hidden>Tải bản sao lưu</button>
+          <label class="file-action">Mở tệp để khôi phục<input type="file" id="family-import" accept=".json,application/json"></label>
+        </div>
+        <div id="family-preview" hidden>
+          <p id="preview-text"></p><button type="button" id="family-restore">Khôi phục thành hồ sơ mới</button>
+          <button type="button" id="restore-cancel">Hủy</button>
+        </div>
+      </details>
+      <p class="family-message" id="family-message" role="status"></p>
+      <dialog id="family-dialog" aria-labelledby="family-heading">
+        <h2 id="family-heading">Hồ sơ chung của bé</h2>
+        <form id="family-form">
+          <label>Tên hoặc biệt danh <input id="family-name" maxlength="32" required></label>
+          <div class="family-fields"><label>Bạn đồng hành <select id="family-avatar"></select></label>
+          <label>Khối đang học <select id="family-grade"></select></label></div>
+          <p id="english-grade-note" hidden>English Studio hiện có bài đến lớp 9. Hồ sơ tiếng Anh mới sẽ bắt đầu ở lớp 9.</p>
+          <fieldset><legend>Kết nối kết quả trên máy này</legend>
+            <p>Chọn hồ sơ cũ của đúng bé ở từng môn, hoặc bắt đầu hồ sơ mới.</p>
+            <label>Tiếng Anh <select id="existing-english"></select></label>
+            <label>Khoa học máy tính <select id="existing-science"></select></label>
+          </fieldset>
+          <p id="family-form-error" role="status"></p>
+          <div class="family-actions"><button type="submit" class="primary">Lưu hồ sơ</button>
+            <button type="button" id="family-close">Đóng</button></div>
+        </form>
+      </dialog>
       <section id="hoc-thu" aria-labelledby="try-title" hidden>
         <div class="lab-heading">
           <h2 id="try-title">Học thử</h2>
