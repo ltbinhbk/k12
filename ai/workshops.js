@@ -3,6 +3,7 @@
 // These IDs are also used in bookmarks and family backups.
 const aiWorkshops = {
   "thiet-ke-giao-dien": {
+    preparation: "Figma AI: người từ 18 tuổi thao tác.",
     tool: "Figma Make", title: "Thiết kế giao diện app đổi sách",
     idea: "Làm một bản mẫu bấm được để bạn tìm sách, xem chi tiết rồi hẹn đổi. Quan sát lần bấm đầu tiên của bạn để biết nút nào cần sửa.",
     material: "Ngày hội đổi sách giả định diễn ra tại Thư viện Mây, thứ Bảy từ 8 đến 10 giờ. Trên kệ có hai cuốn: “Cá voi xanh” và “Khu vườn nhỏ”. Người tham dự muốn xem sách trước rồi mới hẹn đổi. Hẹn trên app chỉ là bước chuẩn bị; đến ngày hội, bạn vẫn mang sách tới bàn Nhận sách để lấy phiếu.",
@@ -29,6 +30,7 @@ const aiWorkshops = {
     ]
   },
   "viet-bao-truong": {
+    preparation: "Gemini trong Docs: cần tài khoản có tính năng AI.",
     tool: "Google Docs với Gemini", title: "Viết bài cho báo trường",
     idea: "Từ sổ tay phóng viên, viết một bản tin khoảng 200 chữ. Em chọn góc kể, kiểm lại con số và giữ đúng lời người được phỏng vấn.",
     material: "Sổ tay phóng viên · Tình huống hư cấu\nLịch và địa điểm: thứ Bảy, 8–10 giờ, Thư viện Mây.\nQuan sát: ở bàn Nhận sách, người trực kiểm tra sách sạch và đủ trang rồi phát phiếu. Nhãn trên kệ giúp bạn đọc tìm sách trước khi tới bàn Đổi sách.\nSổ cuối buổi: ban tổ chức tiếp nhận 32 cuốn sách, ghi nhận 26 lượt đổi. Sổ không đếm số người tham dự.\nPhỏng vấn: bạn An (nhân vật hư cấu) nói: “Mình tìm được cuốn Cá voi xanh nhờ tấm nhãn trên kệ.”",
@@ -55,6 +57,7 @@ const aiWorkshops = {
     ]
   },
   "lam-infographic": {
+    preparation: "Napkin: người lớn phụ trách tài khoản khi học cùng trẻ nhỏ.",
     tool: "Napkin AI", title: "Làm infographic hướng dẫn đổi sách",
     idea: "Biến nội quy thành một sơ đồ một trang để người đến lần đầu biết mang gì, tới bàn nào và dùng phiếu ra sao.",
     material: "Nội quy giả định của Thư viện Mây · Thứ Bảy, 8–10 giờ\nChuẩn bị một cuốn sách sạch, đủ trang.\nTại bàn Nhận sách, đưa sách để người trực kiểm tra. Mỗi cuốn đạt yêu cầu được một phiếu.\nChọn sách trên kệ rồi nộp một phiếu ở bàn Đổi sách để nhận một cuốn.",
@@ -82,6 +85,7 @@ const aiWorkshops = {
     ]
   },
   chatgpt: {
+    preparation: "ChatGPT: dưới 13 tuổi, người lớn thao tác; dưới 18 tuổi cần sự đồng ý.",
     tool: "ChatGPT", title: "Xin một gợi ý để tự giải toán",
     idea: "Tập điều khiển cuộc trò chuyện để trợ lý gợi mở vừa đủ và em vẫn tự tìm ra đáp án.",
     material: "Một vườn hoa hình chữ nhật có chu vi 24 m. Chiều dài hơn chiều rộng 2 m. Tìm chiều dài và chiều rộng.",
@@ -103,6 +107,7 @@ const aiWorkshops = {
     ]
   },
   gemini: {
+    preparation: "Gemini: cần tài khoản được phép đính kèm ảnh.",
     tool: "Google Gemini", title: "Đọc biểu đồ từ một bức ảnh",
     idea: "Biến số liệu trên hình thành bảng, rồi kiểm từng con số trước khi sử dụng.",
     material: "Biểu đồ mẫu ghi số cây mới trồng ở ba vườn: Vườn Mây 8 cây, Vườn Nắng 12 cây, Vườn Gió 10 cây.",
@@ -125,6 +130,7 @@ const aiWorkshops = {
     ]
   },
   notebooklm: {
+    preparation: "Sổ tay Google: kiểm tra quyền tài khoản trường hoặc gia đình.",
     tool: "Gemini Notebook (NotebookLM)", title: "Tạo thẻ ôn từ tài liệu có sẵn",
     idea: "Tạo hai thẻ hỏi đáp và lần từ mỗi đáp án về đúng dòng trong tài liệu của em.",
     material: "Phiếu A · Thư viện Mây mở từ 8 giờ đến 11 giờ thứ bảy. Bạn đọc dùng sách tại chỗ.\nPhiếu B · Mỗi bàn đọc có bốn chỗ ngồi. Bạn đọc trả sách vào xe đẩy trước khi ra về.",
@@ -139,13 +145,14 @@ const aiWorkshops = {
     options: ["“Bạn đọc dùng sách tại chỗ” và dẫn Phiếu A.", "Giữ đáp án vì đã có nhãn nguồn.", "Dẫn Phiếu B vì phiếu đó nói đến việc trả sách."],
     reason: "Phiếu A nói rõ nơi dùng sách. Nhãn trích dẫn giúp tìm câu gốc nhưng em vẫn cần đọc và so ý nghĩa.",
     task: "Viết hai thẻ từ hai phiếu. Dưới mỗi đáp án chép đúng một cụm từ làm bằng chứng. Tạo thêm một câu hỏi mà hai phiếu chưa trả lời được.",
-    access: "Với tài khoản trường học, quản trị viên cần bật dịch vụ. Tài khoản Google cá nhân tự quản lý có điều kiện tuổi theo quốc gia. Việt Nam quy định từ 15 tuổi để tự quản lý loại tài khoản này. Chỉ thêm tài liệu được phép chia sẻ.",
+    access: "Với tài khoản trường học, quản trị viên cần bật dịch vụ. Theo hướng dẫn của Google, tại Việt Nam người dùng cần từ 15 tuổi để tự quản lý tài khoản Google cá nhân. Chỉ thêm tài liệu được phép chia sẻ.",
     site: "https://notebook.google.com/", sources: [
       ["Dùng nguồn và trích dẫn trong sổ tay", "https://support.google.com/gemininotebook/answer/16164461?hl=vi"],
       ["Độ tuổi tự quản lý tài khoản Google", "https://support.google.com/accounts/answer/1350409?hl=vi"]
     ]
   },
   perplexity: {
+    preparation: "Perplexity: người từ 18 tuổi và đã thành niên thao tác.",
     tool: "Perplexity", title: "Kiểm chứng một câu trả lời trên web",
     idea: "Theo một trích dẫn về trang gốc để xem bằng chứng thực sự nói gì.",
     material: "Em cần giải thích cho bạn vì sao hình dạng phần sáng của Mặt Trăng thay đổi khi nhìn từ Trái Đất. Trong mục thông tin về Mặt Trăng, NASA mô tả rằng khi Mặt Trăng quay quanh Trái Đất, ta thấy những phần được chiếu sáng khác nhau.",
@@ -168,6 +175,7 @@ const aiWorkshops = {
     ]
   },
   "bing-image-creator": {
+    preparation: "Bing: gia đình kiểm tra quyền tạo ảnh của tài khoản.",
     tool: "Bing Image Creator", title: "Vẽ minh họa cho áp phích tiết kiệm nước",
     idea: "Viết mô tả hình ảnh, kiểm tra bản nháp và tự ghép lời nhắc vào áp phích.",
     material: "Lớp cần một áp phích dọc nhắc khóa vòi sau khi rửa tay. Hình phải đọc được từ xa và chừa chỗ cho một dòng chữ do em viết.",
@@ -189,6 +197,7 @@ const aiWorkshops = {
     ]
   },
   "teachable-machine": {
+    preparation: "Công cụ thật: dùng máy tính và bộ ảnh mẫu.",
     tool: "Google Teachable Machine", title: "Dạy máy phân biệt hình tròn và hình vuông",
     idea: "Huấn luyện mô hình từ ví dụ rồi đoán thử bằng hình mới để phát hiện khi máy nhầm.",
     material: "Bộ ảnh mẫu có hai thư mục huấn luyện, mỗi thư mục 30 ảnh. Thư mục test chứa sáu ảnh riêng để kiểm tra.",
@@ -211,6 +220,7 @@ const aiWorkshops = {
     ]
   },
   "google-translate": {
+    preparation: "Công cụ thật: chỉ cần hai câu mẫu và trình duyệt.",
     tool: "Google Dịch", title: "Chọn nghĩa của từ qua cả câu",
     idea: "Cùng một từ tiếng Anh có thể chỉ hai vật khác nhau. Em dùng hành động trong câu để kiểm tra nghĩa máy chọn.",
     material: "Câu A: A bat flew out of the cave.\nCâu B: I hit the ball with a bat.",
@@ -231,6 +241,7 @@ const aiWorkshops = {
     ]
   },
   "quick-draw": {
+    preparation: "Chơi online: nét vẽ có thể vào bộ dữ liệu công khai.",
     tool: "Quick, Draw!", title: "Vẽ vài nét để máy đoán",
     idea: "Quan sát máy đổi lời đoán khi em thêm một nét giúp phân biệt hai đồ vật.",
     material: "Chuẩn bị giấy bút. Vẽ một vòng tròn trước. Với một nét ngắn và một nét dài bên trong, em có thể biến nó thành mặt đồng hồ.",
@@ -252,6 +263,7 @@ const aiWorkshops = {
     ]
   },
   claude: {
+    preparation: "Claude cá nhân: người lớn đủ điều kiện (từ 18 tuổi) thao tác.",
     tool: "Claude", title: "So sánh lượt mượn sách mỗi ngày",
     idea: "Hai góc sách mở số ngày khác nhau. Em dùng bảng số liệu để kiểm tra xem một kết luận có so sánh công bằng hay chưa.",
     material: "Góc Mây mở 3 ngày và có 18 lượt mượn. Góc Nắng mở 5 ngày và có 20 lượt. Góc Gió mở 2 ngày và có 12 lượt. Mỗi dòng trong tệp CSV bên dưới ứng với một góc sách.",
@@ -274,6 +286,7 @@ const aiWorkshops = {
     ]
   },
   gamma: {
+    preparation: "Gamma: dùng tài khoản phù hợp cùng người lớn.",
     tool: "Gamma", title: "Biến ghi chú thành ba trang trình chiếu",
     idea: "Dùng AI để sắp xếp ý, sau đó kiểm tra xem bài trình chiếu có giữ đúng kế hoạch ban đầu của nhóm hay không.",
     material: "Kế hoạch giả định của nhóm Giấy Xanh: đặt hai thùng thu giấy vào thứ Hai; chỉ nhận giấy sạch và khô; cân giấy vào thứ Sáu. Nhóm chưa cân lần nào.",
@@ -296,6 +309,7 @@ const aiWorkshops = {
     ]
   },
   clipchamp: {
+    preparation: "Clipchamp: tài khoản được cấp quyền, dùng đoạn đọc mẫu.",
     tool: "Microsoft Clipchamp", title: "Nghe lại và sửa phụ đề tự động",
     idea: "Biến lời nói thành phụ đề để người xem hiểu được cả ngày hẹn, giờ hẹn và số đồ vật cần mang.",
     material: "Đoạn đọc mẫu bằng giọng tổng hợp: “The book club meets on Thursday at four. Bring two blue books.” Em có thể nghe tại đây hoặc tải tệp để thực hành.",
@@ -318,6 +332,7 @@ const aiWorkshops = {
     ]
   },
   "github-copilot": {
+    preparation: "GitHub: từ 13 tuổi hoặc mức tối thiểu tại địa phương; cần quyền Copilot.",
     tool: "GitHub Copilot", title: "Đoán kết quả của một dòng Python",
     idea: "Nhờ trợ lý giải thích một quy tắc, sau đó tự thử quy tắc trên ví dụ mới để kiểm tra lời giải thích.",
     material: "Dòng Python mẫu: print(list(range(1, 4))). Em xếp các thẻ số 1, 2, 3, 4 lên bàn và đoán thẻ nào sẽ xuất hiện.",

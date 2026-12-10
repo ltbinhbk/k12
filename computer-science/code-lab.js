@@ -195,6 +195,20 @@ const sqlExample = [
   "",
   "SELECT * FROM Dat ORDER BY ngay, ma_phong;",
 ].join("\n");
+const lookupExample = [
+  'ds = [{"ma": "S01", "ten": "Gió"}, {"ma": "S02", "ten": "Mưa"}, {"ma": "S03", "ten": "Gió"}]',
+  "",
+  "def tra_sach(ds, ma):",
+  "    for cuon in ds:",
+  '        if cuon["ma"] == ma:',
+  "            return cuon",
+  "    return None",
+  "",
+  "# Hàm tra cứu trả kết quả. Phần gọi quyết định in gì.",
+  'for ma in ["S01", "S99"]:',
+  "    cuon = tra_sach(ds, ma)",
+  '    print(ma, cuon["ten"] if cuon is not None else "Không tìm thấy")',
+].join("\n");
 function codeLabLanguage(g, n) {
   if (g === 6 || g === 7) return "python";
   if (g === 10 && ((n >= 11 && n <= 20) || n > 25)) return "sql";
@@ -205,11 +219,13 @@ function mountCodeLab(host, language, g, n, saved, onEdit) {
   const initial =
     language === "sql"
       ? sqlExample
-      : g === 7
-        ? 'sach = [{"ma": "S01", "ten": "Dế Mèn"}]\nfor cuon in sach:\n    print(cuon["ma"], cuon["ten"])'
-        : n <= 2
-          ? 'print("Quầy vé")'
-          : 'tuoi = input("Tuổi: ")\nprint(tuoi)';
+      : g === 7 && n <= 5
+        ? lookupExample
+        : g === 7
+          ? 'sach = [{"ma": "S01", "ten": "Dế Mèn"}]\nfor cuon in sach:\n    print(cuon["ma"], cuon["ten"])'
+          : n <= 2
+            ? 'print("Quầy vé")'
+            : 'tuoi = input("Tuổi: ")\nprint(tuoi)';
   // Leave the individual end-of-year challenge blank for the first attempt.
   let model = {
     program:

@@ -205,7 +205,8 @@ window.courses[3] = {
    "task": "Cặp học sinh thêm lon và tờ báo, đọc chéo một hàng.",
    "criterion": "Mỗi vật có tên và vật liệu riêng; hai hộp không bị gộp chỉ vì cùng tên.",
    "materials": "Thẻ báo, hộp giấy, lon, nắp kim loại và thẻ vật liệu chưa rõ.",
-   "support": "Kẻ cột tên và vật liệu bằng hai màu."
+   "support": "Viết tên đồ vật ở cột đầu. Ở cột sau, ghi chất làm ra vật đó. Inox là một loại kim loại.",
+   "choiceHints": ["Tờ báo làm từ giấy. Chiếc thìa ở đây làm từ inox. Em tìm nhóm vật liệu của inox nhé.", "Kim loại và gỗ đều là vật liệu. Cột đầu cần tên đồ vật em đang cầm."]
   },
   {
    "title": "Nhóm theo thuộc tính",

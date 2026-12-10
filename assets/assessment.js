@@ -162,6 +162,7 @@ window.K12Assessment = (() => {
       pending = null;
       const answer = input.value.trim();
       send.disabled = !answer;
+      send.textContent = "Gửi câu trả lời để AI nhận xét";
       status.textContent = previous?.answer === answer ? summary(previous) : "";
     }
     input.addEventListener("input", () => {
@@ -180,7 +181,12 @@ window.K12Assessment = (() => {
       const controller = new AbortController();
       pending = controller;
       send.disabled = true;
+      send.textContent = "Đang chờ AI…";
       status.textContent = "Đang đối chiếu câu trả lời với yêu cầu của bài…";
+      const slow = setTimeout(() => {
+        if (host.isConnected && pending === controller)
+          status.textContent = "AI vẫn đang xử lý. Em có thể tiếp tục học trong lúc chờ.";
+      }, 12000);
       const stopWatching = watchRequest(controller, host);
       try {
         const { verdict, feedback, nextStep } = await requestFeedback(instructions, { lesson: context, studentAnswer: answer }, controller.signal);
@@ -199,13 +205,16 @@ window.K12Assessment = (() => {
           input.value.trim() === answer
         ) {
           previous = review;
+          send.textContent = "Gửi lại để AI nhận xét";
           status.textContent = summary(review);
         }
       } catch (err) {
         if (host.isConnected && pending === controller) {
           status.textContent = errorMessage(err, controller.signal);
+          send.textContent = "Gửi lại câu trả lời";
         }
       } finally {
+        clearTimeout(slow);
         stopWatching();
         if (pending === controller) {
           pending = null;

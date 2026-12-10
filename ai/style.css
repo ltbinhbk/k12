@@ -33,6 +33,10 @@
 .worksheet-fields label { display:grid; gap:.2rem; font-weight:650; }
 .worksheet-fields input,.worksheet-fields textarea { font:inherit; color:inherit; width:100%; min-height:44px; padding:.6rem; border:1px solid var(--dark-line); border-radius:6px; background:#fff; }
 .worksheet-fields textarea { resize:vertical; }
+.practice-note { display:grid; gap:.45rem; margin:1rem 0; }
+.practice-note label { display:grid; gap:.35rem; font-weight:650; }
+.practice-note textarea { width:100%; max-width:72ch; resize:vertical; font:inherit; padding:.65rem; border:1px solid var(--dark-line); border-radius:6px; }
+.practice-note .material { white-space:pre-line; padding:.8rem; background:#f2eff9; }
 .worksheet-status { color:var(--muted); font-size:.9rem; }
 .worksheet-preview { display:grid; gap:.65rem; max-width:72ch; margin-top:1rem; padding:1rem; border:1px solid var(--line); border-radius:10px; background:#f8f6ff; overflow-wrap:anywhere; }
 .worksheet-preview h4 { font-size:1.2rem; margin:0; }

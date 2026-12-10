@@ -147,7 +147,8 @@ const FamilyBackup = (() => {
       for (const [key,r] of Object.entries(data.ai)) {
         const workshop = key.startsWith("workshop.") && Object.hasOwn(aiWorkshops,key.slice("workshop.".length));
         if ((!workshop && !/^(?:[0-9]|1[0-2])\.[1-5]$/.test(key)) || !object(r) || !time(r.opened) ||
-            (r.done !== undefined && !time(r.done))) fail();
+            (r.done !== undefined && !time(r.done)) ||
+            (r.practiceNote !== undefined && (typeof r.practiceNote !== "string" || r.practiceNote.length > 4000))) fail();
         if (r.draft !== undefined) {
           const fields = workshop && aiWorkshops[key.slice("workshop.".length)].worksheet?.fields;
           if (!fields || !object(r.draft)) fail();

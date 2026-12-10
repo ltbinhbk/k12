@@ -201,11 +201,12 @@ window.courses[11] = {
   {
    "title": "Định nghĩa trường câu hỏi",
    "question": "Với câu hỏi rỗng, trợ lý nên làm gì trước khi tìm nguồn?",
-   "demo": "GV định nghĩa yêu cầu mô phỏng có trường cau_hoi là chuỗi có nội dung và phien_ban dùng tra cứu.",
-   "task": "Học sinh tạo ba phiếu: hợp lệ, thiếu trường, chỉ dấu cách. Dự đoán phản hồi từng phiếu.",
+   "demo": "Thử phiếu {\"cau_hoi\": \" Hạn mượn sách? \", \"phien_ban\": \"v2\"}. Bỏ khoảng trắng ở hai đầu, em còn một câu hỏi để tra cứu.",
+   "task": "Chép phiếu vào phần ghi chép. Thử lần lượt giữ câu hỏi, bỏ trường cau_hoi và thay giá trị bằng ba dấu cách. Ghi trường hợp nào cần nhắc nhập lại.",
+   "choiceHints": ["Sau khi bỏ khoảng trắng, em chưa có từ nào để tìm trong kho. Trợ lý nên yêu cầu người hỏi làm gì?", "Chưa có câu hỏi thì chưa biết quy định nào phù hợp. Em thử đọc lại nội dung sau khi bỏ khoảng trắng."],
    "criterion": "Chỉ câu hợp lệ chuyển sang tra cứu; hai câu còn lại có thông báo bổ sung câu hỏi.",
    "materials": "API mô phỏng, câu hỏi giả, bộ trả lời có đoạn trích và phiên bản.",
-   "support": "Dùng thẻ JSON đã điền sẵn một trường để học sinh hoàn tất phần còn lại."
+   "support": "Thử bỏ khoảng trắng ở hai đầu chuỗi. Nếu còn câu hỏi, em mới tra theo phiên bản. Nếu chuỗi rỗng, hãy yêu cầu nhập lại."
   },
   {
    "title": "Thiết kế phản hồi có nguồn",

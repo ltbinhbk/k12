@@ -252,6 +252,9 @@ const StageExams = (() => {
     async function load() {
       retry.hidden = true;
       status.textContent = stages ? "AI đang tổng hợp kết quả các giai đoạn…" : "AI đang nhận xét bài làm của em…";
+      const slow = setTimeout(() => {
+        if (host.isConnected) status.textContent = "Điểm đã được ghi nhận. AI vẫn đang xử lý nhận xét. Em có thể tiếp tục học.";
+      }, 12000);
       try {
         const report = await getFeedback(storageKey, attempt.id, examEvidence(g, u, c, attempt, stages));
         if (host.isConnected && report) display(report);
@@ -259,6 +262,8 @@ const StageExams = (() => {
         if (!host.isConnected) return;
         status.textContent = "Điểm bài thi đã được ghi nhận. " + err.message;
         retry.hidden = false;
+      } finally {
+        clearTimeout(slow);
       }
     }
     retry.onclick = load;

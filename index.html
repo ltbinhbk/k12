@@ -49,7 +49,7 @@
             <div class="course-copy">
               <p class="studio" lang="en">English Studio</p>
               <h2 id="en-name">Tiếng Anh</h2>
-              <p class="blurb">Nghe mẫu, thu âm và luyện nói.</p>
+              <p class="blurb">Mẫu giáo đến lớp 9 · Nghe mẫu, thu âm và luyện nói.</p>
               <span class="enter" id="en-enter">Vào học <span aria-hidden="true">→</span></span>
             </div>
             <img class="course-art" src="assets/home/english-studio.png" width="738" height="444" alt="">
@@ -77,12 +77,14 @@
       </section>
       <details class="family-panel" id="family-tools">
         <summary>Dành cho phụ huynh</summary>
+        <p>Tiến trình và bản thu được lưu trong trình duyệt trên thiết bị này. Trước khi xóa dữ liệu trình duyệt hoặc đổi máy, hãy tải bản sao lưu của từng hồ sơ. Chọn kèm bản thu nếu muốn giữ cả âm thanh.</p>
         <div id="family-summary"></div>
         <div class="family-actions">
           <label id="audio-option" hidden><input type="checkbox" id="include-recordings"> Kèm bản thu tiếng Anh</label>
           <button type="button" id="family-export" hidden>Tải bản sao lưu</button>
           <label class="file-action">Mở tệp để khôi phục<input type="file" id="family-import" accept=".json,application/json"></label>
         </div>
+        <p id="import-error" role="status"></p>
         <div id="family-preview" hidden>
           <p id="preview-text"></p><button type="button" id="family-restore">Khôi phục thành hồ sơ mới</button>
           <button type="button" id="restore-cancel">Hủy</button>

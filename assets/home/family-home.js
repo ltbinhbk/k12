@@ -23,6 +23,7 @@
     for (const url of clipUrls.splice(0)) URL.revokeObjectURL(url);
   }
   function clearPreview() {
+    el("import-error").textContent = "";
     pending = null; el("family-import").value = "";
     el("family-preview").hidden = true;
   }
@@ -77,9 +78,24 @@
       text(report,"p","Sử dụng AI · " + aiSeen.length + " bài đã học, " + ai.filter(r => inWeek(r.done)).length + " bài hoàn thành trong tuần.");
       text(report,"h4","Bé đã làm được gì?");
       const evidence = [];
+      if (runs.length) {
+        const aloud = runs.filter(({run}) => run.mode === "aloud").length;
+        const recorded = runs.filter(({run}) => run.mode === "record").length;
+        const adult = runs.filter(({run}) => run.mode === "adult").length;
+        const written = runs.filter(({run}) => run.aiReview).length;
+        evidence.push("Tiếng Anh: " + aloud + " lượt tự xác nhận đã nói, " + recorded + " lượt có thu âm, " +
+          adult + " lượt người lớn xác nhận. AI đã góp ý phần viết ở " + written + " lượt.");
+      }
+      const finishedAi = ai.filter(r => inWeek(r.done));
+      if (finishedAi.length) {
+        const withWork = finishedAi.filter(r => r.practiceNote?.trim() || Object.values(r.draft || {}).some(s => s.trim())).length;
+        evidence.push("Trong " + finishedAi.length + " bài AI đã xác nhận hoàn thành, " + withWork + " bài hiện có bài viết hoặc bản nháp trên máy. Học sinh tự xác nhận phần thực hành.");
+      }
       const first = runs.find(row => row.run.mode !== "adult" && row.run.attempts === 1);
       if (first) evidence.push("Bé chọn đúng ngay lần đầu ở bài “" + lessonName(first.key) + "”.");
-      if (achieved.length) evidence.push("Bé đã hoàn thành yêu cầu ở " + achieved.length + " tiết máy tính.");
+      const projects = achieved.filter(([key]) => Number(key.split(".")[2]) > 25).length;
+      if (achieved.length > projects) evidence.push("Pixel Lab ghi nhận trả lời đúng bài kiểm tra nhanh ở " + (achieved.length - projects) + " tiết.");
+      if (projects) evidence.push("Học sinh đã lưu và tự xác nhận sản phẩm ở " + projects + " tiết đồ án Pixel Lab.");
       if (exams.length) {
         const {a,key} = exams[0];
         const skill = a.items.find((q,i) => a.correct[i])?.skill;
@@ -234,6 +250,7 @@
     };
     el("family-import").onchange = async e => {
       const file = e.target.files[0]; pending=null; el("family-preview").hidden=true;
+      el("import-error").textContent = "";
       if (!file) return;
       try {
         const parsed = FamilyBackup.parse(await file.text());
@@ -241,7 +258,7 @@
         pending = parsed;
         el("preview-text").textContent = "Hồ sơ " + parsed.data.name + " · " + FamilyBackup.counts(parsed.data);
         el("family-preview").hidden=false; message.textContent="";
-      } catch (err) { notice(err); }
+      } catch (err) { if (el("family-import").files[0] === file) el("import-error").textContent = err.message; }
     };
     el("restore-cancel").onclick = clearPreview;
     el("family-restore").onclick = async e => {

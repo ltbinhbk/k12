@@ -1,8 +1,8 @@
 window.courses[7] = {
   "practicePairs": {
     "1": [
-      ["Cần gọi lại thao tác tìm sách nhiều nơi. Tách thành hàm nào?","tim_sach(ma)","luu_so(so, tep)","in_tieu_de()","Một hàm nên có nhiệm vụ và dữ liệu vào rõ ràng."],
-      ["Cần lưu sổ ra tệp sau nhiều thao tác. Tách thành hàm nào?","luu_so(so, tep)","tim_sach(ma)","in_tieu_de()","Một hàm nên có nhiệm vụ và dữ liệu vào rõ ràng."]
+      ["Cần gọi lại thao tác tìm sách nhiều nơi. Tách thành hàm nào?","tra_sach(ds, ma)","luu_so(so, tep)","in_tieu_de()","Một hàm nên có nhiệm vụ và dữ liệu vào rõ ràng."],
+      ["Cần lưu sổ ra tệp sau nhiều thao tác. Tách thành hàm nào?","luu_so(so, tep)","tra_sach(ds, ma)","in_tieu_de()","Một hàm nên có nhiệm vụ và dữ liệu vào rõ ràng."]
     ],
     "2": [
       ["Gọi tim(\"B14\"), tham số ma chứa gì?","B14","C20","B14C20","Mỗi lượt gọi gán đối số của lượt đó cho tham số."],
@@ -138,7 +138,7 @@ window.courses[7] = {
   "guides": [
     {
       "title": "Hàm tra cứu nên trả về gì?",
-      "example": "Trong sổ mẫu, hàm tim_sach(ma) nhận mã và trả về bản ghi để nơi gọi quyết định cách hiển thị. Nếu không thấy mã, hàm trả về None. Như vậy cùng một hàm dùng được cho màn hình tra cứu và phiếu mượn.",
+      "example": "Trong sổ mẫu, hàm tra_sach(ds, ma) nhận danh sách cùng mã và trả về bản ghi để nơi gọi quyết định cách hiển thị. Nếu không thấy mã, hàm trả về None. Như vậy cùng một hàm dùng được cho màn hình tra cứu và phiếu mượn.",
       "question": "Khi tìm mã lạ, vì sao nên trả về None thay vì bản ghi đầu tiên?",
       "answer": "Nơi gọi có thể báo không tìm thấy mà không chọn nhầm sách",
       "alternative": "Để biến mã lạ thành mã của sách đầu",
@@ -200,12 +200,13 @@ window.courses[7] = {
  "lessons": [
   {
    "title": "Tách thao tác tra sách",
-   "question": "Nhiều chỗ cần tra cuốn S01. Có nên chép vòng tìm ở từng chỗ?",
+   "question": "S01 là mã của một cuốn sách. Nếu cả màn tra cứu và phiếu mượn đều cần tìm sách theo mã, em có thể dùng chung phần nào?",
    "demo": "Tách hàm tra_sach(ds, ma) nhận danh sách và trả bản ghi khớp mã.",
-   "task": "Đánh dấu phần tra cứu và phần hiển thị trong đoạn mã, đặt lời gọi đúng chỗ.",
+   "task": "Mở phần Python và chạy mẫu. So kết quả khi tìm S01 và khi tìm mã chưa có. Chỉ ra dòng trả kết quả và dòng hiển thị.",
    "criterion": "Đổi giao diện hiển thị vẫn dùng được cùng hàm tra.",
    "materials": "Python 3; ba bản sách S01 Gió, S02 Mưa, S03 Gió; mã bạn đọc giả.",
-   "support": "Dùng một lời gọi có thật và một lời gọi trả None."
+   "support": "ds là danh sách sách. ma là mã cần tìm. Kết quả None cho biết không có cuốn khớp mã.",
+   "choiceHints": ["In tất cả sách chỉ đưa danh sách lên màn hình. Phiếu mượn cần nhận lại đúng một cuốn khớp mã.", "Đổi tên lớp không đọc mã sách. Em cần một thao tác nhận danh sách cùng mã để tìm cuốn tương ứng."]
   },
   {
    "title": "Đặt tham số mã",
@@ -532,12 +533,12 @@ window.courses[7] = {
 window.courses[7].activities = [
  [
   "Nên tách hàm nào để tìm một sách theo mã?",
-  "tra_sach(ma)",
+  "tra_sach(ds, ma)",
   "in_tat_ca()",
   "doi_ten_lop()"
  ],
  [
-  "Gọi tra_sach(\"S02\"), tham số ma nhận gì?",
+  "Gọi tra_sach(ds, \"S02\"), tham số ma nhận gì?",
   "S02",
   "Tên bạn đọc",
   "Số lượng sách"

@@ -1434,7 +1434,7 @@
           recorder = null;
           syncMic();
           notice.textContent =
-            "Micro chưa mở được. Con cứ nói thành tiếng rồi bấm “Con nói xong rồi”.";
+            "Micro chưa mở được. Hãy nói thành tiếng rồi bấm nút hoàn thành.";
         }
       }
 
@@ -1507,7 +1507,7 @@
       }
       function newUserForm() {
         return (
-          '<form id="createForm"><label class="formrow">Tên hoặc biệt danh của bé<input id="nickname" name="nickname" autocomplete="off" maxlength="36" required placeholder="Ví dụ: Bông"></label><label class="formrow">Khối đang học<select id="newGrade">' +
+          '<form id="createForm"><label class="formrow">Tên hoặc biệt danh của người học<input id="nickname" name="nickname" autocomplete="off" maxlength="36" required placeholder="Ví dụ: Bông"></label><label class="formrow">Khối đang học<select id="newGrade">' +
           gradeOptions(0) +
           '</select></label><fieldset><legend>Bạn đồng hành</legend><div class="avatars">' +
           Object.entries(avatars)
@@ -1561,7 +1561,7 @@
         updateHeader();
         if (!profile) {
           $("app").innerHTML =
-            '<div class="hero"><div><h1>Ai sẽ học hôm nay?</h1><p>Tạo hồ sơ để lưu bài đang học và kết quả riêng của bé trên thiết bị này.</p></div><div class="artbox" aria-hidden="true">' +
+            '<div class="hero"><div><h1>Ai sẽ học hôm nay?</h1><p>Tạo hồ sơ để lưu bài đang học và kết quả riêng trên thiết bị này.</p></div><div class="artbox" aria-hidden="true">' +
             pic("🐻") +
             '</div></div><div class="card" style="margin-top:16px">' +
             newUserForm() +
@@ -1641,7 +1641,7 @@
                 "</small></button>",
             )
             .join("") +
-            '<div class="actions"><button id="addProfile" class="primary">＋ Thêm bé</button></div>',
+            '<div class="actions"><button id="addProfile" class="primary">＋ Thêm hồ sơ</button></div>',
         );
       }
       function lessonPicker() {
@@ -2189,7 +2189,7 @@
           icon("hear") +
           'Nghe hướng dẫn</button></div><p id="micStatus" class="muted" aria-live="polite">Em có thể nói trực tiếp hoặc thu để nghe lại.</p><button id="noMic" hidden>Nói trực tiếp</button></div><div class="lesson-response"><div id="recordReview" hidden><audio id="player" controls aria-label="Bản thu của em"></audio><button id="listenTake">' +
           icon("hear") +
-          'Nghe giọng con</button><div id="takeCheck"></div><label class="check"><input id="keepTake" type="checkbox">Lưu bản thu và lời máy nghe (nếu có) trên thiết bị khi hoàn thành</label></div>' +
+          'Nghe lại bản thu</button><div id="takeCheck"></div><label class="check"><input id="keepTake" type="checkbox">Lưu bản thu và lời máy nghe (nếu có) trên thiết bị khi hoàn thành</label></div>' +
           wordHint +
           "<fieldset><legend>" +
           esc(selfCheck(g, i)) +
@@ -2211,7 +2211,7 @@
             .join("") +
           '</div></fieldset><button id="finish" class="primary">' +
           icon("flag") +
-          "Con nói xong rồi · Hoàn thành</button></div>"
+          (g < 3 ? "Con" : "Em") + " đã nói xong · Hoàn thành</button></div>"
         );
       }
       const sentenceSplitter = typeof Intl.Segmenter === "function"
@@ -2250,6 +2250,16 @@
           $("markLine").setAttribute("aria-pressed", String(marked));
           $("markLine").textContent = marked ? "✓ Đã đánh dấu manh mối" : "Đánh dấu làm manh mối";
           const clue = lines[currentDraft().clueLine];
+          const [grade, lesson] = profile.cursor;
+          const selected = a.options[currentDraft().answers.at(-1)]?.label;
+          if (currentDraft().phase === "pick" && selected) {
+            const museum = grade === 7 && lesson === 0 && /museum/i.test(selected) && /closed then/i.test(clue || "");
+            $("pickFeedback").textContent = museum
+              ? "“Closed then” nghĩa là đóng cửa vào lúc đó. Dì rảnh ngày nào? Em tìm địa điểm mở cửa vào ngày ấy."
+              : grade < 3
+                ? "Con vừa chọn “" + selected + "”. Con nghe lại và thử thẻ khác nhé."
+                : "Em vừa chọn “" + selected + "”. Mở “Luyện nghe từng câu” để tìm chi tiết trả lời câu hỏi.";
+          }
           $("clueForSpeaking")?.remove();
           if (clue && currentDraft().phase === "speak") {
             const quote = document.createElement("p");
@@ -2444,13 +2454,6 @@
           $("live").textContent = "Đúng rồi! Đến lượt em nói.";
           if (g < 3) say("Yes! " + selected + "!", "en-US", 0.89);
         } else {
-          const msg =
-            g < 3
-              ? "Con vừa chọn “" +
-                selected +
-                "”. Con nghe lại và thử thẻ khác nhé."
-              : "Em vừa chọn “" + selected + "”. Mở “Luyện nghe từng câu” để tìm chi tiết trả lời câu hỏi.";
-          $("pickFeedback").textContent = msg;
           document
             .querySelector('[data-option="' + n + '"]')
             .focus({ preventScroll: true });
@@ -2509,14 +2512,14 @@
       }
       function resultText(r) {
         if (r.mode === "adult")
-          return "Người lớn ghi nhận bé đã luyện trực tiếp.";
+          return "Người lớn xác nhận đã luyện trực tiếp.";
         if (r.legacy) return "Đã đánh dấu luyện ở phiên bản trước.";
         return (
           (r.attempts === 1
             ? "Chọn đúng ngay lần đầu"
             : "Chọn đúng sau " + r.attempts + " lần thử") +
           " · " +
-          (r.mode === "record" ? "Đã thu giọng" : "Nói trực tiếp") +
+          (r.mode === "record" ? "Đã thu giọng" : "Tự xác nhận đã nói trực tiếp") +
           " · " +
           ratingText(r.rating)
         );
@@ -2613,9 +2616,9 @@
           "Đặt lại hồ sơ của " + profile.name + "?",
           "<p>Bài đang học, lịch sử kết quả và mọi bản thu đã lưu của <strong>" +
             esc(profile.name) +
-            "</strong> sẽ bị xóa khỏi thiết bị. Bé sẽ bắt đầu lại ở bài 1 của " +
+            "</strong> sẽ bị xóa khỏi thiết bị. Hồ sơ sẽ bắt đầu lại ở bài 1 của " +
             esc(gradeName(profile.grade)) +
-            '.</p><div class="actions"><button id="cancelReset" class="primary">Giữ kết quả</button><button id="confirmReset" class="danger">Xóa tiến trình của bé này</button></div>',
+            '.</p><div class="actions"><button id="cancelReset" class="primary">Giữ kết quả</button><button id="confirmReset" class="danger">Xóa tiến trình của hồ sơ này</button></div>',
         );
         $("cancelReset").focus();
       }
@@ -2641,7 +2644,7 @@
         },
         back: showHome,
         profiles: profileList,
-        addProfile: () => openDialog("Thêm hồ sơ cho bé", newUserForm()),
+        addProfile: () => openDialog("Thêm hồ sơ người học", newUserForm()),
         closeModal: closeDialog,
         resume: () => enter(...profile.cursor),
         choose: lessonPicker,
@@ -2678,7 +2681,7 @@
           stopLiveInputs();
           syncMic();
           $("micStatus").textContent =
-            "Con nói thành tiếng rồi bấm “Con nói xong rồi”.";
+            "Hãy nói thành tiếng rồi bấm nút hoàn thành.";
         },
         listenTake: async () => {
           stopSpeech();
@@ -2756,7 +2759,7 @@
             const name = $("nickname").value.trim();
             if (!name) {
               $("nickname").setCustomValidity(
-                "Nhập tên hoặc biệt danh của bé.",
+                "Nhập tên hoặc biệt danh của người học.",
               );
               $("nickname").reportValidity();
               return;

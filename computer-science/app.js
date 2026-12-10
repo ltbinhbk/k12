@@ -644,7 +644,7 @@ function quiz(g, n, c) {
           ". Em có thể giữ phần đúng và xếp lại từ đây."
         : numeric
           ? "Chưa đúng. Em hãy kiểm lại dữ kiện và thử một kết quả khác."
-          : "Chưa khớp với tình huống. Em có thể xem hướng dẫn rồi chọn lại.";
+          : c.lessons[n - 1].choiceHints?.[picked[0] - 1] || "Chưa khớp với tình huống. Em có thể xem hướng dẫn rồi chọn lại.";
   };
   if (order)
     $("#repair").onclick = () => {
@@ -1376,6 +1376,7 @@ function profileDialog() {
       "-" +
       Math.random().toString(36).slice(2, 7);
     save("people", [...all, { id, name }]);
+    save("prefs." + id, {grade:gradeDefault(), recent:{}});
     changeProfile(id);
   };
   $("#reset").onclick = () => {

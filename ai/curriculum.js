@@ -1,5 +1,13 @@
 "use strict";
 
+// Optional classroom materials for independent practice. Keys match the saved grade/unit IDs.
+const aiPracticeMaterials = {
+  "3.1": "Phiếu viết: (1) Trời mưa, em mang … (2) Trời mưa, em mang … Viết hai kết thúc khác nhau. Đặt phần cần quan sát ngoài cửa sổ vào ngoặc vuông.",
+  "7.1": "Nguồn mẫu do nhóm K12 soạn riêng cho bài, trang 1 của phiếu “Góc đọc lớp Mây”. Đoạn gốc: “Sáng thứ Bảy, thư viện mở từ 8 đến 11 giờ. Bạn đọc xem sách tại chỗ.” Chọn một ý để kiểm chứng. Ghi tác giả, tên phiếu, số trang và trích đúng cụm từ làm bằng chứng. Em cũng có thể dùng một cuốn sách của mình.",
+  "11.1": "Hai thông báo giả định của thư viện. A, hiệu lực năm 2024: “Trả sách ở phòng 2.” B, hiệu lực từ 01/01/2026 và thay thế A: “Trả sách tại quầy tầng một.” Hỏi cùng một câu cho tháng 6/2024 và tháng 6/2026. Ghi kết quả, ký hiệu thông báo và cụm từ làm căn cứ cho mỗi câu.",
+  "11.5": "Quy chế giả định của thư viện. Bản A, điều 2 (đến hết 2025): “Mỗi lượt mượn tối đa 14 ngày.” Bản B, điều 2 (từ 01/01/2026): “Mỗi lượt mượn tối đa 7 ngày, được gia hạn một lần.”\nMỗi dòng phiếu thử gồm câu hỏi — điều khoản áp dụng — câu trả lời mong đợi. Thử ba câu: “Tháng 3/2026 được mượn mấy ngày?”, “Em hỏi hạn mượn nhưng chưa cho biết năm”, “Tháng 9/2025 được mượn mấy ngày?”. Đối chiếu từng dòng trước khi tự đánh dấu các tiêu chí bên dưới."
+};
+
 // The first option is the solution. The lesson view changes its position.
 const aiCourse = (() => {
   function lesson(title, idea, question, solution, other, third, reason, task) {
@@ -182,7 +190,7 @@ const aiCourse = (() => {
         lesson("Một trích dẫn có tồn tại?", "Trợ lý có thể tạo tiêu đề sách nghe hợp lý dù sách ấy không có trong thư mục. Muốn dùng trích dẫn, em phải tìm đúng tài liệu và đoạn hỗ trợ ý mình.",
           "Tìm theo tên bài và tác giả vẫn chưa thấy bản gốc. Em làm gì?", "Đánh dấu chưa xác minh và tìm nguồn đọc được", "Ghi vào thư mục vì tiêu đề rất cụ thể", "Nhờ trợ lý lặp lại tiêu đề để xác nhận",
           "Lặp lại cùng thông tin không tạo thêm bằng chứng. Chỉ trích nội dung em có thể đối chiếu.",
-          "Dùng một sách sẵn có. Ghi tác giả, tên sách, số trang và một ý em thực sự tìm thấy ở trang đó."),
+          "Chọn một phiếu đọc hoặc một cuốn sách em có. Ghi tác giả, tên tài liệu, số trang và một ý em thực sự tìm thấy ở trang đó."),
         lesson("Ai xuất hiện trong ví dụ?", "Bộ gợi ý nghề nghiệp luôn mô tả kỹ sư là nam. Một loạt ví dụ giống nhau có thể làm người đọc hiểu sai ai có thể theo nghề.",
           "Em thử điều gì để kiểm tra mẫu lặp?", "Giữ nguyên mô tả công việc, yêu cầu nhiều ví dụ rồi đếm cách mô tả", "Bỏ các ví dụ khác với dự đoán", "Kết luận chỉ nam mới làm kỹ sư",
           "Giữ nhiệm vụ ổn định giúp em quan sát mẫu lặp. Kết quả trên vài ví dụ chỉ nói về lần thử đó.",

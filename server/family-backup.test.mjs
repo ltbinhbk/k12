@@ -45,12 +45,12 @@ test("a recording-free export and a partly answered order question can be restor
 
 test("AI lessons and project drafts round-trip without accepting other profiles or invalid completion",() => {
   const input = saved();
-  input.ai = {"0.1":{opened:123,passed:true,done:124},"12.5":{opened:130,checks:3}};
+  input.ai = {"0.1":{opened:123,passed:true,done:124},"12.5":{opened:130,checks:3,practiceNote:"Phiếu thử của em"}};
   const {data} = backup.parse(JSON.stringify(input));
   assert.deepEqual(JSON.parse(JSON.stringify(data.ai)),input.ai);
   assert.match(backup.counts(data),/1 bài AI đã hoàn thành/);
   for (const [key,record] of [["other.0.1",{opened:0}],["13.1",{opened:1}],["0.1",{opened:2,done:3}],
-      ["12.5",{opened:4,checks:1,done:5}],["0.5",{opened:1,checks:8}]]) {
+      ["12.5",{opened:4,checks:1,done:5}],["0.5",{opened:1,checks:8}],["7.1",{opened:1,practiceNote:42}]]) {
     assert.throws(()=>backup.parse(JSON.stringify({...input,ai:{[key]:record}})),/định dạng/);
   }
 });
