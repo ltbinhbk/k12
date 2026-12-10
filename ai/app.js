@@ -115,6 +115,13 @@
       if (href.endsWith(".png")) {
         const img = node("img","","sample-chart"); img.src = href; img.alt = "Biểu đồ số cây. Các giá trị được ghi trong phần Chuẩn bị.";
         img.width = 920; img.height = 620; guide.append(img);
+      } else if (href.endsWith(".wav")) {
+        const audio = node("audio");
+        audio.controls = true;
+        audio.preload = "none";
+        audio.src = href;
+        audio.setAttribute("aria-label","Nghe đoạn đọc mẫu");
+        guide.append(audio);
       }
       guide.append(download);
     }

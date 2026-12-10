@@ -130,5 +130,133 @@ const aiWorkshops = {
       ["Giới thiệu của Google Creative Lab", "https://experiments.withgoogle.com/teachable-machine"],
       ["Hỏi đáp về dữ liệu và cách huấn luyện", "https://teachablemachine.withgoogle.com/faq"]
     ]
+  },
+  "google-translate": {
+    tool: "Google Dịch", title: "Chọn nghĩa của từ qua cả câu",
+    idea: "Cùng một từ tiếng Anh có thể chỉ hai vật khác nhau. Em dùng hành động trong câu để kiểm tra nghĩa máy chọn.",
+    material: "Câu A: A bat flew out of the cave.\nCâu B: I hit the ball with a bat.",
+    steps: [
+      "Mở Google Dịch, chọn tiếng Anh sang tiếng Việt. Nhập riêng từ bat rồi đoán hai hình em có thể vẽ cho từ đó.",
+      "Thay từ đơn bằng cả câu A, sau đó thử câu B. So hai bản dịch và chỉ vào những từ giúp em phân biệt nghĩa.",
+      "Nhấn biểu tượng loa cạnh câu tiếng Anh để nghe mẫu. Đọc lại hoặc vẽ vật được nói đến trong từng câu."
+    ],
+    prompt: "",
+    sample: "Một bản dịch thử viết câu A là “Một con dơi bay ra khỏi hang”, câu B là “Tôi đánh bóng bằng một con dơi”.",
+    question: "Chi tiết nào giúp em sửa câu B?",
+    options: ["“Hit the ball” mô tả việc đánh bóng, nên bat ở đây là cây gậy.", "Cứ giữ “con dơi” vì câu A đã dùng nghĩa đó.", "Thấy từ ball thì đổi bat thành quả bóng."],
+    reason: "Trong câu B, quả bóng là vật được đánh, còn bat là dụng cụ để đánh. Trong câu A, hành động bay ra khỏi hang gợi đến con dơi.",
+    task: "Làm hai thẻ từ bat. Mỗi thẻ có một hình, một câu tiếng Anh trong bài và phần gạch chân cho biết em dựa vào đâu để chọn nghĩa.",
+    access: "Hai câu mẫu dùng được ở chế độ dịch văn bản trên web. Trẻ nhỏ có thể chỉ vào hình và nghe người lớn đọc. Dùng câu mẫu khi thử dịch, giữ tin nhắn riêng của gia đình ngoài bài tập.",
+    site: "https://translate.google.com/", sources: [
+      ["Dịch văn bản và nghe bản dịch", "https://support.google.com/translate/answer/6142478?hl=vi&co=GENIE.Platform%3DDesktop"]
+    ]
+  },
+  "quick-draw": {
+    tool: "Quick, Draw!", title: "Vẽ vài nét để máy đoán",
+    idea: "Quan sát máy đổi lời đoán khi em thêm một nét giúp phân biệt hai đồ vật.",
+    material: "Chuẩn bị giấy bút. Vẽ một vòng tròn trước. Với một nét ngắn và một nét dài bên trong, em có thể biến nó thành mặt đồng hồ.",
+    steps: [
+      "Mở Quick, Draw! và bắt đầu một lượt chơi. Nhờ người lớn đọc tên đồ vật mà trò chơi yêu cầu vẽ trong 20 giây.",
+      "Vẽ đường bao trước, nghe lời máy đoán, rồi thêm chi tiết đặc trưng. Ghi nhớ nét em vừa thêm lúc máy đổi lời đoán.",
+      "Cuối lượt, xem lại một hình. So hình của em với một ví dụ cùng loại trong bộ sưu tập bản vẽ của trò chơi."
+    ],
+    prompt: "",
+    sample: "Trên giấy, bạn Mây vẽ một vòng tròn. Máy đoán là bánh xe. Khi bạn thêm hai kim, máy đổi lời đoán thành đồng hồ.",
+    question: "Muốn thử xem hai kim có giúp máy nhận ra đồng hồ, em chọn cặp hình nào?",
+    options: ["Hai vòng tròn giống nhau, một hình có thêm hai kim.", "Một bánh xe nhỏ và một ngôi nhà lớn.", "Hai bản sao y hệt của vòng tròn ban đầu."],
+    reason: "Giữ nguyên vòng tròn rồi chỉ thêm hai kim giúp em xem lời đoán đổi thế nào khi có chi tiết ấy. Một lần đoán đúng vẫn cần được thử lại với hình khác.",
+    task: "Vẽ một cặp hình trên giấy. Che chi tiết cuối, nhờ bạn đoán, rồi mở ra và ghi hoặc kể lại hai lời đoán.",
+    access: "Quick, Draw! cho biết nét vẽ được đóng góp vào bộ dữ liệu công khai. Khi chơi thật, chỉ vẽ đồ vật theo đề. Có thể dùng giấy nếu gia đình muốn giữ hình vẽ tại nhà.",
+    site: "https://quickdraw.withgoogle.com/", sources: [
+      ["Cách trò chơi nhận dạng nét vẽ", "https://experiments.withgoogle.com/quick-draw"],
+      ["Bộ sưu tập nét vẽ công khai", "https://quickdraw.withgoogle.com/data"]
+    ]
+  },
+  claude: {
+    tool: "Claude", title: "So sánh lượt mượn sách mỗi ngày",
+    idea: "Hai góc sách mở số ngày khác nhau. Em dùng bảng số liệu để kiểm tra xem một kết luận có so sánh công bằng hay chưa.",
+    material: "Góc Mây mở 3 ngày và có 18 lượt mượn. Góc Nắng mở 5 ngày và có 20 lượt. Góc Gió mở 2 ngày và có 12 lượt. Mỗi dòng trong tệp CSV bên dưới ứng với một góc sách.",
+    file: ["Tải bảng mượn sách mẫu (.csv)", "materials/luot-muon-sach.csv"],
+    steps: [
+      "Người lớn tải tệp CSV, mở cuộc trò chuyện trong Claude rồi dùng nút thêm tệp để đính kèm bảng. Học sinh dự đoán góc sách nào đông nhất theo số lượt mỗi ngày.",
+      "Người lớn gửi lời nhờ mẫu. Cùng xem trợ lý đã lấy đúng số lượt làm tử số và số ngày mở làm mẫu số ở từng dòng chưa.",
+      "Tự chia lại ba phép tính. Nếu bản trả lời chỉ nêu một góc sách đứng đầu, yêu cầu trợ lý kiểm tra các trường hợp bằng nhau."
+    ],
+    prompt: "Dùng bảng mượn sách đính kèm. Với từng góc, ghi phép chia lượt mượn cho số ngày mở, kèm đơn vị. Góc nào có trung bình cao nhất? Liệt kê cả các góc bằng điểm.",
+    sample: "Lời đáp thử chọn góc Nắng vì có tổng cộng 20 lượt, nhiều nhất trong bảng. Câu hỏi của lớp lại là góc nào có nhiều lượt nhất tính trên mỗi ngày mở.",
+    question: "Kết luận nào trả lời đúng câu hỏi của lớp?",
+    options: ["Mây và Gió cùng đạt 6 lượt/ngày, Nắng đạt 4 lượt/ngày.", "Nắng đứng đầu với 20 lượt/ngày.", "Mây đứng đầu một mình vì 18 lớn hơn 12."],
+    reason: "18 chia 3 và 12 chia 2 đều bằng 6. Góc Nắng mở lâu hơn nên tổng đạt 20 nhưng trung bình chỉ là 20 chia 5, tức 4 lượt/ngày.",
+    task: "Lập bảng nhỏ với hai cột: tổng lượt và lượt mỗi ngày. Viết hai câu, mỗi câu xác định góc đứng đầu theo một cột và ghi đúng đơn vị.",
+    access: "Điều khoản tài khoản Claude cá nhân yêu cầu từ 18 tuổi, hoặc cao hơn nếu nơi cư trú yêu cầu. Trong buổi học cho trẻ, giáo viên hoặc phụ huynh đủ điều kiện trực tiếp dùng Claude. Tệp mẫu chỉ chứa số liệu giả định.",
+    site: "https://claude.ai/", sources: [
+      ["Đính kèm CSV vào cuộc trò chuyện", "https://support.claude.com/en/articles/8241126-upload-files-to-claude"],
+      ["Điều kiện độ tuổi của Anthropic", "https://www.anthropic.com/legal/consumer-terms"]
+    ]
+  },
+  gamma: {
+    tool: "Gamma", title: "Biến ghi chú thành ba trang trình chiếu",
+    idea: "Dùng AI để sắp xếp ý, sau đó kiểm tra xem bài trình chiếu có giữ đúng kế hoạch ban đầu của nhóm hay không.",
+    material: "Kế hoạch giả định của nhóm Giấy Xanh: đặt hai thùng thu giấy vào thứ Hai; chỉ nhận giấy sạch và khô; cân giấy vào thứ Sáu. Nhóm chưa cân lần nào.",
+    steps: [
+      "Cùng người lớn mở Gamma và tạo một bài trình chiếu. Gửi lời nhờ mẫu. Nếu giao diện dùng bộ tạo cổ điển, chọn tạo từ văn bản rồi dán nội dung.",
+      "Xem dàn ý trước hoặc đọc bản nháp vừa tạo. Kiểm tra ba trang lần lượt trả lời được nhóm chuẩn bị gì, thu loại giấy nào và đo kết quả ra sao.",
+      "Sửa trực tiếp câu nào nhầm kế hoạch thành kết quả. Xem thử ở chế độ trình chiếu, nhờ bạn nhắc lại việc cần làm vào thứ Sáu."
+    ],
+    prompt: "Tạo ba trang trình chiếu ngắn từ ghi chú sau. Trang 1 nói về hai thùng thu giấy đặt vào thứ Hai. Trang 2 hướng dẫn chỉ bỏ giấy sạch, khô. Trang 3 nêu kế hoạch cân vào thứ Sáu. Nhóm chưa cân lần nào. Giữ đúng các dữ kiện và dùng một tiêu đề cho mỗi trang.",
+    sample: "Trang cuối của bản nháp ghi “Nhóm đã tái chế 15 kg giấy”. Lật lại ghi chú, em thấy nhóm mới lên lịch cân.",
+    question: "Em nên đặt câu nào trên trang cuối để người xem biết chính xác tiến độ?",
+    options: ["Thứ Sáu nhóm sẽ cân giấy và ghi khối lượng thu được.", "Nhóm đã thu 15 kg vì con số trông thuyết phục.", "Nhóm chắc chắn sẽ thu ít nhất 15 kg vào thứ Sáu."],
+    reason: "Ghi chú chỉ xác nhận thời điểm sẽ cân. Khối lượng là dữ liệu cần đo sau khi thực hiện.",
+    task: "Vẽ hoặc làm ba trang trình chiếu. Dưới mỗi trang, ghi cụm từ trong ghi chú làm căn cứ. Nhờ một bạn tìm trên trang cuối việc còn phải làm.",
+    access: "Người lớn có thể mở Gamma bằng tài khoản phù hợp và cho trẻ duyệt dàn ý. Dùng ghi chú hư cấu của bài, kiểm tra quyền xem trước khi chia sẻ một bài trình chiếu.",
+    site: "https://gamma.app/", sources: [
+      ["Tạo nội dung với trợ lý Gamma", "https://help.gamma.app/en/articles/15002203-how-do-i-create-with-agent-in-gamma"],
+      ["Tạo bản trình chiếu với bộ tạo cổ điển", "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma"],
+      ["Quyền riêng tư trong Gamma", "https://help.gamma.app/en/articles/11048534-how-does-gamma-protect-my-data-and-privacy"]
+    ]
+  },
+  clipchamp: {
+    tool: "Microsoft Clipchamp", title: "Nghe lại và sửa phụ đề tự động",
+    idea: "Biến lời nói thành phụ đề để người xem hiểu được cả ngày hẹn, giờ hẹn và số đồ vật cần mang.",
+    material: "Đoạn đọc mẫu bằng giọng tổng hợp: “The book club meets on Thursday at four. Bring two blue books.” Em có thể nghe tại đây hoặc tải tệp để thực hành.",
+    file: ["Tải đoạn đọc câu lạc bộ sách (.wav)", "materials/book-club.wav"],
+    steps: [
+      "Mở một dự án Clipchamp, nhập tệp âm thanh mẫu rồi kéo xuống dòng thời gian. Có thể thêm một nền màu để chữ dễ đọc.",
+      "Mở mục phụ đề (CC), chọn tạo phụ đề tự động và chọn tiếng Anh cho đoạn đọc. Chờ bản chép lời xuất hiện.",
+      "Phát lại đoạn cuối, so từng từ với câu mẫu rồi sửa chỗ sai trong bản chép lời. Tắt tiếng và kiểm tra xem phụ đề đã đủ thông tin để bạn đến dự chưa."
+    ],
+    prompt: "",
+    sample: "Phụ đề minh họa hiện “The book club meets on Tuesday at four. Bring too blue books.” Em nghe lại và dùng câu mẫu để so.",
+    question: "Cặp chỉnh sửa nào giữ đúng cả ngày hẹn và số sách?",
+    options: ["Sửa Tuesday thành Thursday và too thành two.", "Sửa four thành five và giữ Tuesday.", "Giữ too rồi sửa books thành book."],
+    reason: "Thursday là thứ Năm. Two và too đồng âm, nhưng trước cụm blue books, lời mời đang yêu cầu mang hai cuốn sách.",
+    task: "Chia lời mời thành hai dòng phụ đề. Cho bạn đọc khi tắt tiếng rồi hỏi: gặp thứ mấy, lúc mấy giờ, mang mấy cuốn sách?",
+    access: "Clipchamp gửi âm thanh đến dịch vụ nhận dạng giọng nói của Microsoft khi bật phụ đề tự động. Hãy dùng bản thu tổng hợp đi kèm. Với tài khoản học sinh, người lớn kiểm tra quyền truy cập của gia đình hoặc nhà trường.",
+    site: "https://app.clipchamp.com/", sources: [
+      ["Tạo và sửa phụ đề tự động", "https://support.microsoft.com/en-us/clipchamp/how-to-use-autocaptions-in-clipchamp"],
+      ["Quản lý sự đồng ý cho tài khoản trẻ em", "https://support.microsoft.com/en-us/family-safety/managing-parental-consent"]
+    ]
+  },
+  "github-copilot": {
+    tool: "GitHub Copilot", title: "Đoán kết quả của một dòng Python",
+    idea: "Nhờ trợ lý giải thích một quy tắc, sau đó tự thử quy tắc trên ví dụ mới để kiểm tra lời giải thích.",
+    material: "Dòng Python mẫu: print(list(range(1, 4))). Em xếp các thẻ số 1, 2, 3, 4 lên bàn và đoán thẻ nào sẽ xuất hiện.",
+    steps: [
+      "Ghi dự đoán của em trước. Mở Copilot Chat trên GitHub bằng tài khoản có quyền sử dụng, chọn trò chuyện rồi gửi lời nhờ có dòng mã mẫu.",
+      "Kiểm tra xem câu trả lời có nhắc đến cả số bắt đầu và mốc dừng không. Dùng thẻ số diễn lại quy tắc.",
+      "Thay mốc dừng 4 bằng 2. Tự đoán kết quả trước khi hỏi lại hoặc chạy dòng mới trong môi trường Python của lớp."
+    ],
+    prompt: "Với dòng Python print(list(range(1, 4))), hãy giải thích cách range chọn số bắt đầu và mốc dừng. Hỏi mình một câu để mình tự dự đoán kết quả khi thay 4 bằng 2.",
+    sample: "Bản giải thích thử nói “Python lấy cả hai đầu nên kết quả là [1, 2, 3, 4]”. Em biết quy tắc của range với bước mặc định là bắt đầu ở số đầu rồi tăng 1 và dừng trước mốc cuối.",
+    question: "Dòng print(list(range(1, 2))) sẽ in gì theo quy tắc đó?",
+    options: ["[1]", "[1, 2]", "[2]"],
+    reason: "Range bắt đầu ở 1. Giá trị tiếp theo đã chạm mốc dừng 2 nên chỉ có 1 xuất hiện. Cũng vì vậy ví dụ ban đầu cho [1, 2, 3].",
+    task: "Viết dự đoán cho range(2, 5) và range(3, 3). Kiểm tra bằng thẻ hoặc bằng Python rồi giải thích vì sao một ví dụ cho danh sách rỗng.",
+    access: "GitHub yêu cầu người dùng từ 13 tuổi và đáp ứng mức tối thiểu cao hơn nếu địa phương quy định. Copilot cần được bật cho tài khoản. Trẻ nhỏ dùng thẻ số cùng người lớn. Chỉ dùng dòng mã mẫu trong bài.",
+    site: "https://github.com/copilot", sources: [
+      ["Đặt câu hỏi bằng Copilot Chat trên GitHub", "https://docs.github.com/en/copilot/how-tos/copilot-on-github/chat-with-copilot/chat-in-github"],
+      ["Điều kiện tài khoản GitHub", "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"]
+    ]
   }
 };

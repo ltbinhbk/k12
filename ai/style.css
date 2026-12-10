@@ -22,6 +22,7 @@
 .workshop-guide li+li { margin-top:.45rem; }
 .workshop-guide .material { white-space:pre-line; }
 .workshop-guide .sample-chart { display:block; max-width:min(100%,460px); height:auto; margin:.6rem 0; }
+.workshop-guide audio { display:block; max-width:100%; margin:.6rem 0; }
 .workshop-guide blockquote { margin:.3rem 0 .5rem; padding:.8rem 1rem; background:#f2eff9; border-left:3px solid #9986ba; }
 .workshop-guide details { margin-top:1rem; padding:.3rem .85rem; border:1px solid var(--line); border-radius:8px; }
 .workshop-guide summary { cursor:pointer; font-weight:650; padding:.65rem 0; }
