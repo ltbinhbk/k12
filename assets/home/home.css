@@ -46,6 +46,7 @@ main { padding-bottom: 40px; }
 h1 { font-size: clamp(2.3rem,4.3vw,3.55rem); font-weight: 800; }
 h1 span { white-space: nowrap; background: linear-gradient(177deg,transparent 76%,#c8d99c 76%,#c8d99c 93%,transparent 93%); }
 .intro p { margin-top: 7px; color: var(--muted); font-size: 1.06rem; }
+.workshop-shortcut { display:inline-flex; align-items:center; min-height:44px; margin-top:.5rem; text-decoration:underline; text-underline-offset:3px; }
 .family-bar,.family-actions,.family-fields { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
 .family-bar { margin-bottom:16px; }
 .family-bar label { font-weight:700; }

@@ -146,10 +146,17 @@
     if (!en) throw Error("Chưa tìm thấy dữ liệu Tiếng Anh của hồ sơ này.");
     const records = K12Family.records(child.science), g = records.prefs?.grade ?? 1;
     const lastAi = Object.entries(K12Family.aiRecords(child.id)).sort((a,b) => b[1].opened-a[1].opened)[0];
-    const [aiGrade, unit] = lastAi ? lastAi[0].split(".").map(Number) : [g,1];
     aiLink.search = "?ho-so=" + encodeURIComponent(child.id);
-    aiLink.hash = "#lop/" + aiGrade + (lastAi && !lastAi[1].done ? "/bai/" + unit : "");
-    el("ai-enter").textContent = (lastAi ? "Học tiếp · " : "Bắt đầu · ") + gradeName(aiGrade) + " →";
+    if (lastAi?.[0].startsWith("workshop.")) {
+      const id = lastAi[0].slice("workshop.".length);
+      const resume = !lastAi[1].done && Object.hasOwn(aiWorkshops,id);
+      aiLink.hash = resume ? "#ngoai-khoa/" + id : "#ngoai-khoa";
+      el("ai-enter").textContent = resume ? "Học tiếp · " + aiWorkshops[id].tool + " →" : "Chọn chuyên đề ngoại khóa →";
+    } else {
+      const [aiGrade, unit] = lastAi ? lastAi[0].split(".").map(Number) : [g,1];
+      aiLink.hash = "#lop/" + aiGrade + (lastAi && !lastAi[1].done ? "/bai/" + unit : "");
+      el("ai-enter").textContent = (lastAi ? "Học tiếp · " : "Bắt đầu · ") + gradeName(aiGrade) + " →";
+    }
     const recent = records.prefs?.recent?.[g];
     const draft = Object.entries(records).find(([k,r]) => k.startsWith("exam." + g + ".") && r.draft);
     const [level,i] = en.cursor;

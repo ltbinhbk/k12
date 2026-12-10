@@ -145,7 +145,8 @@ const FamilyBackup = (() => {
     if (data.ai !== undefined) {
       if (!object(data.ai)) fail();
       for (const [key,r] of Object.entries(data.ai)) {
-        if (!/^(?:[0-9]|1[0-2])\.[1-5]$/.test(key) || !object(r) || !time(r.opened) ||
+        const workshop = key.startsWith("workshop.") && Object.hasOwn(aiWorkshops,key.slice("workshop.".length));
+        if ((!workshop && !/^(?:[0-9]|1[0-2])\.[1-5]$/.test(key)) || !object(r) || !time(r.opened) ||
             (r.done !== undefined && !time(r.done))) fail();
         if (key.endsWith(".5")) {
           if (r.passed !== undefined || (r.checks !== undefined && !integer(r.checks,0,7)) ||

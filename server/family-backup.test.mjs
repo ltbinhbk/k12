@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const context = vm.createContext({ Blob, atob });
-for (const file of ["english/curriculum.js", "assets/family.js", "assets/home/backup.js"]) {
+for (const file of ["english/curriculum.js", "ai/workshops.js", "assets/family.js", "assets/home/backup.js"]) {
   vm.runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), context);
 }
 const backup = vm.runInContext("FamilyBackup",context);
@@ -51,6 +51,16 @@ test("AI lessons and project drafts round-trip without accepting other profiles 
   assert.match(backup.counts(data),/1 bài AI đã hoàn thành/);
   for (const [key,record] of [["other.0.1",{opened:0}],["13.1",{opened:1}],["0.1",{opened:2,done:3}],
       ["12.5",{opened:4,checks:1,done:5}],["0.5",{opened:1,checks:8}]]) {
+    assert.throws(()=>backup.parse(JSON.stringify({...input,ai:{[key]:record}})),/định dạng/);
+  }
+});
+
+test("workshop progress round-trips beside grade lessons and rejects unknown or incomplete records", () => {
+  const input = saved();
+  input.ai = {"workshop.chatgpt":{opened:1,passed:true,done:2},"workshop.teachable-machine":{opened:3},"12.5":{opened:4,checks:3}};
+  assert.deepEqual(JSON.parse(JSON.stringify(backup.parse(JSON.stringify(input)).data.ai)),input.ai);
+  for (const [key,record] of [["workshop.unknown",{opened:1}],["workshop.constructor",{opened:1}],
+      ["workshop.chatgpt",{opened:1,done:3}],["workshop.gemini",{opened:1,checks:7}]]) {
     assert.throws(()=>backup.parse(JSON.stringify({...input,ai:{[key]:record}})),/định dạng/);
   }
 });

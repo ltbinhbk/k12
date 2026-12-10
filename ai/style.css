@@ -11,6 +11,22 @@
 .tools select,.ai-button,.answer { font:inherit; padding:.55rem .95rem; color:var(--ink); border:1px solid var(--dark-line); border-radius:8px; background:var(--surface); min-height:44px; }
 .tools select { margin-left:.4rem; }
 .tools a,.back,.guide a { text-decoration:underline; text-underline-offset:3px; }
+.course-tracks { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .8rem; }
+.course-tracks a { padding:.55rem .9rem; border-radius:8px; }
+.course-tracks [aria-current] { background:#e0dbf5; box-shadow:inset 0 0 0 1px #9182ac; }
+.workshop-list { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:.75rem; }
+.workshop-list a { display:grid; gap:.45rem; height:100%; padding:1rem; align-content:start; background:#f8f6ff; border:1px solid var(--line); border-radius:10px; }
+.workshop-list a:hover { border-color:#66548b; }
+.workshop-list strong { font-size:1.1rem; }
+.workshop-guide ol { margin:.5rem 0; padding-left:1.5rem; max-width:78ch; }
+.workshop-guide li+li { margin-top:.45rem; }
+.workshop-guide .material { white-space:pre-line; }
+.workshop-guide .sample-chart { display:block; max-width:min(100%,460px); height:auto; margin:.6rem 0; }
+.workshop-guide blockquote { margin:.3rem 0 .5rem; padding:.8rem 1rem; background:#f2eff9; border-left:3px solid #9986ba; }
+.workshop-guide details { margin-top:1rem; padding:.3rem .85rem; border:1px solid var(--line); border-radius:8px; }
+.workshop-guide summary { cursor:pointer; font-weight:650; padding:.65rem 0; }
+.workshop-guide .references { display:flex; gap:.3rem 1.1rem; flex-wrap:wrap; margin:.5rem 0; }
+.workshop-guide .references a { text-decoration:underline; text-underline-offset:3px; padding:.4rem 0; }
 #storage-note:not(:empty) { margin-top:.7rem; }
 #workspace { margin-top:1.4rem; scroll-margin-top:12px; }
 .unit,.lesson-card { border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:clamp(15px,3vw,30px); }

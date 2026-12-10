@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="../assets/family.js"></script>
   <script defer src="curriculum.js"></script>
+  <script defer src="workshops.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -24,8 +25,12 @@
         <p>Thử một tình huống, kiểm tra lời máy và tự quyết định bước tiếp theo.</p></div>
       <img src="../assets/home/robot.png" alt="" width="120" height="120">
     </header>
+    <nav class="course-tracks" aria-label="Chọn phần học AI">
+      <a id="grade-track" href="#lop/0">Học theo khối</a>
+      <a id="workshop-track" href="#ngoai-khoa">Ngoại khóa · Công cụ AI</a>
+    </nav>
     <div class="tools">
-      <label>Khối học <select id="grade"></select></label>
+      <label id="grade-field">Khối học <select id="grade"></select></label>
       <p id="owner"></p>
     </div>
     <p id="storage-note" role="status"></p>
