@@ -33,6 +33,14 @@ Triển khai hai tệp vừa tạo và reload Nginx. Lúc này frontend dùng UR
 
 Nếu gặp lỗi 401 hoặc 403, kiểm tra hiệu lực và quyền của khóa. Mã 429 cho biết đã chạm hạn mức. Nếu trình duyệt báo lỗi kết nối ở chế độ trực tiếp, kiểm tra CORS cho cả preflight và POST. Ứng dụng gửi `store: false` trong mỗi yêu cầu. Thời gian lưu nhật ký ở dịch vụ proxy do bên vận hành dịch vụ quản lý.
 
+## Đọc chữ từ ảnh chụp
+
+Nút **Nhập từ ảnh** ở các ô viết mở hai lựa chọn. **Chụp bài** mở khung ngắm trong trang qua HTTPS, ưu tiên camera sau bằng `facingMode: {ideal: "environment"}`. Khi trình duyệt thiếu quyền hoặc không có khung ngắm, bộ chọn ảnh chụp dùng `capture="environment"` để gợi ý camera sau của thiết bị. **Chọn ảnh có sẵn** mở thư viện. Học sinh xem trước, bấm **Đọc chữ từ ảnh**, sửa bản chép rồi chọn **Chèn vào bài**. Bản chép đi qua cùng cơ chế lưu với nội dung gõ tay.
+
+Chế độ cùng origin dùng `POST /api/ocr`, cho phép JSON tối đa 2 MiB. Chế độ trực tiếp dùng URL Responses đã cấu hình. Model và proxy cần nhận được `input_image` dạng data URL. Mỗi yêu cầu mang một ảnh JPEG đã thu nhỏ trong trình duyệt, cạnh dài tối đa 2.048 px. Ứng dụng gửi `store: false`, giữ ảnh trong bộ nhớ khi hộp thoại mở. Hồ sơ và bản sao lưu chỉ chứa phần chữ đã chèn.
+
+Khi triển khai, chép cả `nginx/assessment-relay.inc` cùng `nginx/k12.vnest.vn.conf` mới rồi kiểm tra và reload Nginx **trên máy chủ**. Include dùng chung chuyển hai đường dẫn tới cùng proxy và giữ mức 32 KiB cho bài chấm chữ. Tệp cấu hình client hiện có vẫn dùng được nếu đích proxy và thông tin xác thực giữ nguyên.
+
 ## Độ trễ và lỗi 504
 
 Khi tạo cấu hình, các mức suy luận chung `medium`, `high`, `xhigh` và `ultra` được hạ xuống `low` cho tác vụ nhận xét ngắn. Nếu model có quy ước riêng, đặt `assessment_reasoning_effort` trong `.env` để chọn mức model hỗ trợ. Model chưa cấu hình mức suy luận tiếp tục dùng mặc định của proxy. Sau khi cập nhật phiên bản này, chạy lại `node server/prepare-client.mjs` trên máy chủ để tệp cấu hình nhận giá trị mới. Nếu đang dùng chế độ trực tiếp, thêm `--direct` như lúc triển khai ban đầu.

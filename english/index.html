@@ -8,6 +8,7 @@
     />
     <meta name="theme-color" content="#f7f6ed" />
     <title>English Studio · Nghe và nói</title>
+    <link rel="stylesheet" href="../assets/photo-input.css">
     <style>
       :root {
         color-scheme: light;
@@ -920,6 +921,7 @@
     <script src="curriculum.js"></script>
     <script src="../assets/family.js"></script>
     <script src="../assets/assessment.js"></script>
+    <script src="../assets/photo-input.js"></script>
     <script>
       const artwork = {
         "☀": "iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAMFBMVEVHcEz/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDNIzNElAAAAD3RSTlMAYCCA7xBAz3DfjzCfr7/eJ7hYAAABgklEQVR42u2Y627DIAyFDZiQ5ub3f9tJaTcr9cIxIoqmqd+/lHCgwYZjCDKyCI/UTZCdQL08ZOdBvciL/OeE6CN05fLHlFL0B2RM0/66YeZnB5wiOgDPZIhsh8aZw3ZOSV4En86LZJoWaVAKci6U5IcIl0WMEGiMYSmyU5YQwaB2uhM9GVY5sA5GKDg+4LCJYRvMwqAlzZP8ypQ9oaJBloucULIGL86SmeUUnjU/EJmlAmdykotUKV6lSQATuRgEMpCHTSBbw4T6p7SKg5UgUVxE31aDCYRYxMVChvB94DwHKeKimL6jNo56IGKI3vqyPnCj0LHvW2NsETo8VxqbhC77a5d97KuWvzsg+1PkhqTt30b6N7b+rbZ/87/3OMIHJCm3HNnYRHhBtgagfh4bLa0RgNWqWz+1WdjP18yoNX7Yz1t7bK0o9vM4XkOTn8c1An6hdUDg53GNgAstLfxQkYVLv1D5kWMtwwIsjjVwQX6AKw2tET53I//gbuSWyzr/9eEXUsdxIFCaGjcAAAAASUVORK5CYII=",
@@ -2386,6 +2388,7 @@
           '<p class="muted">Câu em đang viết được giữ trong bài đang luyện trên thiết bị này.</p><div data-ai-panel></div>';
         $("finish").before(panel);
         const input = panel.querySelector("textarea");
+        K12PhotoInput.attach(input);
         input.value = draft.aiAnswer ?? draft.aiReview?.answer ?? "";
         input.oninput = () => {
           void perform(async () => {

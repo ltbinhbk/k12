@@ -1,0 +1,22 @@
+access_log /var/log/nginx/k12-assessment.log k12_assessment_time;
+add_header X-Request-ID $request_id always;
+limit_except POST { deny all; }
+limit_req zone=k12_assessment burst=10 nodelay;
+limit_req_status 429;
+add_header Cache-Control "no-store" always;
+proxy_http_version 1.1;
+proxy_pass_request_headers off;
+proxy_set_header Connection "";
+proxy_set_header Content-Type application/json;
+proxy_set_header X-Request-ID $request_id;
+proxy_set_header Authorization $http_authorization;
+proxy_ssl_server_name on;
+proxy_ssl_verify on;
+proxy_ssl_verify_depth 5;
+proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+proxy_connect_timeout 10s;
+proxy_read_timeout 90s;
+proxy_next_upstream off;
+proxy_hide_header Set-Cookie;
+proxy_hide_header X-Request-ID;
+include /var/www/k12/nginx/assessment-upstream.inc;

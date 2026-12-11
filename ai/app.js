@@ -222,6 +222,7 @@
       if (input.tagName === "TEXTAREA") input.rows = field.id === "body" ? 6 : 3;
       input.value = records[key]?.draft?.[field.id] || "";
       inputs.set(field.id,input); label.append(input); editor.append(label);
+      K12PhotoInput.attach(input);
       input.oninput = async () => {
         const text = input.value;
         const write = update(key,r => ({...r,draft:{...r.draft,[field.id]:text}}));
@@ -272,6 +273,7 @@
       saved.setAttribute("role","status");
       if (aiPracticeMaterials[key]) practice.append(node("p",aiPracticeMaterials[key],"material"));
       field.append(note); practice.append(field,saved);
+      K12PhotoInput.attach(note);
       note.oninput = async () => {
         const value = note.value;
         const write = update(key,r => ({...r,practiceNote:value}));

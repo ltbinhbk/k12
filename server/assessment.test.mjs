@@ -50,3 +50,39 @@ test("a repeated 504 stops, and authentication and rate limits do not start anot
     assert.equal(run.timers.size, 0);
   }
 });
+
+test("OCR sends only the photo to the configured image endpoint and preserves written errors", async () => {
+  for (const endpoint of ["/api/assess", "https://proxy.example/v1/responses"]) {
+    const window = {}, controller = new AbortController();
+    const image = "data:image/jpeg;base64,example";
+    const transcription = "  Thứ sáu\r\nShe go to school.";
+    let calls = 0;
+    vm.runInNewContext(source, {window, URL, fetch: async (url, options) => {
+      if (url === "/assets/assessment-config.json")
+        return Response.json({model:"example", endpoint, token:"example"});
+      calls++;
+      assert.equal(url, endpoint === "/api/assess" ? "/api/ocr" : endpoint);
+      assert.equal(options.signal, controller.signal);
+      assert.equal(options.headers.Authorization, "Bearer example");
+      const body = JSON.parse(options.body);
+      assert.equal(body.store, false);
+      assert.deepEqual(body.input, [{role:"user", content:[{type:"input_image", image_url:image}]}]);
+      return Response.json({status:"completed", output_text:JSON.stringify({text:transcription})});
+    }});
+    assert.equal(await window.K12Assessment.transcribe(image, controller.signal), transcription.replace("\r\n","\n"));
+    assert.equal(calls, 1);
+  }
+});
+
+test("OCR rejects partial output and an oversized request can be retried by the pupil", async () => {
+  for (const [response, message] of [
+    [new Response(null, {status:413}), /Ảnh quá lớn/],
+    [Response.json({status:"incomplete", output_text:'{"text":"partial"}'}), /bản chép đầy đủ/],
+    [Response.json({status:"completed", output_text:'{"text":1}'}), /phần chữ/],
+  ]) {
+    const window = {};
+    vm.runInNewContext(source, {window, URL, fetch:async url => url === "/assets/assessment-config.json"
+      ? Response.json({model:"example", endpoint:"/api/assess", token:"example"}) : response});
+    await assert.rejects(window.K12Assessment.transcribe("example", new AbortController().signal), message);
+  }
+});

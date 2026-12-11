@@ -429,6 +429,8 @@ function lesson(g, n, c) {
   $("#reflection").value = r.reflection || "";
   $("#prediction").oninput = (e) => patch(g, n, { prediction: e.target.value });
   $("#reflection").oninput = (e) => patch(g, n, { reflection: e.target.value });
+  K12PhotoInput.attach($("#prediction"));
+  K12PhotoInput.attach($("#reflection"));
   if ($("#hear-question"))
     $("#hear-question").onclick = () => readQuestion(l.question);
 
@@ -767,6 +769,7 @@ function workspace(g, n, l) {
         '</button><p class="feedback wrong" id="work-msg" role="status"></p>'
       : "");
   const note = $("#note");
+  K12PhotoInput.attach(note);
   note.value = r.note || "";
   if (n !== 35) {
     const panel = document.createElement("details");
@@ -1053,6 +1056,11 @@ function dataTable(g, state, commit) {
       head.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
       '<th scope="col">Bỏ</th></tr></thead><tbody></tbody></table></div><button class="secondary" id="more-row">+ Thêm hàng</button>';
     const tbody = $("tbody", area);
+    let selected;
+    const fromPhoto = K12PhotoInput.buttonFor(() => selected);
+    fromPhoto.textContent = "📷 Nhập ảnh vào ô đã chọn";
+    fromPhoto.disabled = true;
+    $("#more-row").before(fromPhoto);
     rows.forEach((row, i) => {
       const tr = tbody.insertRow();
       head.forEach((h, j) => {
@@ -1061,6 +1069,10 @@ function dataTable(g, state, commit) {
         input.value = row[j] || "";
         input.maxLength = 400;
         input.setAttribute("aria-label", h + ", hàng " + (i + 1));
+        input.onfocus = () => {
+          selected = input; fromPhoto.disabled = false;
+          fromPhoto.textContent = "📷 Nhập ảnh vào " + input.getAttribute("aria-label");
+        };
         input.oninput = () => {
           row[j] = input.value;
           commit({ rows });

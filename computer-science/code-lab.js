@@ -262,6 +262,7 @@ function mountCodeLab(host, language, g, n, saved, onEdit) {
     output = host.querySelector(".console"),
     run = host.querySelector(".run-code");
   const file = host.querySelector(".csv-file");
+  host.querySelectorAll("textarea").forEach(field => K12PhotoInput.attach(field));
   code.value = model.program;
   if (input) input.value = model.stdin;
   if (file) file.value = model.csv;
