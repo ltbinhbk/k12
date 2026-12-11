@@ -14,7 +14,7 @@ const settings = [
 test("relay uses a fixed upstream and publishes only the required client settings", () => {
   const { client, nginx } = buildConfig(settings);
   assert.deepEqual(client, {
-    endpoint: "/api/assess", model: "classroom", effort: "high", token: "example-token",
+    endpoint: "/api/assess", model: "classroom", effort: "low", token: "example-token",
   });
   assert.equal(nginx, [
     "proxy_set_header Host llm.example:8443;",
@@ -22,6 +22,13 @@ test("relay uses a fixed upstream and publishes only the required client setting
     "proxy_pass https://llm.example:8443/gateway/v1/responses;",
     "",
   ].join("\n"));
+});
+
+test("assessment-specific effort takes precedence and untuned models omit reasoning", () => {
+  assert.equal(buildConfig(settings.replace("effort=high", "effort=ultra")).client.effort, "low");
+  assert.equal(buildConfig(settings + "\nassessment_reasoning_effort=medium").client.effort, "medium");
+  assert.equal(buildConfig(settings.replace("effort=high", "effort=minimal")).client.effort, "minimal");
+  assert.equal(buildConfig(settings.replace("model_reasoning_effort=high", "")).client.effort, undefined);
 });
 
 test("direct mode uses the full Responses URL and closes the relay", () => {

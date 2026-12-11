@@ -32,3 +32,11 @@ node server/prepare-client.mjs --direct
 Triển khai hai tệp vừa tạo và reload Nginx. Lúc này frontend dùng URL HTTPS của proxy và đường chuyển tiếp trên K12 trả 404. Để quay về đường cùng origin, chạy lại lệnh mặc định rồi reload Nginx. Khi thay khóa hoặc model, chạy lại lệnh đúng chế độ và cập nhật tệp cấu hình. Frontend đọc cấu hình mới ở lần gửi tiếp theo. Khi đổi đích proxy, thay cả hai tệp và reload Nginx trong cùng lần triển khai.
 
 Nếu gặp lỗi 401 hoặc 403, kiểm tra hiệu lực và quyền của khóa. Mã 429 cho biết đã chạm hạn mức. Nếu trình duyệt báo lỗi kết nối ở chế độ trực tiếp, kiểm tra CORS cho cả preflight và POST. Ứng dụng gửi `store: false` trong mỗi yêu cầu. Thời gian lưu nhật ký ở dịch vụ proxy do bên vận hành dịch vụ quản lý.
+
+## Độ trễ và lỗi 504
+
+Khi tạo cấu hình, các mức suy luận chung `medium`, `high`, `xhigh` và `ultra` được hạ xuống `low` cho tác vụ nhận xét ngắn. Nếu model có quy ước riêng, đặt `assessment_reasoning_effort` trong `.env` để chọn mức model hỗ trợ. Model chưa cấu hình mức suy luận tiếp tục dùng mặc định của proxy. Sau khi cập nhật phiên bản này, chạy lại `node server/prepare-client.mjs` trên máy chủ để tệp cấu hình nhận giá trị mới. Nếu đang dùng chế độ trực tiếp, thêm `--direct` như lúc triển khai ban đầu.
+
+Khi dịch vụ trả HTTP 504, trình duyệt tự gửi lại cùng nội dung một lần. Mỗi lượt có tối đa 95 giây chờ. Nếu lượt thứ hai cũng lỗi, học sinh có thể gửi lại thủ công. Điểm thi được lưu ngay khi nộp. Trình duyệt giữ bản viết còn đang luyện theo hồ sơ.
+
+Với đường chuyển tiếp cùng origin, sau khi nạp cấu hình Nginx mới, tra `/var/log/nginx/k12-assessment.log` theo giờ và mã `X-Request-ID` của phản hồi. Mã này cũng được gửi tới proxy phía sau để ghép hai nhật ký. So sánh `total`, `upstream_time`, `upstream_status` và error log của Nginx để xác định tầng trả 504. Nhật ký thời gian chỉ ghi mã yêu cầu, trạng thái và thời lượng.

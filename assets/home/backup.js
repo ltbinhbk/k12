@@ -77,6 +77,7 @@ const FamilyBackup = (() => {
         !p.cursor.every(Number.isInteger) || !validKey(p.cursor.join("-")) || !object(p.history) || !object(p.drafts)) fail();
     for (const [key,d] of Object.entries(p.drafts)) {
       if (!validKey(key) || !object(d) || !validId(d.id) || !["listen","pick","speak"].includes(d.phase) ||
+          (d.aiAnswer !== undefined && (typeof d.aiAnswer !== "string" || d.aiAnswer.length > 4000)) ||
           !Array.isArray(d.answers) || !d.answers.every(v => integer(v,0,2)) ||
           !Array.isArray(d.order) || d.order.length !== 3 || !d.order.every(v => integer(v,0,2)) || new Set(d.order).size !== 3) fail();
     }

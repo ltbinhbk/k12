@@ -2383,10 +2383,21 @@
           '<p>Gõ câu em đã nói, hoặc dùng lời máy nhận dạng sau khi kiểm tra bản thu. Em có thể sửa chữ trước khi gửi.</p>' +
           '<button type="button" id="useTranscript">Dùng lời máy nhận dạng</button>' +
           '<label>Câu trả lời tiếng Anh<textarea class="ai-answer" lang="en" maxlength="4000"></textarea></label>' +
-          '<p class="muted">Câu đã gửi và nhận xét được lưu trong hồ sơ trên thiết bị.</p><div data-ai-panel></div>';
+          '<p class="muted">Câu em đang viết được giữ trong bài đang luyện trên thiết bị này.</p><div data-ai-panel></div>';
         $("finish").before(panel);
         const input = panel.querySelector("textarea");
-        input.value = draft.aiReview?.answer || "";
+        input.value = draft.aiAnswer ?? draft.aiReview?.answer ?? "";
+        input.oninput = () => {
+          void perform(async () => {
+            const value = input.value;
+            if (profile.id !== owner || currentDraft()?.id !== draft.id || currentDraft().aiAnswer === value) return;
+            await change(p => {
+              const d = ensureDraft(p,g,i);
+              d.aiAnswer = value;
+              if (d.aiReview?.answer !== value.trim()) delete d.aiReview;
+            });
+          },panel);
+        };
         $("useTranscript").hidden = !takeReview;
         $("useTranscript").onclick = () => {
           if (!takeReview) return;

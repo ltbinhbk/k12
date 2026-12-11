@@ -22,11 +22,16 @@ export function buildConfig(source, direct = false) {
     throw new Error("base_url cần là địa chỉ HTTPS của API, chỉ gồm máy chủ, cổng và đường dẫn");
   }
   const endpoint = base.origin + base.pathname.replace(/\/+$/, "") + "/responses";
+  // Grading compares a short answer to supplied criteria. Use a lighter setting
+  // than long-form work on the same model, when that model supports reasoning.
+  const generalEffort = env.model_reasoning_effort?.trim();
+  const effort = env.assessment_reasoning_effort?.trim() ||
+    (["medium", "high", "xhigh", "ultra"].includes(generalEffort) ? "low" : generalEffort);
   return {
     client: {
       endpoint: direct ? endpoint : "/api/assess",
       model: env.model.trim(),
-      ...(env.model_reasoning_effort && { effort: env.model_reasoning_effort.trim() }),
+      ...(effort && { effort }),
       token: env.experimental_bearer_token,
     },
     nginx: direct ? "return 404;\n" : [

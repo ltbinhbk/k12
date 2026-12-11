@@ -43,6 +43,16 @@ test("a recording-free export and a partly answered order question can be restor
   assert.doesNotThrow(()=>backup.parse(JSON.stringify(input)));
 });
 
+test("unfinished English AI answers survive backup and have the same limit as the editor", () => {
+  const input = saved(), draft = input.english.drafts["1-0"];
+  draft.aiAnswer = "I chose the park.";
+  assert.equal(backup.parse(JSON.stringify(input)).data.english.drafts["1-0"].aiAnswer, draft.aiAnswer);
+  for (const invalid of [false, "x".repeat(4001)]) {
+    draft.aiAnswer = invalid;
+    assert.throws(() => backup.parse(JSON.stringify(input)), /định dạng/);
+  }
+});
+
 test("AI lessons and project drafts round-trip without accepting other profiles or invalid completion",() => {
   const input = saved();
   input.ai = {"0.1":{opened:123,passed:true,done:124},"12.5":{opened:130,checks:3,practiceNote:"Phiếu thử của em"}};

@@ -290,6 +290,7 @@ window.courses[0] = {
   },
   {
    "title": "Vẽ ô xuất phát",
+   "robotTask": "Con chỉ ô robot đang đứng. Con sẽ đưa robot đến chỗ gấu thế nào?",
    "question": "Nếu chỉ vẽ đích mà quên nơi bắt đầu, hai bạn có đi giống nhau không?",
    "demo": "Cô dùng dấu chân để ghi ô đầu, thêm mũi tên nhỏ cho biết robot đang nhìn đâu.",
    "task": "Mỗi bạn đánh dấu ô đầu trên lưới giấy rồi nhờ bạn đặt robot đúng theo hình.",
@@ -299,6 +300,8 @@ window.courses[0] = {
   },
   {
    "title": "Đặt gấu vào đích",
+   "robotTask": "Con chạm ô trên cùng bên phải để đặt gấu. Con tìm đường cho robot đến đó nhé.",
+   "robotTarget": 2,
    "question": "Gấu ở góc trên phải. Con sẽ đánh dấu ô nào để bạn tìm thấy gấu khi cô cất gấu đi?",
    "demo": "Phân biệt dấu chân ở điểm đầu với hình ngôi sao nơi gấu chờ.",
    "task": "Một bạn đặt gấu, bạn kia đánh sao. Cô cất gấu, hai bạn dùng bản đồ đặt gấu trở lại.",
@@ -308,6 +311,8 @@ window.courses[0] = {
   },
   {
    "title": "Dùng mũi tên thay lời",
+   "robotTask": "Thử đi lên một ô, sang phải một ô. Robot dừng ở đâu?",
+   "robotTarget": 4,
    "question": "Cô không nói “đi lên” mà giơ mũi tên ↑. Con có thể đưa quân cờ đi đâu?",
    "demo": "Hôm nay dùng thẻ phương hướng trên bản đồ: mỗi mũi tên dời quân một ô theo phía đầu nhọn, không cần xoay quân.",
    "task": "Bạn đọc chuỗi ↑ → từ góc dưới trái, bạn kia dời quân. Đổi lời “sang phải” thành thẻ.",
@@ -317,6 +322,8 @@ window.courses[0] = {
   },
   {
    "title": "Tìm hai cách đến đích",
+   "robotTask": "Con đưa robot đến ô giữa. Sau đó con thử một đường khác đến cùng chỗ nhé.",
+   "robotTarget": 4,
    "question": "Từ góc dưới trái đến ô giữa, có bắt buộc phải đi lên trước không?",
    "demo": "Cô đặt hai dây màu nối cùng hai ô qua hai ô trung gian khác nhau.",
    "task": "Trẻ thử ↑ → và → ↑ bằng hai quân màu; đặt quân cạnh nhau khi tới đích.",
@@ -326,6 +333,8 @@ window.courses[0] = {
   },
   {
    "title": "Đếm thẻ mỗi cách",
+   "robotTask": "Con đi đến ô giữa và đếm số thẻ. Có đường nào dùng ít thẻ hơn không?",
+   "robotTarget": 4,
    "question": "Hai đường từ góc dưới trái tới ô giữa là ↑ → và → → ↑ ←. Đường nào cần ít thẻ?",
    "demo": "Xếp hạt tương ứng một hạt cho mỗi thẻ. So hai hàng hạt sau khi đã kiểm tra cùng đích.",
    "task": "Một bạn chạy đường ngắn, một bạn đường vòng, rồi đếm chậm từng thẻ.",
@@ -335,6 +344,8 @@ window.courses[0] = {
   },
   {
    "title": "Tìm thẻ gây lệch",
+   "robotTask": "Thử hai thẻ đi lên. Nếu chưa tới gấu ở ô giữa, con bỏ thẻ cuối và đổi hướng.",
+   "robotTarget": 4,
    "question": "Gấu ở giữa. Từ góc dưới trái cô đưa ↑ ↑. Robot đứng ở đâu so với gấu?",
    "demo": "Cô dời quân theo từng mũi tên rồi đặt thẻ → cạnh thẻ thứ hai để so.",
    "task": "Trẻ chỉ thẻ khiến robot đi lên thay vì sang phải, thử một thẻ thay thế.",
@@ -344,6 +355,8 @@ window.courses[0] = {
   },
   {
    "title": "Chỉ ô sai đầu tiên",
+   "robotTask": "Con thử đi lên rồi sang phải. Nếu đổi chỗ hai thẻ, bước đầu sẽ tới ô nào?",
+   "robotTarget": 4,
    "question": "Đường mẫu ↑ → và đường thử → ↑ cùng đến giữa lưới. Chúng khác nhau từ ô nào?",
    "demo": "Xếp hai quân cùng chỗ, lật từng cặp thẻ song song. Nhấn mạnh có thể khác đường dù cùng đích.",
    "task": "Một bạn đánh dấu đường mẫu, bạn kia tìm ô đầu tiên hai quân tách nhau.",
@@ -353,6 +366,8 @@ window.courses[0] = {
   },
   {
    "title": "Thay đúng một thẻ",
+   "robotTask": "Con thử đi lên rồi sang phải. Để gặp gấu ở góc trên trái, con cần đổi thẻ nào?",
+   "robotTarget": 0,
    "question": "Từ góc dưới trái, gấu ở góc trên trái. Có được giữ thẻ đầu của chuỗi ↑ → không?",
    "demo": "Cô giữ thẻ ↑ bằng kẹp, chỉ cho trẻ thay đúng thẻ chưa kẹp.",
    "task": "Trẻ chọn giữa ↑ và ↓ cho vị trí thứ hai. Chạy lại từ cùng điểm đầu.",
@@ -362,6 +377,7 @@ window.courses[0] = {
   },
   {
    "title": "Chạy chậm để kiểm tra",
+   "robotTask": "Con thử đi lên, sang phải, rồi đi lên. Chạy xong, dùng nút Lệnh trước để xem lại từng bước.",
    "question": "Nếu cô lật cả ba thẻ quá nhanh, làm sao biết bước nào sai?",
    "demo": "Cô đếm thành tiếng mỗi lần lật một thẻ; trẻ đặt dấu chân sau từng lần di chuyển.",
    "task": "Thử ↑ → ↑ từ góc dưới trái; dừng ở mỗi dấu để bạn xác nhận rồi mới đi tiếp.",
@@ -371,6 +387,7 @@ window.courses[0] = {
   },
   {
    "title": "Kể vì sao đã sửa được",
+   "robotTask": "Con thử một đường đến gấu. Nếu đi lệch, con sửa một thẻ rồi kể cho gấu nghe con đã đổi gì.",
    "question": "Cô giữ ảnh đường đi trước và sau khi đổi một thẻ. Con kể cho gấu nghe chuyện gì vừa đổi?",
    "demo": "Cô mở đầu câu “Lúc đầu bạn đi…, con đổi thẻ…, bây giờ…”. Cho trẻ diễn thay từ khó.",
    "task": "Hai bạn chọn lại một đường từng sửa, đặt hai bản cạnh nhau và trình diễn.",

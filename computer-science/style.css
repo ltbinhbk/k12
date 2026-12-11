@@ -1256,6 +1256,20 @@ footer a {
   border: 1px solid #becbc0;
   border-radius: 4px;
 }
+.robot-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.robot-heading h2 { margin: 0; }
+.robot-heading button { min-height: 44px; }
+#robot-lab .options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#robot-lab .cmd { text-align: center; }
+@media (max-width: 520px) {
+  #robot-lab .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .robot-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

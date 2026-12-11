@@ -195,14 +195,14 @@ const StageExams = (() => {
     });
   }
 
-  function getFeedback(storageKey, id, evidence) {
+  function getFeedback(storageKey, id, evidence, onRetry) {
     const jobKey = `${prefix}${storageKey}.feedback.${id}`;
     if (feedbackJobs.has(jobKey)) return feedbackJobs.get(jobKey);
     const run = async () => {
       const attempt = read(storageKey, null)?.history.find(r => r.id === id);
       if (!attempt) return null;
       if (attempt.aiFeedback) return attempt.aiFeedback;
-      const report = await K12Assessment.examFeedback(evidence);
+      const report = await K12Assessment.examFeedback(evidence, onRetry);
       // A retake may already be in progress, or this profile may have been reset.
       // Only update the original submitted attempt in the latest saved state.
       return withLock(prefix + storageKey, () => {
@@ -256,7 +256,10 @@ const StageExams = (() => {
         if (host.isConnected) status.textContent = "Điểm đã được ghi nhận. AI vẫn đang xử lý nhận xét. Em có thể tiếp tục học.";
       }, 12000);
       try {
-        const report = await getFeedback(storageKey, attempt.id, examEvidence(g, u, c, attempt, stages));
+        const report = await getFeedback(storageKey, attempt.id, examEvidence(g, u, c, attempt, stages), () => {
+          clearTimeout(slow);
+          if (host.isConnected) status.textContent = "Điểm đã được ghi nhận. Hệ thống đang tự yêu cầu nhận xét lần thứ hai…";
+        });
         if (host.isConnected && report) display(report);
       } catch (err) {
         if (!host.isConnected) return;

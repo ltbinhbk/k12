@@ -389,6 +389,10 @@ function lesson(g, n, c) {
         <div class="actions"><button class="primary" data-go="1">Bắt đầu ${project ? "làm đồ án" : "thực hành"} →</button></div>
       </section>
       <section id="stage-1" class="stack">
+        ${g === 0 && ((n >= 11 && n <= 20) || project) ? `<section class="panel" id="robot-lab" aria-labelledby="robot-title">
+          <div class="robot-heading"><h2 id="robot-title" tabindex="-1">Sa bàn robot</h2>
+          ${"speechSynthesis" in window ? '<button class="secondary" type="button" id="hear-robot">🔊 Nghe cách chơi</button>' : ""}</div>
+          <div id="lab-content"></div></section>` : ""}
         ${guide ? teachingPanel(g, n, u, l, guide) : ""}
         ${
           project
@@ -699,12 +703,12 @@ function workspace(g, n, l) {
       : g === 10 && n >= 12 && n <= 20
         ? bookingLab
         : null;
-  const hasLab =
+  const robot = $("#robot-lab");
+  const hasLab = !robot && (
     project ||
     instrument ||
-    (g === 0 && n >= 11 && n <= 20) ||
     (g === 1 && n >= 6 && n <= 20) ||
-    (g === 2 && n <= 20);
+    (g === 2 && n <= 20));
   const holder = $("#workspace");
   const owner = active;
   holder.innerHTML =
@@ -733,17 +737,15 @@ function workspace(g, n, l) {
     '<details class="section-tools" id="sketch"><summary>Vẽ trên bảng ô vuông</summary><div id="draw-tools"></div></details>' +
     (hasLab
       ? '<details class="section-tools" id="lab"><summary>' +
-        (g === 0
-          ? "Sa bàn robot"
-          : g === 1
-            ? "Sân khấu của em"
-            : g === 2
-              ? "Máy tạo nhịp"
-              : instrument === temperatureLab
-                ? "Thử với biểu đồ nhiệt độ"
-                : instrument === bookingLab
-                  ? "Mô phỏng lịch đặt phòng"
-                  : "Bảng thực nghiệm") +
+        (g === 1
+          ? "Sân khấu của em"
+          : g === 2
+            ? "Máy tạo nhịp"
+            : instrument === temperatureLab
+              ? "Thử với biểu đồ nhiệt độ"
+              : instrument === bookingLab
+                ? "Mô phỏng lịch đặt phòng"
+                : "Bảng thực nghiệm") +
         '</summary><div id="lab-content"></div></details>'
       : "") +
     '<p class="saved-at" id="saved">' +
@@ -825,7 +827,11 @@ function workspace(g, n, l) {
     if (e.target.isConnected && e.target.open && !$("#board"))
       drawBoard(record(g, n).grid || "", (grid) => changed({ grid }));
   };
-  if (hasLab) {
+  if (robot) {
+    miniLab(g, n, r.experiment, data => changed({experiment:data}));
+    const listen = $("#hear-robot", robot);
+    if (listen) listen.onclick = () => readQuestion($("#lab-content p", robot).textContent);
+  } else if (hasLab) {
     if (!project) {
       const launch = document.createElement("button");
       launch.type = "button";
@@ -1085,7 +1091,7 @@ function dataTable(g, state, commit) {
 function miniLab(g, n, state, commit) {
   const area = $("#lab-content");
   let commands = [...(state?.commands || [])],
-    target = state?.target ?? (n === 35 ? 0 : 1),
+    target = state?.target ?? courses[g].lessons[n-1].robotTarget ?? (n === 35 ? 0 : 1),
     loops = state?.loops ?? 2;
   function robotRoute() {
     const path = [6];
@@ -1116,7 +1122,7 @@ function miniLab(g, n, state, commit) {
     area.innerHTML =
       '<p class="small">' +
       [
-        "Robot bắt đầu ở góc dưới trái. Chọn ô đích cho gấu, ghép lệnh rồi chạy thử.",
+        (courses[g].lessons[n-1].robotTask || "Chạm một ô để đặt gấu. Robot bắt đầu ở góc dưới bên trái.") + " Chạm các mũi tên rồi bấm Chạy thử.",
         "Bắt đầu mỗi dải lệnh bằng một sự kiện. Ghép hành động của mèo hoặc thỏ rồi bấm sự kiện để diễn.",
         "Chọn động tác và số lần lặp. Chạy thử rồi đếm số phách.",
       ][g] +
@@ -1147,28 +1153,24 @@ function miniLab(g, n, state, commit) {
       result = $("#result");
     function board(pos) {
       if (g !== 0) return;
-      $("#robot").innerHTML = Array.from(
-        { length: 9 },
-        (_, i) =>
-          '<button aria-label="Đặt gấu ở hàng ' +
-          (Math.floor(i / 3) + 1) +
-          ", cột " +
-          ((i % 3) + 1) +
-          '" aria-pressed="' +
-          (target === i) +
-          '" data-pos="' +
-          i +
-          '">' +
-          ((pos === i ? "🤖" : "") + (target === i ? "🧸" : "") || "·") +
-          "</button>",
-      ).join("");
-      $$("#robot button").forEach(
-        (b) =>
-          (b.onclick = () => {
-            target = +b.dataset.pos;
+      const grid = $("#robot");
+      for (let i = 0; i < 9; i++) {
+        let cell = grid.children[i];
+        if (!cell) {
+          cell = document.createElement("button");
+          cell.type = "button";
+          cell.dataset.pos = i;
+          cell.onclick = () => {
+            target = i;
             updated();
-          }),
-      );
+          };
+          grid.append(cell);
+        }
+        cell.setAttribute("aria-label", "Đặt gấu ở hàng " + (Math.floor(i / 3) + 1) + ", cột " + (i % 3 + 1) +
+          (i === pos ? ". Robot đang ở đây." : ""));
+        cell.setAttribute("aria-pressed", String(i === target));
+        cell.textContent = (i === pos ? "🤖" : "") + (i === target ? "🧸" : "") || "·";
+      }
     }
     let cursor = 0;
     function showMove(index) {
