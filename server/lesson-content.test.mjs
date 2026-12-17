@@ -205,6 +205,19 @@ test("the grade 5 project distinguishes missing readings from zero without chang
   assert.deepEqual(segments,[],"day A only has two isolated points");
 });
 
+test("grade 5 lesson 30 checks the measured values and the missing time before offering a new situation", () => {
+  const practice = grades[5].lessons[29].plotPractice;
+  extra(practice, "grade 5 rain gauge");
+  const hint = rows => context.missingReadingHint(context.temperatureReadings(rows).readings);
+  const sample = middle => [["8h", "26"], ["10:00", middle], ["12 giờ", "30"]];
+  for (const value of ["", "NA", "n/a"]) assert.equal(hint(sample(value)), "");
+  assert.match(hint(sample("0 °C")), /0 °C/);
+  assert.match(hint(sample("28")), /10 giờ/);
+  assert.match(hint([["8h", "26"], ["12h", "30"]]), /ba hàng/);
+  assert.match(hint([["8h", "26"], ["11h", ""], ["12h", "30"]]), /ba hàng/);
+  assert.match(hint([["8h", "0"], ["10h", ""], ["12h", "30"]]), /26 °C/);
+});
+
 test("runnable examples reflect each module and never prefill the last independent attempt", () => {
   for (let g = 0; g < grades.length; g++) {
     for (let n = 1; n <= 35; n++) {

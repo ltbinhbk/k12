@@ -1,6 +1,7 @@
 import * as THREE from "./three.min.js";
 import { laptop, server, database } from "./devices.js";
 import { diagramCamera } from "./cameras.js";
+import { packetAt } from "./state.js";
 
 const layouts = [
   [],
@@ -98,7 +99,6 @@ export function mountWorld(canvas, labels) {
     if (!config || !canvas.clientWidth || !canvas.clientHeight) return;
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     fit(canvas.clientWidth, canvas.clientHeight, config.nodes);
-    pc.banner.material.color.set(config.phase === "render" ? "#b1dc91" : "#c6b2ed");
     placeDevices();
     draw();
   }
@@ -124,24 +124,24 @@ export function mountWorld(canvas, labels) {
   }
 
   function draw() {
-    const { route, phase, returnMs } = config;
+    const { phase } = config;
+    const travel = packetAt(config, elapsed);
+    const confirmed = travel?.confirmed || phase === "render";
+    pc.banner.material.color.set(confirmed ? "#b1dc91" : "#c6b2ed");
+    if (config.registration) {
+      const status = confirmed ? "Đã đăng ký" : config.address;
+      if (labels[3].textContent !== status) labels[3].textContent = status;
+      labels[3].toggleAttribute("data-confirmed", confirmed);
+    }
     pc.cursor.visible = phase === "open" && Math.cos(elapsed * 4.5) > -0.35;
     pc.lid.rotation.x = -0.12 + 0.025 * Math.sin(2 * elapsed);
     rack.leds.forEach((led, i) => led.material.emissive.set(Math.sin(elapsed * 5 + i) > 0 ? "#61e646" : "#133823"));
-    packet.visible = !moving && route.length > 1;
+    packet.visible = !moving && travel !== null && !travel.confirmed;
     wires.forEach(line => { line.tip.visible = false; });
     if (packet.visible) {
-      // Only the last, server-to-browser leg changes in the slow response example.
-      const lastLeg = route.length - 2;
-      const normal = 1.65;
-      const response = route.at(-1) === 0 && returnMs > 100 ? 3.6 : normal;
-      const travel = (elapsed + 0.13) % (lastLeg * normal + response);
-      const leg = Math.min(lastLeg, Math.floor(travel / normal));
-      const a = route[leg];
-      const b = route[leg + 1];
+      const { from: a, to: b, fraction } = travel;
       const line = wires[Math.min(a, b)];
       const forward = a < b;
-      const fraction = (travel - leg * normal) / (leg === lastLeg ? response : normal);
       const start = forward ? line.start : line.end;
       const end = forward ? line.end : line.start;
       line.tip.visible = true;

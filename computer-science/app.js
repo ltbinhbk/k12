@@ -540,6 +540,7 @@ function lesson(g, n, c) {
 function after(g, n, l) {
   const r = record(g, n),
     dest = n === 35 ? url(g) : url(g, n + 1);
+  const correct = r.checkedCorrect ?? r.last;
   const ai = $("#review-ai");
   ai.hidden = !(r.aiReview && r.aiReview.answer === r.note?.trim() && n !== 35);
   ai.textContent = ai.hidden ? "" : "Nhận xét AI · " + K12Assessment.summary(r.aiReview);
@@ -567,7 +568,6 @@ function after(g, n, l) {
     if (evidence.length)
       $("#review-outcome").textContent += "\n" + evidence.join("\n");
   } else {
-    const correct = r.checkedCorrect ?? r.last;
     const outcome =
       correct === true
         ? "Đã trả lời đúng."
@@ -596,23 +596,25 @@ function after(g, n, l) {
   }
   if (n === 35 && r.done)
     review.append(K12Stage.button(K12Course.reflect(l, g <= 2), stopReading));
-  $("#after").innerHTML = r.done
-    ? '<section class="panel done"><h2>' +
-      (n > 25 ? "Đã ghi nhận sản phẩm" : "Đã hoàn thành bài luyện") +
-      "</h2><p>" +
-      (n > 25
-        ? "Em có thể mở lại bài làm trong Sổ tay để trình bày với thầy cô."
-        : "Em đã làm đúng bài kiểm tra nhanh ở tiết này.") +
-      "</p>" +
-      '<div class="actions">' +
-      (n === bounds(unitOf(n))[1] ? link(StageExams.url(g, unitOf(n)), "Kiểm tra cuối giai đoạn", "primary") : "") +
-      link(
-        dest,
-        n === 35 ? "Về lớp học →" : "Học tiết " + (n + 1) + " →",
-        n === bounds(unitOf(n))[1] ? "secondary" : "primary",
-      ) +
-      "</div></section>"
-    : "";
+  const summary = $("#after");
+  summary.replaceChildren();
+  if (!r.done) return;
+  let title = "Đã hoàn thành bài luyện";
+  let detail = "Em đã làm đúng bài kiểm tra nhanh ở tiết này.";
+  if (n > 25) {
+    title = "Đã ghi nhận sản phẩm";
+    detail = "Em có thể mở lại bài làm trong Sổ tay để trình bày với thầy cô.";
+  } else if (correct === false) {
+    title = "Em đã làm đúng ở lượt trước";
+    detail = "Kết quả trước vẫn được giữ. Chọn “Trở lại bài làm” để sửa và kiểm tra lại lượt này.";
+  }
+  const endOfUnit = n === bounds(unitOf(n))[1];
+  summary.innerHTML =
+    '<section class="panel done"><h2>' + title + "</h2><p>" + detail + "</p>" +
+    '<div class="actions">' +
+    (endOfUnit ? link(StageExams.url(g, unitOf(n)), "Kiểm tra cuối giai đoạn", "primary") : "") +
+    link(dest, n === 35 ? "Về lớp học →" : "Học tiết " + (n + 1) + " →", endOfUnit ? "secondary" : "primary") +
+    "</div></section>";
 }
 function shuffle(length, seed) {
   const list = Array.from({ length }, (_, i) => i);
@@ -959,7 +961,7 @@ function workspace(g, n, l) {
         );
       else if (g <= 2)
         miniLab(g, n, state, (data) => changed({ experiment: data }));
-      else dataTable(g, state, (data) => changed({ experiment: data }));
+      else dataTable(g, state, (data) => changed({ experiment: data }), l.plotPractice);
     };
   }
   if (project) {
@@ -1147,7 +1149,7 @@ const tableTemplates = {
     ["Mượn D01 đang rảnh", "", "", ""],
   ],
 };
-function dataTable(g, state, commit) {
+function dataTable(g, state, commit, plotPractice) {
   const [head, ...sample] = tableTemplates[g];
   let rows = (state?.rows || sample).map((row) => [...row]);
   let compareDay = false;
@@ -1167,9 +1169,9 @@ function dataTable(g, state, commit) {
       compare.checked = compareDay;
       compare.onchange = () => {
         compareDay = compare.checked;
-        updateTemperatureProject(area, rows);
+        updateTemperatureProject(area, rows, plotPractice);
       };
-      updateTemperatureProject(area, rows);
+      updateTemperatureProject(area, rows, plotPractice);
     }
     const tbody = $("tbody", area);
     let selected;
@@ -1191,7 +1193,7 @@ function dataTable(g, state, commit) {
         };
         input.oninput = () => {
           row[j] = input.value;
-          if (g === 5 && j < 3) updateTemperatureProject(area, rows);
+          if (g === 5 && j < 3) updateTemperatureProject(area, rows, plotPractice);
           commit({ rows });
         };
         td.append(input);

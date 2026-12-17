@@ -94,7 +94,9 @@ const K12UI = (() => {
       empty.hidden = matches > 0;
     });
     search.addEventListener("keydown", event => {
-      if (event.key === "Enter") tree.querySelector(".study-row:not([hidden])")?.click();
+      if (event.key === "Enter" && !event.isComposing && filtering) {
+        tree.querySelector(".study-row:not([hidden])")?.click();
+      }
     });
     function centerCurrent() {
       const current = tree.querySelector("[aria-current]");

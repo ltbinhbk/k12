@@ -60,6 +60,7 @@ body:has(.request-full[open]) { overflow: hidden; }
   box-shadow: var(--lift);
 }
 .request-model .request-address { transform: translate(-50%,-100%); background: var(--lilac); }
+.request-model .request-address[data-confirmed] { background: var(--mint); border-color: #397143; }
 .request-model p { padding: 25px; text-align: center; }
 .request-times,.request-controls,.request-legend,.request-actions,.request-track {
   display: flex;

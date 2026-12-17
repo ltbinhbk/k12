@@ -75,7 +75,18 @@
       else delete records[key];
       return next;
     }
-    return persist && navigator.locks ? navigator.locks.request(prefix + key, write) : Promise.resolve(write());
+    if (!persist || !navigator.locks) return Promise.resolve(write());
+    // An immediate reload can discard queued lock requests. Flush pending edits
+    // in order on pagehide, and avoid replaying them when returning from cache.
+    let pending = true;
+    function commit() {
+      if (!pending) return records[key];
+      pending = false;
+      window.removeEventListener("pagehide", commit);
+      return write();
+    }
+    window.addEventListener("pagehide", commit);
+    return navigator.locks.request(prefix + key, commit);
   }
 
   function overview(g, course) {
@@ -440,6 +451,12 @@
           } else {
             misses++;
             info.textContent = learner + " thử lại nhé. " + (misses === 1 ? help.hint : item.reason);
+            // Queue behind any pending correct choice. Completed work keeps its original result.
+            void update(key, r => {
+              if (r.done) return r;
+              const { passed, ...draft } = r;
+              return draft;
+            });
           }
           choices.dataset.result = retry ? "retry" : "right";
           refresh();

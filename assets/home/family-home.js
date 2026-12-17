@@ -99,7 +99,9 @@
         (runs.length ? ". Lần hoàn thành gần nhất là “" + lessonName(runs[0].key) + "”." : "."));
       text(report,"p","Khoa học máy tính · " + lessonsSeen.length + " tiết đã mở, " + exams.length + " lượt thi, " +
         drilled.length + " lượt luyện lại và " + recalls.length + " lượt ôn buổi sau.");
-      text(report,"p","Sử dụng AI · " + aiSeen.length + " bài đã học, " + ai.filter(r => inWeek(r.done)).length + " bài hoàn thành trong tuần.");
+      const finishedAi = aiSeen.filter(r => inWeek(r.done));
+      text(report,"p","Sử dụng AI · " + aiSeen.filter(r => inWeek(r.opened)).length + " bài đã mở, " +
+        finishedAi.length + " bài tự xác nhận hoàn thành trong tuần.");
       text(report,"h4","Bé đã làm được gì?");
       const evidence = [];
       for (const {grade,week,due,pending} of tutorWeeks) {
@@ -131,9 +133,16 @@
         evidence.push("Tiếng Anh: " + aloud + " lượt tự xác nhận đã nói, " + recorded + " lượt có thu âm, " +
           adult + " lượt người lớn xác nhận. AI đã góp ý phần viết ở " + written + " lượt.");
       }
-      const finishedAi = ai.filter(r => inWeek(r.done));
+      const hasWriting = r => r.practiceNote?.trim() || Object.values(r.draft || {}).some(s => s.trim());
+      const unfinishedAi = aiSeen.filter(r => !r.done);
+      if (unfinishedAi.length) {
+        const passed = unfinishedAi.filter(r => r.passed).length;
+        const drafts = unfinishedAi.filter(hasWriting).length;
+        evidence.push("Trong " + unfinishedAi.length + " bài AI đang học, " + passed +
+          " bài đã chọn đúng đáp án và " + drafts + " bài có bản viết trên máy.");
+      }
       if (finishedAi.length) {
-        const withWork = finishedAi.filter(r => r.practiceNote?.trim() || Object.values(r.draft || {}).some(s => s.trim())).length;
+        const withWork = finishedAi.filter(hasWriting).length;
         evidence.push("Trong " + finishedAi.length + " bài AI đã xác nhận hoàn thành, " + withWork + " bài hiện có bài viết hoặc bản nháp trên máy. Học sinh tự xác nhận phần thực hành.");
       }
       const first = runs.find(row => row.run.mode !== "adult" && row.run.attempts === 1);

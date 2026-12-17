@@ -681,14 +681,21 @@ window.courses[5] = {
   },
   {
    "title": "Khi thiếu lần đo 10 giờ",
-   "question": "Nếu không nhận số lúc 10 giờ, ta còn biết chắc nhiệt độ ở những giờ nào?",
-   "starter": "Đếm các chấm tròn của ngày A. Chỉ vào chỗ ứng với 10 giờ rồi ghi “thiếu số đo” ở cột nhận xét.",
-   "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
-   "task": "Ngày A thiếu số đo lúc 10 giờ. Đoán xem biểu đồ còn mấy điểm. Mở “Thử với biểu đồ nhiệt độ”, xóa số 28 ở hàng 10 giờ rồi so với dự đoán.",
-   "selfCheck": "Em đã đếm các điểm thực sự đo được và ghi chú giờ bị thiếu.",
-   "criterion": "Đánh dấu NA và khoảng trống ở 10h, còn hai điểm; không tự tạo mức 0.",
-   "materials": "Trạm lớp dùng số giả lập hoặc nhiệt kế; bảng thô, bảng sạch, đồ thị và hàm ghi.",
-   "support": "Bắt đầu với ba lần đo và bảo toàn một bản dữ liệu thô."
+   "question": "Em đoán biểu đồ ngày A sẽ có mấy điểm? Ở mốc 10 giờ sẽ có gì?",
+   "starter": "Mở “Thử với biểu đồ nhiệt độ”. So từng hàng với sổ đo rồi bấm “Kiểm tra bảng ngày A”.",
+   "demo": "Hỏi vì sao em giữ hoặc bỏ điểm lúc 10 giờ. Đổi tình huống sang một lần nhiệt kế thực sự chỉ 0 °C và để em tự sửa biểu đồ.",
+   "task": "Sổ đo ngày A ghi 26 °C lúc 8 giờ và 30 °C lúc 12 giờ. Lúc 10 giờ máy hết pin. Em hãy sửa bảng mẫu cho khớp với sổ đo.",
+   "selfCheck": "Em đã chỉ được hai điểm có số đo và giải thích vì sao có khoảng trống lúc 10 giờ.",
+   "criterion": "Giữ ba mốc giờ. Vẽ hai điểm ở 8 giờ và 12 giờ. Lúc 10 giờ để trống hoặc ghi NA vì máy đã hết pin. Điểm ở 0 °C chỉ đúng khi đo được 0 °C.",
+   "materials": "Sổ đo ngày A, bảng mẫu và biểu đồ. Ký hiệu NA nghĩa là thiếu số đo.",
+   "support": "Nhờ em đọc số đo ở từng giờ. Đến 10 giờ, hỏi máy còn hoạt động không.",
+   "plotPractice": {
+     "question": "Thứ Hai máy đo mưa ghi 0 mm. Thứ Ba máy hỏng cả ngày. Em vẽ biểu đồ thế nào?",
+     "correct": "Thứ Hai có điểm ở 0 mm, thứ Ba ghi thiếu số đo.",
+     "other": "Thứ Hai và thứ Ba đều có điểm ở 0 mm.",
+     "hint": "Ngày nào máy còn hoạt động và cho em biết lượng mưa?",
+     "why": "Máy đã đo được 0 mm vào thứ Hai. Thứ Ba máy hỏng nên ta chưa biết hôm ấy mưa bao nhiêu."
+   }
   },
   {
    "title": "Mời bạn đọc biểu đồ",

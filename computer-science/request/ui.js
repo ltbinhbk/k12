@@ -2,7 +2,7 @@ const devices = ["Trình duyệt", "Máy chủ", "Kho dữ liệu"];
 
 export function createUI(host, steps, actions) {
   host.innerHTML = `
-    <section class="request-panel" aria-label="Mô phỏng một lượt mở trang">
+    <section class="request-panel" aria-label="Mô phỏng trao đổi với máy chủ">
       <div class="request-scene" tabindex="0" role="group"
            aria-label="Mô hình 3D. Dùng phím mũi tên để đổi chặng, phím cách để phát hoặc tạm dừng, R để phát lại.">
         <div class="request-times" title="Thời gian minh họa, tính bằng mili giây">
@@ -21,7 +21,7 @@ export function createUI(host, steps, actions) {
         </div>
         <div class="request-legend"><span>Yêu cầu</span><span>Phản hồi</span></div>
       </div>
-      <div class="request-track" role="group" aria-label="Chọn chặng mở trang">
+      <div class="request-track" role="group" aria-label="Chọn chặng mô phỏng">
         ${steps.map(({ label }, i) => `<button type="button"><b>${i + 1}</b>${label}</button>`).join("")}
       </div>
     </section>
@@ -46,6 +46,7 @@ export function createUI(host, steps, actions) {
   const selectors = host.querySelectorAll(".request-track button");
   const expand = find("[data-expand]");
   const pause = find("[data-pause]");
+  const replay = find("[data-replay]");
   const next = find("[data-next]");
   const previous = find("[data-prev]");
   const slow = find("input");
@@ -82,7 +83,7 @@ export function createUI(host, steps, actions) {
   };
   expand.onclick = () => setExpanded(!dialog.open);
   pause.onclick = actions.pause;
-  find("[data-replay]").onclick = actions.replay;
+  replay.onclick = actions.replay;
   slow.onchange = () => actions.speed(slow.checked);
   previous.onclick = () => actions.move(-1);
   next.onclick = () => actions.move(1);
@@ -91,11 +92,17 @@ export function createUI(host, steps, actions) {
   function render(scene) {
     const { index, nodes, address, route, title, detail, hint, running, times } = scene;
     pins.forEach((pin, i) => { pin.hidden = !fallback.hidden || (i < 3 && i >= nodes); });
-    pins[3].textContent = address;
-    const description = route.length ? route.map(i => devices[i]).join(" → ") : address;
+    if (!scene.registration) pins[3].textContent = address;
+    const path = route.map(i => devices[i]).join(" → ");
+    const description = path || address;
     canvas.setAttribute("aria-label", description);
-    if (!fallback.hidden) fallback.textContent = description + ". Bật WebGL 2 để xem mô hình 3D.";
+    if (!fallback.hidden) {
+      const state = scene.registration && path ? "Đang gửi… → Đã đăng ký khi có xác nhận. " : "";
+      fallback.textContent = state + description + ". Bật WebGL 2 để xem mô hình 3D.";
+    }
     pause.textContent = running ? "Tạm dừng" : "Phát";
+    replay.title = scene.registration && index === 0 ? "Mô phỏng lại từ lúc bấm Gửi (R)" : "Phát lại (R)";
+    replay.setAttribute("aria-label", replay.title);
     slow.checked = scene.slow;
     metrics.forEach((field, i) => { field.textContent = times[i] == null ? "—" : times[i] + " ms"; });
     selectors.forEach((button, i) => {

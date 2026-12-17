@@ -36,18 +36,55 @@ const steps = [
   },
 ];
 
+const registrationSteps = [
+  {
+    title: "Gửi phiếu đăng ký Cờ vua",
+    detail: "Theo dấu phiếu từ lúc bấm Gửi. Quan sát nhãn trên máy của em khi chấm xanh đang trên đường về.",
+  },
+  {
+    label: "Chọn", title: "Chọn câu lạc bộ",
+    detail: "Em chọn Cờ vua, mã C01. Phiếu đang ở trình duyệt của em.",
+    hint: "Nếu em chỉ chọn tên câu lạc bộ rồi đóng trang, máy chủ đã nhận phiếu chưa?",
+  },
+  {
+    title: "Trình duyệt gửi phiếu",
+    detail: "Em bấm Gửi. Trình duyệt chuyển mã C01 tới /dang-ky và hiện “Đang gửi…”.",
+    hint: "Chấm cam mang lựa chọn của em đến máy chủ.",
+  },
+  {
+    label: "Ghi", title: "Máy chủ ghi đăng ký",
+    detail: "Câu lạc bộ Cờ vua còn chỗ. Máy chủ gửi phiếu vào kho dữ liệu. Kho báo đã lưu phiếu.",
+    hint: "Kho đã báo cho máy chủ. Trình duyệt của em đã nhận được tin chưa?",
+  },
+  {
+    title: "Chờ xác nhận về tới máy",
+    detail: "Máy chủ gửi tin báo đã lưu phiếu. Khi tin đó về tới máy của em, trình duyệt mới đổi nhãn.",
+    hint: "Bật và tắt “Mạng chậm”. Nhãn “Đang gửi…” hiện lâu hơn ở lượt nào?",
+  },
+  {
+    title: "Trình duyệt hiện kết quả",
+    detail: "Máy chủ đã báo lưu phiếu thành công. Trình duyệt hiện “Đã đăng ký” cho câu lạc bộ Cờ vua.",
+    hint: "Nếu mạng chậm, em sẽ nói gì với một bạn định bấm Gửi thêm lần nữa?",
+  },
+];
+
 export function createState(lesson, question) {
+  const registration = lesson === 5;
+  const sequence = registration
+    ? steps.map((step, index) => ({ ...step, ...registrationSteps[index] }))
+    : steps;
   return {
-    steps: [{ ...steps[0], hint: question }, ...steps.slice(1)],
+    steps: [{ ...sequence[0], hint: question }, ...sequence.slice(1)],
     index: 0,
-    slow: lesson === 5,
+    registration,
+    slow: registration,
     running: true,
     replay: 0,
   };
 }
 
 export function sceneFor(state) {
-  const { index, slow, running, replay } = state;
+  const { index, slow, running, replay, registration } = state;
   const step = state.steps[index];
   const returnMs = slow ? 1200 : 20;
   const sent = step.phase !== "open";
@@ -55,10 +92,31 @@ export function sceneFor(state) {
   const received = processed && step.phase !== "read";
   const times = [sent ? 20 : null, processed ? 35 : null, received ? returnMs : null];
   const total = sent ? times.reduce((sum, time) => sum + (time ?? 0), 0) : null;
-  const address = !sent ? "clb.truong.test" : step.phase === "render" ? "2 câu lạc bộ" : "GET /clb";
+  const address = registration
+    ? { open: "Cờ vua · C01", render: "Đã đăng ký" }[step.phase] || "Đang gửi…"
+    : { open: "clb.truong.test", render: "2 câu lạc bộ" }[step.phase] || "GET /clb";
   return {
-    ...step, index, running, slow, returnMs, address,
+    ...step, index, running, slow, registration, returnMs, address,
     key: [index, slow, replay].join("/"),
     times: [...times, total],
+  };
+}
+
+// Animation seconds are stretched for observation. The HUD shows illustrative network times in ms.
+export function packetAt(scene, elapsed) {
+  const { route, slow, registration } = scene;
+  if (route.length < 2) return null;
+  const lastLeg = route.length - 2;
+  const returnsToBrowser = route.at(-1) === 0;
+  const normal = 1.65;
+  const lastDuration = returnsToBrowser && slow ? 3.6 : normal;
+  const arrival = lastLeg * normal + lastDuration;
+  const hold = registration && returnsToBrowser ? 2 : 0;
+  const travel = elapsed % (arrival + hold);
+  if (travel >= arrival) return { confirmed: true };
+  const leg = Math.min(lastLeg, Math.floor(travel / normal));
+  return {
+    from: route[leg], to: route[leg + 1],
+    fraction: (travel - leg * normal) / (leg === lastLeg ? lastDuration : normal),
   };
 }

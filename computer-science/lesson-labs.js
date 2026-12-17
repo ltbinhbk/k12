@@ -80,11 +80,50 @@ function temperatureReadings(rows, includeB = true) {
   return { readings };
 }
 
-function updateTemperatureProject(area, rows) {
+function missingReadingHint(readings) {
+  const hours = ["08:00", "10:00", "12:00"];
+  if (readings.length !== hours.length || readings.some((row, i) => row.hour !== hours[i]))
+    return "Giữ đủ ba hàng 8 giờ, 10 giờ và 12 giờ. Khi máy hết pin, em vẫn cần ghi giờ hẹn đo.";
+  const [morning, middle, noon] = readings;
+  if (middle.a === 0)
+    return "Em vừa vẽ một điểm ở 0 °C lúc 10 giờ. Khi máy hết pin, em có đọc được số 0 trên máy không? Thử để trống ô đó hoặc ghi NA.";
+  if (middle.a !== null)
+    return "Em kiểm tra lại số ở 10 giờ nhé. Sổ có ghi nhiệt độ lúc ấy không? Với lần thiếu số đo, em có thể để trống ô hoặc ghi NA.";
+  if (morning.a !== 26 || noon.a !== 30)
+    return "Em đã đánh dấu đúng lần thiếu số đo. So lại hai lần máy còn hoạt động với sổ đo ngày A, 26 °C lúc 8 giờ và 30 °C lúc 12 giờ.";
+  return "";
+}
+
+function updateTemperatureCheck(area, readings, practice) {
+  let check = $(".plot-check", area);
+  if (!check) {
+    check = document.createElement("div");
+    check.className = "plot-check";
+    check.innerHTML = `<button class="secondary" type="button">Kiểm tra bảng ngày A</button>
+      <p class="feedback" role="status"></p>`;
+    check.append(extraPractice(practice, { title: "Thử thêm với máy đo mưa" }));
+    area.append(check);
+  }
+  check.hidden = !readings?.length;
+  const feedback = $(".feedback", check);
+  const next = $(".extra-practice", check);
+  feedback.textContent = "";
+  next.hidden = true;
+  $("button", check).onclick = () => {
+    const hint = missingReadingHint(readings);
+    feedback.classList.toggle("wrong", !!hint);
+    feedback.textContent = hint ||
+      "Bảng khớp với sổ đo. Hai chấm tròn là hai lần có số đo. Khoảng trống lúc 10 giờ cho biết ta chưa có số đo lúc ấy.";
+    next.hidden = !!hint;
+  };
+}
+
+function updateTemperatureProject(area, rows, practice) {
   const includeB = $("#compare-day", area).checked;
   const { error, readings } = temperatureReadings(rows, includeB);
   const status = $(".plot-status", area);
   const plot = $(".weather-plot", area);
+  if (practice) updateTemperatureCheck(area, readings, practice);
   plot.hidden = !!error || !readings.length;
   if (plot.hidden) {
     status.textContent = error || "Điền giờ và số đo vào bảng để vẽ biểu đồ.";
