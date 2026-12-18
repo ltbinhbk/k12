@@ -22,7 +22,12 @@ function openLab(search) {
 
 test("Each lab card opens one subject and keeps profile parameters out of both PAMCloud URLs", () => {
   const links = Array.from(home.matchAll(/href="labs\/index\.html\?scene=([^"]+)"/g), m => m[1]);
-  const subjects = {"chemistry-lab":"Hóa học", "physics-lab":"Vật lý", "biology-lab":"Sinh học"};
+  const subjects = {
+    "chemistry-lab": "Hóa học",
+    "physics-lab": "Vật lý",
+    "biology-lab": "Sinh học",
+    "solar-system": "Hệ Mặt Trời"
+  };
   assert.deepEqual(links.sort(), Object.keys(subjects).sort());
   for (const scene of links) {
     const {external, heading, frames} = openLab("?scene=" + scene + "&ho-so=example&group=other");

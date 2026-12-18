@@ -53,13 +53,10 @@ body:not(:has(#hoc-thu:target, #phong-thi-nghiem:target)) .desk-bar a[href="#mon
 .course.chemistry { --card: #d3ede6; --art-bg: #e5f7f1; --art-dot: #a0cfc6; }
 .course.physics { --card: var(--sky); --art-bg: #eaf2fa; --art-dot: #aabfd9; }
 .course.biology { --card: #ecedc9; --art-bg: #f6f6de; --art-dot: #c9cd9f; }
+.course.solar { --card: #e9def5; --art-bg: #f5eefb; --art-dot: #c8b3dd; }
 .lab-note { font-size: .87rem; color: var(--muted); margin: 14px 0 16px; }
-@media (min-width: 651px) {
-  .lab-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
-}
-@media (min-width: 651px) and (max-width: 880px) {
-  .lab-cards .course-copy { padding-left: 12px; }
-  .lab-cards .enter { gap: 6px; }
+@media (min-width: 1000px) {
+  .lab-cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 .family-panel { margin-top: 8px; padding: 4px 16px; }
 .family-panel > summary { font: 700 .91rem/1.4 var(--mono); }

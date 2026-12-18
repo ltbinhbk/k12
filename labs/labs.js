@@ -4,7 +4,8 @@
   const subjects = new Map([
     ["chemistry-lab", "Hóa học"],
     ["physics-lab", "Vật lý"],
-    ["biology-lab", "Sinh học"]
+    ["biology-lab", "Sinh học"],
+    ["solar-system", "Hệ Mặt Trời"]
   ]);
   const scene = new URLSearchParams(location.search).get("scene");
   const subject = subjects.get(scene);
@@ -20,7 +21,7 @@
   external.hidden = false;
 
   const frame = document.createElement("iframe");
-  frame.title = "Phòng thí nghiệm " + subject + " · PAM Lab";
+  frame.title = subject + " · Mô phỏng trên PAMCloud";
   frame.referrerPolicy = "no-referrer";
   frame.allowFullscreen = true;
   frame.src = catalog + "?scene=" + scene;
