@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Ba phòng thí nghiệm PAM Lab trên VNEST K12 · Phương án tích hợp</title>
+  <style>
+    @page { size: A4; margin: 0 }
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --paper: #fffcf6; --ink: #172e2b; --muted: #45615e; --accent: #006653;
+      --line: #cad9cf; --green: #e5f3e8; --ochre: #955219; --sand: #ffefd7;
+    }
+    body { margin: 0; background: #f1eade; color: var(--ink); font: 16px/1.48 "Segoe UI", Arial, sans-serif }
+    h1,h2,h3,p,ul,ol { margin: 0 }
+    h1,h2,h3 { line-height: 1.18; letter-spacing: -.025em; text-wrap: balance }
+    h1 { font-size: 2.05em }
+    h2 { font-size: 1.36em; margin-bottom: .35em }
+    h3 { font-size: 1.16em; margin-bottom: .2em }
+    p,li { text-wrap: pretty }
+    a { color: var(--accent); font-weight: 650; text-underline-offset: 3px }
+    button { font: inherit; color: inherit; cursor: pointer }
+    :focus-visible { outline: 3px solid #af4100; outline-offset: 4px }
+    .sheet {
+      max-width: 920px; margin: 24px auto; padding: clamp(20px,5vw,50px);
+      display: flex; flex-direction: column; gap: 24px; background: var(--paper);
+      box-shadow: 0 4px 25px #2a392515;
+    }
+    header,footer,.tools,.line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+    header { padding-top: 10px; border-top: 4px solid var(--accent); color: var(--accent); font-size: .84em; font-weight: 750; letter-spacing: .05em }
+    footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84em }
+    .lead { font-size: 1.12em; margin-top: .5em; line-height: 1.42 }
+    .note { color: var(--muted); font-size: .91em }
+    .label { font-size: .85em; font-weight: 700; color: var(--accent); letter-spacing: .04em }
+    .line h2 { margin: 0 }
+    .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 12px 0 }
+    .card {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px; padding: 14px;
+      color: var(--ink); text-decoration: none; font-weight: 400; font-size: .92em;
+      border: 1.5px solid #2e3129; border-radius: 12px; box-shadow: 2px 3px #2e3129;
+    }
+    .card:hover .enter { background: #cfe3b2 }
+    .card strong { font-size: 1.32em; letter-spacing: -.025em; line-height: 1.1 }
+    .card svg { width: 59px; height: 59px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round }
+    .chem { background: #d5ede7 }
+    .phys { background: #dce8fb }
+    .bio { background: #ecedc9 }
+    .enter {
+      grid-column: 1/-1; margin: 5px 0 2px; padding: 9px 12px; width: fit-content; border: 1px solid var(--ink);
+      background: var(--paper); box-shadow: 1px 2px var(--ink); border-radius: 7px; font-weight: 700;
+    }
+    .card small { grid-column: 1/-1; font-size: 1em }
+    .callout { background: var(--green); padding: 13px 17px; border-radius: 10px }
+    .warn { background: var(--sand) }
+    .warn strong { color: #743b0a }
+    .cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: right }
+    th,td { border-bottom: 1px solid var(--line); padding: .42em .55em }
+    th:first-child { text-align: left }
+    thead { font-size: .9em; color: var(--muted) }
+    tfoot { background: var(--green); font-weight: 700 }
+    table+p { margin-top: .52em }
+    .steps { display: grid; gap: 1em; list-style: none; padding: 0; counter-reset: step }
+    .steps li { padding-left: 48px; position: relative; counter-increment: step }
+    .steps li::before {
+      position: absolute; left: 0; top: 1px; content: counter(step,decimal-leading-zero);
+      width: 35px; height: 35px; display: grid; place-items: center; background: var(--green);
+      color: var(--accent); font: bold 15px/1 Consolas,monospace; border-radius: 50%;
+    }
+    code { font: .94em Consolas, monospace; overflow-wrap: anywhere; color: #004f42 }
+    ul { padding-left: 1.3em }
+    ul li+li { margin-top: .35em }
+    li::marker { color: var(--accent) }
+    body:has(dialog[open]) { overflow: hidden }
+    dialog { margin: 0; padding: 0; border: 0; max-width: none; max-height: none; width: 100%; height: 100dvh; color: var(--ink); background: var(--paper) }
+    dialog[open] { display: flex; flex-direction: column }
+    .tools { padding: 6px 14px; border-bottom: 1px solid var(--line) }
+    .tools button { background: #e5f3e8; border-radius: 7px; border: 1px solid #488071; padding: 7px 12px; font-weight: 650 }
+    .tools a { padding: 8px 0 }
+    iframe { width: 100%; flex: 1; min-height: 0; border: none }
+    .print { display: none }
+    @media screen and (max-width: 720px) {
+      .sheet { gap: 22px; margin: 10px 0; padding: 22px 16px }
+      .cards,.cols { grid-template-columns: 1fr; gap: 14px }
+      .card { grid-template-columns: 60px 1fr auto; gap: 4px 10px; padding: 14px 10px }
+      .card svg { grid-column: 1; grid-row: 1/3; width: 55px; height: 55px }
+      .card small,.card strong { grid-column: 2 }
+      .card small { font-size: .91em }
+      .enter { grid-column: 3; grid-row: 1/3; font-size: .93em; padding: 11px 8px }
+      table { font-size: .88em }
+      th,td { padding: .46em .23em }
+      header { font-size: .75em }
+      h1 { font-size: 1.8em }
+      .tools { font-size: .88em; padding: 4px 8px }
+      .tools button { padding: 9px }
+      #lab-title { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+    }
+    @media screen and (max-width: 360px) {
+      .card { grid-template-columns: 1fr auto }
+      .card svg { display: none }
+      .card small,.card strong { grid-column: 1 }
+      .enter { grid-column: 2 }
+      .tools { font-size: .8em }
+    }
+    @media print {
+      * { print-color-adjust: exact }
+      body { font-size: 11pt; background: white }
+      .sheet { box-shadow: none; width: 210mm; min-height: 296.5mm; margin: 0; padding: 11mm 13mm 9mm; gap: 4.4mm }
+      .sheet+.sheet { break-before: page }
+      .screen,dialog[open] { display: none }
+      .print { display: inline }
+      .card { padding: 9px 13px }
+      .card svg { width: 48px; height: 48px }
+      .enter { padding: 6px 10px }
+      .cards { gap: 11px }
+      .steps { gap: .9em }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="sheet">
+      <header><span>VNEST K12 &nbsp; / &nbsp; PHƯƠNG ÁN TÍCH HỢP</span><span>18.12.2026</span></header>
+      <div>
+        <h1>Ba phòng thí nghiệm trên Bàn học của em</h1>
+        <p class="lead">Đặt một hàng Hóa học, Vật lý và Sinh học dưới ba môn hiện có. Học sinh chọn môn một lần để vào thẳng phòng. K12 giữ đường về Bàn học, PAM Lab phụ trách mô phỏng và chấm bài.</p>
+      </div>
+
+      <section aria-label="Minh họa hàng thẻ mới">
+        <div class="line"><h2>Phòng thí nghiệm khoa học</h2><span class="label">THCS &nbsp;·&nbsp; THPT</span></div>
+        <div class="cards">
+          <a class="card chem" data-scene="chemistry-lab" href="https://portal.pamcloud.vn/dts/catalog/?group=Gi%C3%A1o+d%E1%BB%A5c&amp;scene=chemistry-lab" target="_blank" rel="noopener noreferrer">
+            <strong>Hóa học</strong>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M23 7h18M26 7v16L10 49q-4 8 5 8h34q9 0 5-8L38 23V7" fill="#fffdf4"/>
+              <path d="M19 36q7-5 13-1t13 1l9 14q3 7-5 7H15q-8 0-5-7Z" fill="#5bc7b3"/>
+              <path d="M26 14h7m-7 6h5"/>
+              <circle cx="23" cy="45" r="2.7" fill="#fffdf4"/><circle cx="37" cy="49" r="2" fill="#fffdf4"/>
+              <circle cx="49" cy="16" r="3.5" fill="#ffb760"/><path d="M13 18v8m-4-4h8"/>
+            </svg>
+            <small>100 thí nghiệm</small>
+            <span class="enter">Vào phòng →</span>
+          </a>
+          <a class="card phys" data-scene="physics-lab" href="https://portal.pamcloud.vn/dts/catalog/?group=Gi%C3%A1o+d%E1%BB%A5c&amp;scene=physics-lab" target="_blank" rel="noopener noreferrer">
+            <strong>Vật lý</strong>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M7 55h50M10 54V11h39M10 22l11-11"/>
+              <path d="M31 11v35M31 11l17 31"/>
+              <path d="M12 39q19 15 40 0" stroke-dasharray="2 5"/>
+              <circle cx="31" cy="11" r="4" fill="#fffdf4"/>
+              <circle cx="31" cy="46" r="7" fill="#8ab7fc"/><circle cx="48" cy="42" r="7" fill="#ffb760"/>
+            </svg>
+            <small>100 thí nghiệm</small>
+            <span class="enter">Vào phòng →</span>
+          </a>
+          <a class="card bio" data-scene="biology-lab" href="https://portal.pamcloud.vn/dts/catalog/?group=Gi%C3%A1o+d%E1%BB%A5c&amp;scene=biology-lab" target="_blank" rel="noopener noreferrer">
+            <strong>Sinh học</strong>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M29 46C8 49 6 31 6 20q26 0 23 26Z" fill="#acda89"/>
+              <path d="M32 37Q25 12 58 6q3 32-26 31Z" fill="#65bb81"/>
+              <path d="M30 56q-2-23 18-38M16 31l14 17m8-18 10-2M38 30l1-9m-21 36h25"/>
+              <path d="M18 5v9m-4.5-4.5h9" stroke="#97621d"/>
+            </svg>
+            <small>165 bài</small>
+            <span class="enter">Vào phòng →</span>
+          </a>
+        </div>
+        <p class="note"><span class="screen">Bấm một thẻ để thử phòng thật qua mạng. Nút “Về đề xuất” đóng phòng. PAM Lab có thể lưu kết quả trong trình duyệt.</span><span class="print">Bấm vào tên môn để mở phòng gốc trên PAMCloud. Bản HTML cho phép thử ngay trong khung nhúng.</span> Đây là bản minh họa, trang chủ K12 vẫn giữ nguyên.</p>
+      </section>
+
+      <section>
+        <h2>Học sinh có thể làm gì?</h2>
+        <div class="cols">
+          <p><b>Ví dụ với Hóa học.</b> Em vào phòng, bấm “100 thí nghiệm”, lọc THCS và tìm “Năm mẫu mất nhãn”. Em đọc pH, ghi số đo, chọn môi trường của mẫu và kiểm tra câu trả lời.</p>
+          <p><b>Thử thêm hai môn.</b> Ở Vật lý, em thay góc phóng để so sánh tầm xa trong “Ném xiên”. Ở Sinh học, em so sánh lượng oxy hòa tan giữa ngày và đêm trong “Hồ nước liên môn”.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>365 bài và thí nghiệm trong danh mục</h2>
+        <table aria-label="Số mục trong từng phòng tại ngày khảo sát">
+          <thead><tr><th scope="col">Môn</th><th scope="col">Chủ đề</th><th scope="col">THCS</th><th scope="col">THPT</th><th scope="col">Tổng</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hóa học</th><td>20</td><td>47</td><td>53</td><td>100</td></tr>
+            <tr><th scope="row">Vật lý</th><td>6</td><td>40</td><td>60</td><td>100</td></tr>
+            <tr><th scope="row">Sinh học</th><td>8</td><td>95</td><td>70</td><td>165</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Tổng</th><td>34</td><td>182</td><td>183</td><td>365</td></tr></tfoot>
+        </table>
+        <p class="note">Đếm theo nhãn của từng mục trên PAM Lab ngày 18/12/2026. Một mô hình có thể dùng cho nhiều bài. Mỗi mục có 4 mức, từ Quan sát đến Thử thách. Cần rà soát chương trình trước khi gắn bài với từng lớp.</p>
+      </section>
+
+      <p class="callout"><b>Đề xuất cho lần đầu.</b> Dùng ngay bộ lọc cấp học, chủ đề và ô tìm kiếm sẵn có của PAM Lab. Như vậy, khi PAMCloud thêm bài, học sinh thấy bài mới mà K12 không phải cập nhật một danh mục thứ hai.</p>
+      <footer><span>VNEST K12 &nbsp; × &nbsp; PAM Lab</span><span>Trải nghiệm học sinh &nbsp; / &nbsp; 01</span></footer>
+    </article>
+    <article class="sheet">
+      <header><span>VNEST K12 &nbsp; / &nbsp; KẾ HOẠCH THỰC HIỆN</span><span>18.12.2026</span></header>
+      <div>
+        <h1>Nhúng theo môn trước, liên kết từng bài sau</h1>
+        <p class="lead">Mở một phòng trong trang K12 bằng <code>iframe</code>. Luôn có nút “Mở trên PAMCloud” tới đường dẫn gốc nếu mạng chậm, trình duyệt chặn khung hoặc học sinh muốn học ở tab riêng.</p>
+      </div>
+      <section class="callout">
+        <h3>Kết quả thử trên Chrome</h3>
+        <p>Đã mở 3/3 liên kết gốc và thử nhúng 3/3 phòng trên trang cục bộ ở 1366 × 820 và khung mô phỏng điện thoại 390 × 844. Chọn được bài khác trong cả ba phòng. Địa chỉ phòng vẫn giữ nguyên khi đổi bài.</p>
+        <p>Ở bài Hóa học đã thử, sau một câu đúng, bộ đếm chuyển từ 0/400 lên 1/400 và giữ nguyên khi tải lại. Trang chứa khung chưa nhận được thông báo kết quả trong lần thử này.</p>
+      </section>
+
+      <ol class="steps">
+        <li>
+          <h3>K12 mở phòng học &nbsp;·&nbsp; Làm trước</h3>
+          <p>Thêm hàng thẻ vào <code>index.html</code>, sau ba môn hiện có. Dùng chung trang <code>labs/index.html</code> với ba lựa chọn cố định cho <code>scene</code> là <code>chemistry-lab</code>, <code>physics-lab</code> và <code>biology-lab</code>. Chỉ tải phòng đã chọn từ <code>https://portal.pamcloud.vn/dts/catalog/?scene=…</code> như PAMCloud đang làm.</p>
+          <p>Giữ thanh “Về Bàn học” và “Mở trên PAMCloud”. Trên điện thoại, dành phần còn lại của màn hình cho mô phỏng. Chưa cần thêm máy chủ hay tài khoản. Nếu PAMCloud đổi cách nhúng, chuyển thẻ về liên kết gốc.</p>
+        </li>
+        <li>
+          <h3>K12 gợi ý bài theo lớp &nbsp;·&nbsp; Khi có mã bài ổn định</h3>
+          <p>Thống nhất với PAMCloud cách lấy danh mục và mở theo mã bài. Thử trước mỗi môn một bài THCS và một bài THPT. Giáo viên đối chiếu với chương trình từng lớp, đặc biệt các chủ đề Khoa học tự nhiên lớp 6–9. Trong lúc chờ, chỉ gợi ý tên bài và cách tìm trong phòng.</p>
+        </li>
+        <li>
+          <h3>Học tiếp và báo cáo phụ huynh &nbsp;·&nbsp; Khi tách được hồ sơ</h3>
+          <p>Hai trang khác tên miền. Cần PAM Lab hỗ trợ phiên học riêng và gửi mã bài, mức đạt, thời điểm qua giao thức đã thống nhất, chẳng hạn <code>postMessage</code>. K12 kiểm tra nguồn gửi, cửa sổ, phiên và dữ liệu trước khi lưu. Loại sự kiện trùng và hủy phiên khi đổi bé.</p>
+          <p>Dùng khóa riêng <code>labs</code> theo hồ sơ gia đình. Khóa <code>science</code> hiện thuộc Khoa học máy tính. Mở rộng báo cáo, sao lưu và khôi phục trong <code>assets/home/</code>, giữ khả năng đọc bản sao lưu cũ.</p>
+        </li>
+      </ol>
+
+      <p class="callout warn"><strong>Lưu ý khi dùng chung máy.</strong> Giai đoạn đầu, bộ đếm thuộc PAM Lab và có thể dùng chung giữa các bé. K12 chưa ghi điểm, chưa coi lượt mở là hoàn thành và không chuyển tên, mã hồ sơ hay lịch sử học sang PAMCloud.</p>
+
+      <section>
+        <h2>Điều kiện nghiệm thu</h2>
+        <ul>
+          <li><b>Lần đầu</b> cần thử trên tên miền K12, máy tính, Android và iPhone thật. Cả ba thẻ mở đúng môn, tìm được bài, thao tác được, quay về đúng hồ sơ. Khi chặn khung vẫn mở được liên kết gốc. Trang chủ chưa tải mô phỏng khi chưa chọn môn.</li>
+          <li><b>Khi liên kết kết quả</b> cần kiểm tra hai bé dùng chung máy, đổi hồ sơ giữa lượt học, tải lại, nhận lặp và khôi phục bản sao lưu. Chỉ bật báo cáo khi kết quả từng bé chính xác.</li>
+        </ul>
+      </section>
+      <footer><span>VNEST K12 &nbsp; × &nbsp; PAM Lab</span><span>Phạm vi và kiểm chứng &nbsp; / &nbsp; 02</span></footer>
+    </article>
+  </main>
+
+  <dialog id="preview" aria-labelledby="lab-title">
+    <div class="tools">
+      <button id="close" type="button" autofocus>← Về đề xuất</button>
+      <strong id="lab-title"></strong>
+      <a id="external" target="_blank" rel="noopener noreferrer">Mở trên PAMCloud ↗</a>
+    </div>
+  </dialog>
+  <script>
+    // The proposal loads one live lab only on request. No family data is read.
+    const preview = document.getElementById("preview");
+    const title = document.getElementById("lab-title");
+    const external = document.getElementById("external");
+    if (typeof preview.showModal === "function") {
+      document.getElementById("close").addEventListener("click", () => preview.close());
+      preview.addEventListener("close", () => preview.querySelector("iframe")?.remove());
+      for (const card of document.querySelectorAll(".card")) {
+        card.setAttribute("aria-haspopup", "dialog");
+        card.addEventListener("click", event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          title.textContent = "PAM Lab · " + card.querySelector("strong").textContent;
+          external.href = card.href;
+          const frame = document.createElement("iframe");
+          frame.title = title.textContent;
+          frame.referrerPolicy = "no-referrer";
+          frame.allowFullscreen = true;
+          frame.src = "https://portal.pamcloud.vn/dts/catalog/?scene=" + card.dataset.scene;
+          preview.append(frame);
+          preview.showModal();
+        });
+      }
+    }
+  </script>
+</body>
+</html>

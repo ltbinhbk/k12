@@ -2,7 +2,8 @@
 .intro p { margin-top: 3px; font-size: 1rem; }
 .guide-links, .course-guides { font-size: .87rem; }
 body:has(#hoc-thu:target) #try-link,
-body:not(:has(#hoc-thu:target)) .desk-bar a[href="#mon-hoc"] {
+body:has(#phong-thi-nghiem:target) .desk-bar a[href="#phong-thi-nghiem"],
+body:not(:has(#hoc-thu:target, #phong-thi-nghiem:target)) .desk-bar a[href="#mon-hoc"] {
   background: var(--lime);
   border-color: var(--ink);
   box-shadow: 1px 1.5px var(--ink);
@@ -45,6 +46,21 @@ body:not(:has(#hoc-thu:target)) .desk-bar a[href="#mon-hoc"] {
 .course-art { transition: transform var(--enter); }
 .course:hover .course-art { transform: translateY(-3px); }
 .course.ai .course-art { max-height: 132px; }
+#phong-thi-nghiem { scroll-margin-top: 14px; }
+#phong-thi-nghiem .lab-heading { margin: 12px 0; gap: 4px 12px; }
+.lab-cards .course { border-radius: var(--round); box-shadow: var(--pop); }
+.lab-cards h3 { font-size: clamp(1.16rem,1.5vw,1.36rem); margin-bottom: 4px; }
+.course.chemistry { --card: #d3ede6; --art-bg: #e5f7f1; --art-dot: #a0cfc6; }
+.course.physics { --card: var(--sky); --art-bg: #eaf2fa; --art-dot: #aabfd9; }
+.course.biology { --card: #ecedc9; --art-bg: #f6f6de; --art-dot: #c9cd9f; }
+.lab-note { font-size: .87rem; color: var(--muted); margin: 14px 0 16px; }
+@media (min-width: 651px) {
+  .lab-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 651px) and (max-width: 880px) {
+  .lab-cards .course-copy { padding-left: 12px; }
+  .lab-cards .enter { gap: 6px; }
+}
 .family-panel { margin-top: 8px; padding: 4px 16px; }
 .family-panel > summary { font: 700 .91rem/1.4 var(--mono); }
 .lab-heading { margin-top: 24px; }
@@ -68,6 +84,14 @@ body:not(:has(#hoc-thu:target)) .desk-bar a[href="#mon-hoc"] {
   .course .enter { font-size: .79rem; }
   .course-guides { font-size: .8rem; }
   .switcher button { font-size: .75rem; padding-inline: 7px; }
-  body .desk-bar .help summary { font-size: 0; padding: 8px; gap: 0; }
+  body .desk-bar .help summary { padding: 8px; }
   .desk-bar .help summary::before { display: grid; }
+}
+@media (min-width: 431px) and (max-width: 650px) {
+  body .desk-bar .help summary { font-size: 0; gap: 0; }
+}
+@media (max-width: 430px) {
+  body .desk-bar { row-gap: 3px; }
+  .desk-bar nav { order: 1; width: 100%; justify-content: space-between; }
+  .desk-bar nav a { justify-content: center; flex: 1; white-space: nowrap; }
 }

@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 7px var(--gutter);
+}
+header h1 { margin: 0; font-size: 1.05rem; }
+header a { color: var(--ink); text-underline-offset: 3px; }
+header a.primary { text-decoration: none; white-space: nowrap; }
+#external { margin-left: auto; font-weight: 600; padding: 8px 0; font-size: .92rem; }
+main { text-align: center; overflow: auto; }
+main p { margin: 12vh var(--gutter) 1em; }
+main a { color: var(--brand); }
+iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 520px) {
+  header { padding: 5px 10px; gap: 8px; }
+  header a.primary { font-size: .8rem; padding: 9px 10px; }
+  #external { font-size: .84rem; }
+  header h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
